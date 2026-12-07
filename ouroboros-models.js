@@ -402,12 +402,15 @@
   }
 
   function normalizeOptions(options) {
-    if (!options) return { ablatedSet: null, anchoredSet: null, ablatedHead: null };
+    if (!options) return { ablatedSet: null, anchoredSet: null, ablatedHead: null, customEmbeddings: null };
     const ablatedSet = toSet(options.ablatedSet || options.ablated);
     const anchoredSet = toSet(options.anchoredSet || options.anchored);
     const h = options.ablatedHead;
     const ablatedHead = (h === 0 || h === 1) ? h : null;
-    return { ablatedSet, anchoredSet, ablatedHead };
+    const customEmbeddings = options.customEmbeddings && typeof options.customEmbeddings === "object"
+      ? options.customEmbeddings
+      : null;
+    return { ablatedSet, anchoredSet, ablatedHead, customEmbeddings };
   }
 
   function prepareCorpus(cfg, ablatedSet) {
@@ -529,38 +532,6 @@
     }
     for (let d = 0; d < dim; d++) mean[d] /= Math.max(1, n);
 
-    // Covariance matrix C (dim x dim)
-    const C = new Float64Array(dim * dim);
-    for (let i = 0; i < n; i++) {
-      for (let a = 0; a < dim; a++) {
-        const da = vectors[i][a] - mean[a];
-        for (let b = 0; b < dim; b++) {
-          C[a * dim + b] += da * (vectors[i][b] - mean[b]);
-        }
-      }
-    }
-    for (let k = 0; k < C.length; k++) C[k] /= Math.max(1, n);
-
-    function powerIter(mat, initVec) {
-      let v = normalizeVec(initVec);
-      for (let it = 0; it < 24; it++) {
-        const next = new Float64Array(dim);
-        for (let a = 0; a < dim; a++) {
-          let sum = 0;
-          for (let b = 0; b < dim; b++) sum += mat[a * dim + b] * v[b];
-          next[a] = sum;
-        }
-        v = normalizeVec(next);
-      }
-      let eig = 0;
-      for (let a = 0; a < dim; a++) {
-        let rowSum = 0;
-        for (let b = 0; b < dim; b++) rowSum += mat[a * dim + b] * v[b];
-        eig += v[a] * rowSum;
-      }
-      return { vec: v, eig };
-    }
-
     const init1 = new Float64Array(dim);
     const init2 = new Float64Array(dim);
     for (let d = 0; d < dim; d++) {
@@ -568,31 +539,100 @@
       init2[d] = Math.sin(d * 1.71 + 0.9);
     }
 
-    const p1 = powerIter(C, init1);
-    const C2 = new Float64Array(C);
-    for (let a = 0; a < dim; a++) {
-      for (let b = 0; b < dim; b++) {
-        C2[a * dim + b] -= p1.eig * p1.vec[a] * p1.vec[b];
+    let pc1;
+    let pc2;
+
+    if (dim > 32) {
+      // Fast O(n*d) matrix-free power iteration for high-D pretrained vectors (e.g., 384-D MiniLM)
+      const centeredRows = new Array(n);
+      for (let i = 0; i < n; i++) {
+        const row = new Float64Array(dim);
+        for (let d = 0; d < dim; d++) row[d] = vectors[i][d] - mean[d];
+        centeredRows[i] = row;
       }
+      function covMul(v, deflateVec, deflateEig) {
+        const out = new Float64Array(dim);
+        const invN = 1 / Math.max(1, n);
+        for (let i = 0; i < n; i++) {
+          const row = centeredRows[i];
+          const coeff = dot(row, v) * invN;
+          for (let d = 0; d < dim; d++) out[d] += coeff * row[d];
+        }
+        if (deflateVec && deflateEig > 0) {
+          const proj = dot(deflateVec, v) * deflateEig;
+          for (let d = 0; d < dim; d++) out[d] -= proj * deflateVec[d];
+        }
+        return out;
+      }
+      let v1 = normalizeVec(init1);
+      for (let it = 0; it < 24; it++) v1 = normalizeVec(covMul(v1, null, 0));
+      const eig1 = dot(v1, covMul(v1, null, 0));
+      let v2 = normalizeVec(init2);
+      for (let it = 0; it < 24; it++) v2 = normalizeVec(covMul(v2, v1, eig1));
+      const p12 = dot(v2, v1);
+      const orth = new Float64Array(dim);
+      for (let d = 0; d < dim; d++) orth[d] = v2[d] - p12 * v1[d];
+      pc1 = v1;
+      pc2 = normalizeVec(orth);
+    } else {
+      // Exact covariance matrix C (dim x dim) for built-in 16-D embeddings
+      const C = new Float64Array(dim * dim);
+      for (let i = 0; i < n; i++) {
+        for (let a = 0; a < dim; a++) {
+          const da = vectors[i][a] - mean[a];
+          for (let b = 0; b < dim; b++) {
+            C[a * dim + b] += da * (vectors[i][b] - mean[b]);
+          }
+        }
+      }
+      for (let k = 0; k < C.length; k++) C[k] /= Math.max(1, n);
+
+      function powerIter(mat, initVec) {
+        let v = normalizeVec(initVec);
+        for (let it = 0; it < 24; it++) {
+          const next = new Float64Array(dim);
+          for (let a = 0; a < dim; a++) {
+            let sum = 0;
+            for (let b = 0; b < dim; b++) sum += mat[a * dim + b] * v[b];
+            next[a] = sum;
+          }
+          v = normalizeVec(next);
+        }
+        let eig = 0;
+        for (let a = 0; a < dim; a++) {
+          let rowSum = 0;
+          for (let b = 0; b < dim; b++) rowSum += mat[a * dim + b] * v[b];
+          eig += v[a] * rowSum;
+        }
+        return { vec: v, eig };
+      }
+
+      const p1 = powerIter(C, init1);
+      const C2 = new Float64Array(C);
+      for (let a = 0; a < dim; a++) {
+        for (let b = 0; b < dim; b++) {
+          C2[a * dim + b] -= p1.eig * p1.vec[a] * p1.vec[b];
+        }
+      }
+      const p2raw = powerIter(C2, init2);
+      const proj = dot(p2raw.vec, p1.vec);
+      const p2vec = new Float64Array(dim);
+      for (let d = 0; d < dim; d++) p2vec[d] = p2raw.vec[d] - proj * p1.vec[d];
+      pc1 = p1.vec;
+      pc2 = normalizeVec(p2vec);
     }
-    const p2raw = powerIter(C2, init2);
-    // Gram-Schmidt orthogonalize p2 against p1
-    const proj = dot(p2raw.vec, p1.vec);
-    const p2vec = new Float64Array(dim);
-    for (let d = 0; d < dim; d++) p2vec[d] = p2raw.vec[d] - proj * p1.vec[d];
-    const p2 = normalizeVec(p2vec);
 
     let maxAbs = 1e-6;
     for (let i = 0; i < n; i++) {
       const centered = new Float64Array(dim);
       for (let d = 0; d < dim; d++) centered[d] = vectors[i][d] - mean[d];
-      const x = Math.abs(dot(centered, p1.vec));
-      const y = Math.abs(dot(centered, p2));
+      const x = Math.abs(dot(centered, pc1));
+      const y = Math.abs(dot(centered, pc2));
       if (x > maxAbs) maxAbs = x;
       if (y > maxAbs) maxAbs = y;
     }
 
-    return { mean, pc1: p1.vec, pc2: p2, scale: maxAbs };
+    return { mean, pc1, pc2, scale: maxAbs };
   }
 
   const EMBEDDING_CACHE = Object.create(null);
@@ -753,13 +793,40 @@
   // 4. SPECIES 2: 16-D DISTRIBUTIONAL EMBEDDINGS + SELF-AUTHORED RAG BANK
   // =========================================================================
   function runEmbeddingRag(cfg, opts) {
-    const DIM = 16;
     const CHUNK_LEN = 8;
     const prep = prepareCorpus(cfg, opts.ablatedSet);
     const ablatedSet = opts.ablatedSet;
     const anchoredSet = opts.anchoredSet;
-    const wordEmb = getDistributionalEmbeddings(prep, DIM, 202602);
-    const pca = getTop2PCA(prep.corpusKey, wordEmb, DIM, 202602);
+    let DIM = 16;
+    let wordEmb = null;
+    let pca = null;
+    let embeddingSource = "16-D Distributional (Built-in)";
+
+    const custom = opts.customEmbeddings;
+    if (custom && custom.vectors && Number.isInteger(custom.dim) && custom.dim >= 8) {
+      let covered = 0;
+      const arr = new Array(prep.baseVocab.length);
+      for (let i = 0; i < prep.baseVocab.length; i++) {
+        const w = prep.baseVocab[i];
+        const raw = custom.vectors[w];
+        if (raw && raw.length === custom.dim) {
+          const fv = new Float64Array(custom.dim);
+          for (let d = 0; d < custom.dim; d++) fv[d] = Number(raw[d]) || 0;
+          arr[i] = normalizeVec(fv);
+          covered++;
+        }
+      }
+      if (covered === prep.baseVocab.length) {
+        DIM = custom.dim;
+        wordEmb = arr;
+        pca = computeTop2PCA(wordEmb, DIM);
+        embeddingSource = String(custom.label || (DIM + "-D Pretrained"));
+      }
+    }
+    if (!wordEmb) {
+      wordEmb = getDistributionalEmbeddings(prep, DIM, 202602);
+      pca = getTop2PCA(prep.corpusKey, wordEmb, DIM, 202602);
+    }
 
     function embedTokens(toks) {
       const v = new Float64Array(DIM);
@@ -868,6 +935,7 @@
       const viz = {
         kind: "embedding-cloud",
         dim: DIM,
+        embeddingSource,
         points,
         centroid2D,
         baseCentroid2D,

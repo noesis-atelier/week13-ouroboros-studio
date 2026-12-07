@@ -11,12 +11,12 @@ Deterministic, zero-dependency observatory of recursive model collapse across **
 
 ## Five Deterministic Model Species (`ouroboros-models.js`)
 
-All five architectures run deterministically in-browser (Mulberry32 seed `2026`, zero external runtime packages, zero faked animations) over three built-in corpora (`basho`, `america`, `cosmos`):
+Organized into three focused views (**1 · Studio**, **2 · Plates & Models**, **3 · Class Kit** with printable 3×5 rehearsal card), all five architectures run deterministically in-browser (Mulberry32 seed `2026`, zero external boot dependencies, zero faked animations) over three built-in corpora (`basho`, `america`, `cosmos`):
 
 | # | Species ID | Architecture | Collapse Mechanism Exposed |
 |---|---|---|---|
 | 1 | `markov` | Symbolic Autoregressive n-Gram (Order 1 / 2) | Discrete long-tail extinction and modal loop lock-in |
-| 2 | `embedding-rag` | 16-D Distributional Co-occurrence Embeddings + Cosine Self-RAG | Self-authored retrieval centroid drift with zero weight updates |
+| 2 | `embedding-rag` | 16-D Distributional Embeddings (default) + Opt-In Live Pretrained `all-MiniLM-L6-v2` (384-D WASM via `Transformers.js v3`) + Cosine Self-RAG | Self-authored retrieval centroid drift with zero weight updates |
 | 3 | `attention-weights` | Single-Layer 2-Head Self-Attention (`d=8`, real `W_Q`, `W_K`, `W_V` gradient updates) | Attention-sink concentration and routing entropy collapse |
 | 4 | `text-diffusion` | Discrete Masked Text Diffusion (`T=6` iterative unmasking steps) | Recursive mode-averaging and grey-blur homogenization |
 | 5 | `sae-titans` | Top-K Sparse Autoencoder (6 latent features) + Titans Surprise Write-Gate (`S(w) = -log2 p(w)`) | White-box feature inspection and surprise-gated tail preservation |

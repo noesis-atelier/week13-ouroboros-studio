@@ -51,11 +51,17 @@
     return SPECIES_META.find((s) => s.id === id) || SPECIES_META[0];
   }
 
-  function getBaselineSim(speciesId) {
-    if (!baselineCache[speciesId]) {
-      baselineCache[speciesId] = OM.runSpecies(speciesId, BASELINE_CFG, null);
+  function getBaselineSim(speciesId, customEmbeddings) {
+    const hasCustom = Boolean(speciesId === "embedding-rag" && customEmbeddings && customEmbeddings.vectors);
+    const cacheKey = hasCustom ? `${speciesId}:custom:${customEmbeddings.label || "ext"}` : speciesId;
+    if (!baselineCache[cacheKey]) {
+      baselineCache[cacheKey] = OM.runSpecies(
+        speciesId,
+        BASELINE_CFG,
+        hasCustom ? { customEmbeddings } : null
+      );
     }
-    return baselineCache[speciesId];
+    return baselineCache[cacheKey];
   }
 
   function getPresetSim(speciesId, preset) {
@@ -67,6 +73,7 @@
   }
 
   const state = {
+    mainView: "studio",
     speciesId: "markov",
     cfg: Object.assign({}, BASELINE_CFG),
     activePresetId: "baseline",
@@ -90,6 +97,10 @@
     diffReplayLastAt: 0,
     selectedSaeFeature: null,
     hoveredSaeFeature: null,
+    usePretrainedEmb: false,
+    minilmLoading: false,
+    minilmExtractor: null,
+    minilmCache: Object.create(null),
     hitTargets: [],
     soundOn: false,
     audioCtx: null,
@@ -239,7 +250,7 @@
     const rect = canvas.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(280, Math.floor(rect.width));
-    const h = Math.max(340, Math.floor(rect.height));
+    const h = Math.max(300, Math.floor(rect.height));
     if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -268,8 +279,8 @@
   // --- SPECIES 1: ORBITAL MARKOV CONSTELLATION ---
   function drawMarkov(w, h, pal, sim, gen) {
     const cx = w * 0.5;
-    const cy = h * 0.51;
-    const maxR = Math.min(w * 0.37, h * 0.38);
+    const cy = h * 0.54;
+    const maxR = Math.min(w * 0.34, h * 0.34);
 
     const bgGrad = ctx.createRadialGradient(cx, cy, maxR * 0.08, cx, cy, maxR * 1.45);
     bgGrad.addColorStop(0, pal.light ? "rgba(159,99,24,0.06)" : "rgba(217,155,67,0.07)");
@@ -292,17 +303,14 @@
     }
     ctx.restore();
 
+    // Clean top-center orbital legend (zero orb or perimeter-arc collisions!)
     ctx.save();
     ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";
-    ctx.fillStyle = pal.muted;
-    ctx.globalAlpha = 0.78;
     ctx.textAlign = "center";
-    ctx.fillText("MODAL CORE", cx, cy - maxR * 0.34 - 6);
-    ctx.fillText("LONG-TAIL HALO", cx, cy - maxR * 1.02 - 8);
-    ctx.textAlign = "left";
-    ctx.fillText(`Modal Core: ${gen.viz.modalSharePct}%`, 14, 22);
-    ctx.textAlign = "right";
-    ctx.fillText(`Order-${gen.viz.order} · T=${gen.viz.temp.toFixed(2)}`, w - 14, 22);
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = pal.muted;
+    ctx.globalAlpha = 0.82;
+    ctx.fillText(w < 420 ? "CORE (INNER) · RARE TAIL (OUTER)" : "INNER RING: MODAL CORE  ·  OUTER HALO: RARE TAIL", cx, 16);
     ctx.restore();
 
     // Ouroboros Serpent Perimeter Arc
@@ -507,11 +515,8 @@
 
     drawCollisionLabels(w, h, pal, labeled, [
       { x: cx, y: cy, w: 112, h: 52 },
-      { x: cx, y: cy - maxR * 0.34 - 6, w: 96, h: 18 },
-      { x: cx, y: cy - maxR * 1.02 - 8, w: 128, h: 18 },
-      { x: 90, y: 20, w: 170, h: 24 },
-      { x: w - 90, y: 20, w: 170, h: 24 }
-    ], w < 440 ? 8 : 13);
+      { x: cx, y: 16, w: w, h: 28 }
+    ], w < 440 ? 7 : 12);
 
     // Center KPI
     ctx.save();
@@ -579,8 +584,8 @@
   function drawEmbeddingRag(w, h, pal, sim, gen) {
     const viz = gen.viz;
     const narrow = w < 460;
-    const padT = narrow ? 52 : 42;
-    const padB = 40;
+    const padT = narrow ? 38 : 34;
+    const padB = 34;
     const padSide = 26;
     const plotW = w - padSide * 2;
     const plotH = h - padT - padB;
@@ -590,29 +595,22 @@
     const mapX = (x) => ox + x * halfSpan;
     const mapY = (y) => oy - y * halfSpan;
 
-    // Top HUD
+    // Minimalist Top HUD (shows active vector source — 16-D Built-in or 384-D Pretrained MiniLM)
+    const srcLabel = viz.embeddingSource || "16-D Distributional (Built-in)";
+    const isPretrained = /384-D|MiniLM|Pretrained/i.test(srcLabel);
     ctx.save();
     ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.textBaseline = "middle";
-    if (narrow) {
-      ctx.textAlign = "left";
-      ctx.fillStyle = viz.selfRetrievalSharePct >= 60 ? pal.coral : pal.emerald;
-      ctx.fillText(`Self-RAG: ${viz.selfRetrievalSharePct}%`, 12, 16);
-      ctx.textAlign = "right";
-      ctx.fillStyle = pal.teal;
-      ctx.fillText(`Dispersion: ${viz.dispersionPct}%`, w - 12, 16);
-      ctx.textAlign = "left";
-      ctx.fillStyle = pal.muted;
-      ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";
-      ctx.fillText(`16-D Frozen -> 2D PCA · Drift ${viz.centroidDrift.toFixed(3)}`, 12, 34);
-    } else {
-      ctx.textAlign = "left";
-      ctx.fillStyle = pal.muted;
-      ctx.fillText(`16-D FROZEN VECTORS -> 2D PCA`, 14, 20);
-      ctx.textAlign = "right";
-      ctx.fillStyle = viz.selfRetrievalSharePct >= 60 ? pal.coral : pal.emerald;
-      ctx.fillText(`Self-RAG: ${viz.selfRetrievalSharePct}%   ·   Dispersion: ${viz.dispersionPct}%`, w - 14, 20);
-    }
+    ctx.textAlign = "left";
+    ctx.fillStyle = isPretrained ? pal.teal : pal.muted;
+    ctx.fillText(
+      narrow ? (isPretrained ? "384-D MINILM -> 2D PCA" : "16-D FROZEN -> 2D PCA") : `${srcLabel.toUpperCase()} -> 2D PCA`,
+      14,
+      18
+    );
+    ctx.textAlign = "right";
+    ctx.fillStyle = viz.centroidDrift >= 0.2 ? pal.coral : pal.muted;
+    ctx.fillText(`Drift ${viz.centroidDrift.toFixed(3)}`, w - 14, 18);
     ctx.restore();
 
     // PCA coordinate frame & crosshairs
@@ -1242,7 +1240,7 @@
     const viz = gen.viz;
     const narrow = w < 520;
     const featColors = [pal.teal, pal.emerald, pal.gold, pal.brass, pal.cyan, pal.coral];
-    const splitY = Math.round(h * 0.68);
+    const splitY = Math.round(h * 0.65);
 
     // Top HUD
     ctx.save();
@@ -1257,8 +1255,8 @@
     ctx.restore();
 
     // 6-Feature Activation Spectrogram
-    const topY = 36;
-    const availH = splitY - topY - 10;
+    const topY = 34;
+    const availH = splitY - topY - 8;
     const rowH = availH / 6;
 
     for (let i = 0; i < viz.features.length; i++) {
@@ -1282,22 +1280,22 @@
         ctx.textBaseline = "top";
         ctx.textAlign = "left";
         ctx.fillStyle = isDormant ? pal.muted : (i === 5 ? pal.coral : pal.ink);
-        ctx.fillText(f.name, 14, ry + 3);
+        ctx.fillText(f.name, 14, ry + 2);
 
         ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, monospace";
         ctx.textAlign = "right";
         ctx.fillStyle = isDormant ? pal.muted : color;
         const toks = isDormant ? "DORMANT" : f.topWords.slice(0, 2).join("·");
-        ctx.fillText(`${toks} ${f.score.toFixed(2)}`, w - 14, ry + 3);
+        ctx.fillText(`${toks} ${f.score.toFixed(2)}`, w - 14, ry + 2);
 
         const barX = 14;
         const barW = w - 28;
-        const barY = ry + rowH - 13;
+        const barY = ry + rowH - 11;
         ctx.fillStyle = pal.sidebar;
-        ctx.fillRect(barX, barY, barW, 8);
+        ctx.fillRect(barX, barY, barW, 7);
         ctx.fillStyle = isDormant ? pal.ash : color;
         ctx.globalAlpha = isDormant ? 0.35 : 0.92;
-        ctx.fillRect(barX, barY, barW * Math.max(0.015, Math.min(1, f.score)), 8);
+        ctx.fillRect(barX, barY, barW * Math.max(0.015, Math.min(1, f.score)), 7);
       } else {
         // Crisp 3-column desktop spectrogram row
         const nameW = 114;
@@ -1314,7 +1312,7 @@
         ctx.fillText(f.name, 14, midY);
 
         // Spectrogram track + calibration ticks
-        const barH = Math.min(16, Math.max(10, rowH - 18));
+        const barH = Math.min(14, Math.max(9, rowH - 14));
         const barY = midY - barH * 0.5;
         ctx.fillStyle = pal.sidebar;
         ctx.fillRect(barX, barY, barW, barH);
@@ -1363,7 +1361,7 @@
     ctx.restore();
 
     // Zone 2: Titans Surprise Write-Gate Gauge
-    const gY = splitY + 18;
+    const gY = splitY + 16;
     ctx.save();
     ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.textBaseline = "middle";
@@ -1377,8 +1375,8 @@
     // Surprise scale bar (0..8 bits)
     const meterX = 14;
     const meterW = w - 28;
-    const meterY = gY + 18;
-    const meterH = 16;
+    const meterY = gY + 14;
+    const meterH = 14;
     const maxBits = 8.0;
     const surpFrac = Math.max(0.02, Math.min(1, viz.meanSurpriseBits / maxBits));
     const thrFrac = Math.max(0.05, Math.min(0.95, viz.gateThresholdBits / maxBits));
@@ -1397,13 +1395,13 @@
     ctx.strokeStyle = pal.gold;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
-    ctx.moveTo(thrX, meterY - 5);
-    ctx.lineTo(thrX, meterY + meterH + 5);
+    ctx.moveTo(thrX, meterY - 4);
+    ctx.lineTo(thrX, meterY + meterH + 4);
     ctx.stroke();
 
     // Accept vs Echo-Reject Split Gauge
-    const splitBarY = meterY + meterH + 18;
-    const splitBarH = 16;
+    const splitBarY = meterY + meterH + 14;
+    const splitBarH = 14;
     const accFrac = Math.max(0, Math.min(1, viz.writeGateAcceptPct / 100));
     ctx.fillStyle = pal.emerald;
     ctx.globalAlpha = 0.88;
@@ -1416,7 +1414,7 @@
     ctx.strokeRect(meterX, splitBarY, meterW, splitBarH);
 
     // Labels beneath split gauge (>=12px)
-    const lblY = splitBarY + splitBarH + 14;
+    const lblY = splitBarY + splitBarH + 13;
     ctx.font = "600 12px ui-monospace, SFMono-Regular, Menlo, monospace";
     ctx.textAlign = "left";
     ctx.fillStyle = pal.emerald;
@@ -1429,6 +1427,7 @@
 
   // Master frame loop
   function drawFrame(now) {
+    if (state.mainView !== "studio") return;
     const { w, h } = resizeCanvas();
     const pal = getCanvasPalette();
     const sim = state.sim;
@@ -1482,7 +1481,7 @@
     const base = state.baselineSim;
     if (!sim || !base) return;
 
-    const W = 420, H = 152, pL = 38, pR = 14, pT = 20, pB = 26;
+    const W = 420, H = 132, pL = 38, pR = 14, pT = 18, pB = 22;
     const plotW = W - pL - pR;
     const plotH = H - pT - pB;
     const xOf = (g) => pL + (g / 10) * plotW;
@@ -1498,18 +1497,18 @@
       `<text x="${pL - 6}" y="${yOf(100) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">100</text>`,
       `<text x="${pL - 6}" y="${yOf(50) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">50</text>`,
       `<text x="${pL - 6}" y="${yOf(0) + 4}" text-anchor="end" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">0%</text>`,
-      `<text x="${xOf(0)}" y="${H - 6}" text-anchor="start" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">G0</text>`,
-      `<text x="${xOf(5)}" y="${H - 6}" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">G5</text>`,
-      `<text x="${xOf(10)}" y="${H - 6}" text-anchor="end" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">G10</text>`,
+      `<text x="${xOf(0)}" y="${H - 5}" text-anchor="start" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">G0</text>`,
+      `<text x="${xOf(5)}" y="${H - 5}" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">G5</text>`,
+      `<text x="${xOf(10)}" y="${H - 5}" text-anchor="end" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">G10</text>`,
       `<polyline fill="none" stroke="var(--error,#e06c58)" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.68" points="${poly(base.generations, "vocabPct")}" />`,
       `<polyline fill="none" stroke="var(--accent,#4ec9b0)" stroke-width="2" points="${poly(sim.generations, "tailPct")}" />`,
       `<polyline fill="none" stroke="var(--primary,#d99b43)" stroke-width="2.4" points="${poly(sim.generations, "vocabPct")}" />`,
       `<line x1="${xOf(curG)}" y1="${pT}" x2="${xOf(curG)}" y2="${H - pB}" stroke="var(--foreground,#ece7dd)" stroke-width="1" stroke-dasharray="2 2" opacity="0.5" />`,
       `<circle cx="${xOf(curG)}" cy="${yOf(curPt.vocabPct)}" r="4.5" fill="var(--primary,#d99b43)" />`,
       `<circle cx="${xOf(curG)}" cy="${yOf(curPt.tailPct)}" r="3.8" fill="var(--accent,#4ec9b0)" />`,
-      `<text x="${pL + 2}" y="13" font-size="12" fill="var(--primary,#d99b43)" font-family="ui-monospace,monospace">— Vocab %</text>`,
-      `<text x="${pL + 92}" y="13" font-size="12" fill="var(--accent,#4ec9b0)" font-family="ui-monospace,monospace">— Rare Tail %</text>`,
-      `<text x="${pL + 206}" y="13" font-size="12" fill="var(--error,#e06c58)" font-family="ui-monospace,monospace">-- Collapse Base</text>`
+      `<text x="${pL + 2}" y="12" font-size="12" fill="var(--primary,#d99b43)" font-family="ui-monospace,monospace">— Vocab %</text>`,
+      `<text x="${pL + 92}" y="12" font-size="12" fill="var(--accent,#4ec9b0)" font-family="ui-monospace,monospace">— Rare Tail %</text>`,
+      `<text x="${pL + 206}" y="12" font-size="12" fill="var(--error,#e06c58)" font-family="ui-monospace,monospace">-- Base</text>`
     ].join("");
   }
 
@@ -1524,7 +1523,7 @@
         <button type="button" data-species-plate="${sp.id}" aria-pressed="${state.speciesId === sp.id ? "true" : "false"}" class="phase-key-btn">
           <span class="phase-key-title">${escapeHtml(SPECIES_KEY_LABELS[idx])}</span>
           <span class="phase-key-sub muted-ink tabular-nums">${baseG8.vocabPct}% → ${rescG8.vocabPct}% @ G8</span>
-          <span class="phase-key-sub ink-primary">Load in Stage ↗</span>
+          <span class="phase-key-sub ink-primary">Open in Studio ↗</span>
         </button>
       `;
     }).join("");
@@ -1532,9 +1531,8 @@
     keyWrap.querySelectorAll("[data-species-plate]").forEach((btn) => {
       btn.addEventListener("click", () => {
         setSpecies(btn.dataset.speciesPlate, true);
-        document.getElementById("section-stage").scrollIntoView({
-          behavior: reducedMotion ? "auto" : "smooth"
-        });
+        activateMainView("studio");
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
       });
     });
   }
@@ -1602,7 +1600,7 @@
     keyWrap.innerHTML = ATLAS_PANELS.map((ap) => `
       <button type="button" data-atlas-load="${ap.presetId}" aria-pressed="${state.activePresetId === ap.presetId ? "true" : "false"}" class="phase-key-btn">
         <span class="phase-key-title">${escapeHtml(ap.shortLabel)}</span>
-        <span class="phase-key-sub muted-ink">${escapeHtml(ap.detail)} · Load ↗</span>
+        <span class="phase-key-sub muted-ink">${escapeHtml(ap.detail)} · Open ↗</span>
       </button>
     `).join("");
 
@@ -1615,8 +1613,9 @@
         state.playing = false;
         document.getElementById("btn-play").textContent = "Play";
         applyConfig(preset.cfg, preset.id, 8, false);
+        activateMainView("studio");
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
         playGenerationChord(state.sim.generations[8]);
-        document.getElementById("section-stage").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
         showToast(`Loaded ${preset.title} from Fig. 3 Atlas`);
       });
     });
@@ -2037,6 +2036,53 @@ flowchart LR
     else if (state.speciesId === "sae-titans") cSae.classList.remove("hidden");
   }
 
+  const SPECIES_SHORT_MODE = {
+    "markov": "Tail Extinction",
+    "embedding-rag": "0-Weight Echo",
+    "attention-weights": "Attention Sink",
+    "text-diffusion": "Grey-Blur",
+    "sae-titans": "Surprise Gate"
+  };
+
+  function syncMiniLMControls(gen) {
+    const summaryEl = document.getElementById("rag-bank-summary");
+    const loadBtn = document.getElementById("btn-load-minilm");
+    const toggleBtn = document.getElementById("btn-toggle-minilm");
+    if (!summaryEl || !loadBtn || !toggleBtn) return;
+
+    const hasCached = Boolean(state.minilmCache[state.cfg.CORPUS]);
+    const usingLive = Boolean(state.usePretrainedEmb && hasCached);
+    const shortSrc = usingLive ? "384-D MiniLM (Pretrained)" : "16-D Built-in (0 MB)";
+    const bankText = gen && gen.viz
+      ? `Bank ${gen.viz.humanBankCount}H/${gen.viz.selfBankCount}S`
+      : "";
+
+    summaryEl.textContent = `${shortSrc} · ${bankText}`;
+
+    if (state.minilmLoading) {
+      loadBtn.disabled = true;
+      loadBtn.classList.remove("hidden");
+      toggleBtn.classList.add("hidden");
+      return;
+    }
+
+    loadBtn.disabled = false;
+    if (hasCached) {
+      loadBtn.classList.add("hidden");
+      toggleBtn.classList.remove("hidden");
+      toggleBtn.textContent = usingLive ? "Switch to 16-D Built-in" : "Switch to 384-D MiniLM";
+      toggleBtn.setAttribute("aria-pressed", usingLive ? "true" : "false");
+    } else if (state.minilmExtractor) {
+      loadBtn.classList.remove("hidden");
+      loadBtn.textContent = `Embed ${state.cfg.CORPUS.toUpperCase()} (384-D)`;
+      toggleBtn.classList.add("hidden");
+    } else {
+      loadBtn.classList.remove("hidden");
+      loadBtn.textContent = "Load Pretrained MiniLM (384-D)";
+      toggleBtn.classList.add("hidden");
+    }
+  }
+
   function updateDashboard() {
     const sim = state.sim;
     const base = state.baselineSim;
@@ -2046,14 +2092,15 @@ flowchart LR
     const spMetric = formatSpeciesKeyMetric(state.speciesId, gen);
 
     document.getElementById("active-species-banner").textContent = `${meta.index}/5 · ${meta.shortName}`;
-    document.getElementById("species-collapse-subtitle").textContent = `${meta.paradigm} · Collapse: ${meta.collapseMode}`;
+    document.getElementById("species-collapse-subtitle").textContent = SPECIES_SHORT_MODE[state.speciesId] || meta.collapseMode;
     const spBadge = document.getElementById("stage-species-metric");
     spBadge.textContent = `${spMetric.label}: ${spMetric.value}`;
     spBadge.className = `tabular-nums ${spMetric.bad ? "tag-collapse" : "tag-rescue"}`;
 
-    document.getElementById("stage-gen-badge").innerHTML = `<strong>GEN ${gen.g} / 10</strong>`;
-    document.getElementById("stage-corpus-badge").textContent = `CORPUS: ${state.cfg.CORPUS.toUpperCase()}`;
-    document.getElementById("stage-hint").textContent = SPECIES_HINTS[state.speciesId];
+    document.getElementById("stage-gen-badge").textContent = `GEN ${gen.g}/10`;
+    document.getElementById("stage-corpus-badge").textContent = state.cfg.CORPUS.toUpperCase();
+    const hintEl = document.getElementById("stage-hint");
+    if (hintEl) hintEl.textContent = SPECIES_HINTS[state.speciesId];
     document.getElementById("gen-slider").value = String(gen.g);
     document.getElementById("gen-slider-val").textContent = `G${gen.g}`;
 
@@ -2065,22 +2112,25 @@ flowchart LR
     if (state.speciesId === "attention-weights" && state.ablatedHead !== null) {
       badges.push(`<span class="tag-collapse">Head ${state.ablatedHead} Ablated</span>`);
     }
+    if (state.speciesId === "embedding-rag" && state.usePretrainedEmb && state.minilmCache[state.cfg.CORPUS]) {
+      badges.push(`<span class="tag-logic">384-D MiniLM</span>`);
+    }
     document.getElementById("stage-hatch-badges").innerHTML = badges.join(" · ");
 
     const g8 = sim.generations[8];
     const st = document.getElementById("regime-status");
     if (g8.vocabPct >= 55) {
-      st.className = "regime-val tag-rescue";
+      st.className = "tag-rescue";
       st.textContent = `GROUNDED SURVIVAL · ${g8.vocabPct}% @ G8`;
     } else if (g8.vocabPct >= 25) {
-      st.className = "regime-val tag-data";
+      st.className = "tag-data";
       st.textContent = `DELAYED DECAY · ${g8.vocabPct}% @ G8`;
     } else {
-      st.className = "regime-val tag-collapse";
+      st.className = "tag-collapse";
       st.textContent = `COLLAPSE ATTRACTOR · ${g8.vocabPct}% @ G8`;
     }
 
-    document.getElementById("telemetry-heading").textContent = `Autophagy Telemetry · ${meta.shortName} (G0 → G10)`;
+    document.getElementById("telemetry-heading").textContent = `Autophagy Curve · ${meta.shortName}`;
     document.getElementById("kpi-vocab").textContent = `${gen.vocabPct}%`;
     const vDiff = gen.vocabPct - baseGen.vocabPct;
     document.getElementById("kpi-vocab-delta").textContent = `${vDiff >= 0 ? "+" : ""}${vDiff}pt vs base`;
@@ -2096,11 +2146,10 @@ flowchart LR
     spKpiVal.className = `tabular-nums ${spMetric.bad ? "tag-collapse" : "tag-rescue"}`;
 
     if (state.speciesId === "embedding-rag") {
-      document.getElementById("rag-bank-summary").textContent =
-        `Frozen 16-D Vectors (0 weight updates) · Bank: ${gen.viz.humanBankCount} human / ${gen.viz.selfBankCount} self · Drift ${gen.viz.centroidDrift.toFixed(3)}`;
+      syncMiniLMControls(gen);
     } else if (state.speciesId === "sae-titans") {
       document.getElementById("sae-gate-summary").textContent =
-        `Top-K=${gen.viz.topK} Sparse Dictionary (6 Concepts) · Titans Gate θ=${gen.viz.gateThresholdBits}b · Accept ${gen.viz.writeGateAcceptPct}%`;
+        `Top-K=${gen.viz.topK} SAE (6 Concepts) · Titans Gate θ=${gen.viz.gateThresholdBits}b · Accept ${gen.viz.writeGateAcceptPct}%`;
     }
 
     document.getElementById("code-diff-pill").textContent = OM.diffSummary(state.cfg);
@@ -2125,12 +2174,22 @@ flowchart LR
     renderCircuitProbe();
   }
 
+  function getActiveCustomEmbeddings() {
+    if (state.speciesId !== "embedding-rag" || !state.usePretrainedEmb) return null;
+    return state.minilmCache[state.cfg.CORPUS] || null;
+  }
+
   function rerunCurrentSpecies() {
-    state.baselineSim = getBaselineSim(state.speciesId);
+    const activeEmb = getActiveCustomEmbeddings();
+    const baseEmb = (state.speciesId === "embedding-rag" && state.usePretrainedEmb)
+      ? (state.minilmCache[BASELINE_CFG.CORPUS] || null)
+      : null;
+    state.baselineSim = getBaselineSim(state.speciesId, baseEmb);
     state.sim = OM.runSpecies(state.speciesId, state.cfg, {
       ablatedSet: state.ablated,
       anchoredSet: state.anchored,
-      ablatedHead: state.speciesId === "attention-weights" ? state.ablatedHead : null
+      ablatedHead: state.speciesId === "attention-weights" ? state.ablatedHead : null,
+      customEmbeddings: activeEmb
     });
     initParticles(state.sim);
   }
@@ -2172,7 +2231,7 @@ flowchart LR
     rerunCurrentSpecies();
 
     document.getElementById("live-code-editor").value = OM.formatConfigCode(state.cfg);
-    document.getElementById("code-feedback").textContent = "Parsed 5/5 parameters · Seed 2026";
+    document.getElementById("code-feedback").textContent = "Parsed 5/5 · Seed 2026";
 
     const preset = PRESETS.find((p) => p.id === presetId);
     document.querySelectorAll("[data-preset-chip]").forEach((btn) => {
@@ -2204,6 +2263,16 @@ flowchart LR
     state.lastStepAt = performance.now();
     updateDashboard();
     renderP5Code();
+
+    if (
+      state.speciesId === "embedding-rag" &&
+      state.usePretrainedEmb &&
+      state.minilmExtractor &&
+      !state.minilmCache[state.cfg.CORPUS] &&
+      !state.minilmLoading
+    ) {
+      embedCorpusWithMiniLM(state.cfg.CORPUS);
+    }
   }
 
   function renderStepChips() {
@@ -2233,8 +2302,8 @@ flowchart LR
     const rescueG8 = getPresetSim(state.speciesId, rescuePreset).generations[8];
     const baseG8 = getBaselineSim(state.speciesId).generations[8];
 
-    document.getElementById("edits-heading").textContent = `5 Small Edits You Can Type by Hand in Class — ${meta.shortName}`;
-    document.getElementById("btn-run-full-rescue").textContent = `Jump to Full Rescue (${rescueG8.vocabPct}% @ G8)`;
+    document.getElementById("edits-heading").textContent = `5 Small Hand-Typed Edits — ${meta.shortName}`;
+    document.getElementById("btn-run-full-rescue").textContent = `Open Full Rescue (${rescueG8.vocabPct}% @ G8)`;
 
     const editsGrid = document.getElementById("edits-grid");
     editsGrid.innerHTML = PRESETS.filter((p) => p.id.startsWith("edit")).map((p) => {
@@ -2246,22 +2315,22 @@ flowchart LR
       const spShort = formatSpeciesMetricShort(state.speciesId, g8);
       return `
         <article class="edit-card hairline-t">
-          <div class="edit-card-body">
+          <div class="edit-card-top">
             <div class="edit-card-meta font-code">
               <span class="${tagCls}"><strong>[${p.kind}]</strong></span>
               <span class="muted-ink tabular-nums">G8: ${g8.vocabPct}% (${deltaStr}) · Tail ${g8.tailPct}%</span>
             </div>
             <h4 class="edit-card-title font-editorial">${escapeHtml(p.title)}</h4>
-            <div class="code-area code-diff-box font-code">
-              <div class="muted-ink diff-before">${escapeHtml(p.before)}</div>
-              <div class="tag-rescue diff-after">${escapeHtml(p.after)}</div>
+            <div class="code-area edit-diff-box font-code">
+              <div class="muted-ink edit-diff-before">${escapeHtml(p.before)}</div>
+              <div class="tag-rescue">${escapeHtml(p.after)}</div>
             </div>
             <div class="font-code muted-ink" style="font-size: 12px;">${escapeHtml(meta.shortName)}: <strong class="ink-strong">${escapeHtml(spShort)}</strong></div>
-            <p class="muted-ink" style="margin: 0; font-size: 12px; line-height: 1.55;">${escapeHtml(p.why)}</p>
-            <p class="edit-excerpt font-editorial">&ldquo;${escapeHtml(g8.sample)}&hellip;&rdquo;</p>
+            <p class="edit-card-why muted-ink">${escapeHtml(p.why)}</p>
+            <p class="edit-card-poem font-editorial">&ldquo;${escapeHtml(g8.sample)}&hellip;&rdquo;</p>
           </div>
           <button type="button" data-apply-edit="${p.id}" class="btn-subtle btn-block font-code">
-            Apply &amp; Watch Gen 8
+            Open &amp; Watch Gen 8 in Studio
           </button>
         </article>
       `;
@@ -2274,7 +2343,8 @@ flowchart LR
         state.playing = false;
         document.getElementById("btn-play").textContent = "Play";
         applyConfig(p.cfg, p.id, 8, false);
-        document.getElementById("section-stage").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        activateMainView("studio");
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
         showToast(`Applied ${p.title} on ${meta.shortName}`);
       });
     });
@@ -2903,9 +2973,157 @@ function sampleTemp(dist, temp, rng) {
     state.playing = false;
     document.getElementById("btn-play").textContent = "Play";
     applyConfig(p.cfg, p.id, 8, false);
-    document.getElementById("section-stage").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    activateMainView("studio");
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     showToast(`Full Rescue active (${state.sim.generations[8].vocabPct}% vocab @ G8)`);
   });
+
+  // 3-View Focused Workspace Navigation (Studio / Plates & Models / Class Kit)
+  const mainViews = [
+    { id: "studio", btn: "nav-studio", panel: "view-studio" },
+    { id: "manifest", btn: "nav-manifest", panel: "view-manifest" },
+    { id: "kit", btn: "nav-kit", panel: "view-kit" }
+  ];
+  function activateMainView(viewId) {
+    const valid = mainViews.some((v) => v.id === viewId);
+    const target = valid ? viewId : "studio";
+    state.mainView = target;
+    mainViews.forEach((v) => {
+      const active = v.id === target;
+      const btnEl = document.getElementById(v.btn);
+      const panelEl = document.getElementById(v.panel);
+      if (btnEl) btnEl.setAttribute("aria-selected", active ? "true" : "false");
+      if (panelEl) panelEl.classList.toggle("hidden", !active);
+    });
+    if (target === "studio") {
+      requestAnimationFrame((ts) => drawFrame(ts));
+    }
+  }
+  document.querySelectorAll("[data-main-view]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activateMainView(btn.dataset.mainView);
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  });
+
+  // Jump from Species 5 SAE bar to Local Gemma Scope 2 Recipe inside Plates & Models
+  const btnJumpRecipes = document.getElementById("btn-jump-recipes");
+  if (btnJumpRecipes) {
+    btnJumpRecipes.addEventListener("click", () => {
+      activateMainView("manifest");
+      const det = document.getElementById("section-recipes");
+      if (det) {
+        det.open = true;
+        setTimeout(() => {
+          det.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        }, 40);
+      }
+    });
+  }
+
+  // Opt-In Live Pretrained Embeddings (Transformers.js v3 + Xenova/all-MiniLM-L6-v2, 384-D)
+  // Strictly ZERO network requests on boot — dynamically imported ONLY on user click!
+  const MINILM_MODULE_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.1";
+
+  async function embedCorpusWithMiniLM(corpusKey) {
+    const loadBtn = document.getElementById("btn-load-minilm");
+    if (!state.minilmExtractor) return;
+    state.minilmLoading = true;
+    if (loadBtn) {
+      loadBtn.disabled = true;
+      loadBtn.textContent = `Embedding ${corpusKey.toUpperCase()}…`;
+    }
+    try {
+      const tokens = OM.tokenize(CORPORA[corpusKey] || CORPORA.basho);
+      const uniqueWords = Array.from(new Set(tokens));
+      const tensor = await state.minilmExtractor(uniqueWords, { pooling: "mean", normalize: true });
+      const rows = typeof tensor.tolist === "function" ? tensor.tolist() : [];
+      if (!rows.length || !Array.isArray(rows[0]) || rows[0].length < 8) {
+        throw new Error("Unexpected MiniLM tensor output");
+      }
+      const vectors = Object.create(null);
+      for (let i = 0; i < uniqueWords.length; i++) {
+        vectors[uniqueWords[i]] = rows[i];
+      }
+      state.minilmCache[corpusKey] = {
+        label: "384-D MiniLM (Pretrained)",
+        dim: rows[0].length,
+        vectors
+      };
+      state.usePretrainedEmb = true;
+      state.minilmLoading = false;
+      rerunCurrentSpecies();
+      updateDashboard();
+      showToast(`Live 384-D MiniLM active (${uniqueWords.length} ${corpusKey} words)`);
+    } catch (_) {
+      state.minilmLoading = false;
+      state.usePretrainedEmb = false;
+      syncMiniLMControls(state.sim && state.sim.generations[state.genIdx]);
+      showToast("Offline or CDN blocked — staying on 16-D Built-in vectors");
+    }
+  }
+
+  async function loadPretrainedMiniLM() {
+    if (state.minilmLoading) return;
+    const corpusKey = state.cfg.CORPUS;
+    if (state.minilmCache[corpusKey]) {
+      state.usePretrainedEmb = true;
+      rerunCurrentSpecies();
+      updateDashboard();
+      showToast(`Switched to 384-D MiniLM (${corpusKey})`);
+      return;
+    }
+    if (state.minilmExtractor) {
+      await embedCorpusWithMiniLM(corpusKey);
+      return;
+    }
+
+    const loadBtn = document.getElementById("btn-load-minilm");
+    state.minilmLoading = true;
+    if (loadBtn) {
+      loadBtn.disabled = true;
+      loadBtn.textContent = "Loading MiniLM WASM…";
+    }
+    try {
+      const mod = await import(MINILM_MODULE_URL);
+      if (mod.env) {
+        mod.env.allowLocalModels = false;
+      }
+      state.minilmExtractor = await mod.pipeline(
+        "feature-extraction",
+        "Xenova/all-MiniLM-L6-v2",
+        {
+          dtype: "q8",
+          progress_callback: (evt) => {
+            if (loadBtn && evt && evt.status === "progress" && typeof evt.progress === "number") {
+              loadBtn.textContent = `Loading MiniLM ${Math.round(evt.progress)}%…`;
+            }
+          }
+        }
+      );
+      await embedCorpusWithMiniLM(corpusKey);
+    } catch (_) {
+      state.minilmLoading = false;
+      state.usePretrainedEmb = false;
+      syncMiniLMControls(state.sim && state.sim.generations[state.genIdx]);
+      showToast("Offline or CDN blocked — staying on 16-D Built-in vectors");
+    }
+  }
+
+  const btnLoadMiniLM = document.getElementById("btn-load-minilm");
+  if (btnLoadMiniLM) {
+    btnLoadMiniLM.addEventListener("click", () => { loadPretrainedMiniLM(); });
+  }
+  const btnToggleMiniLM = document.getElementById("btn-toggle-minilm");
+  if (btnToggleMiniLM) {
+    btnToggleMiniLM.addEventListener("click", () => {
+      if (!state.minilmCache[state.cfg.CORPUS]) return;
+      state.usePretrainedEmb = !state.usePretrainedEmb;
+      rerunCurrentSpecies();
+      updateDashboard();
+      showToast(state.usePretrainedEmb ? "Switched to 384-D MiniLM (Pretrained)" : "Switched to 16-D Built-in vectors");
+    });
+  }
 
   // Masthead Actions (Sound, Snapshot PNG, Dual Theme)
   document.getElementById("btn-sound").addEventListener("click", () => {
@@ -2940,7 +3158,7 @@ function sampleTemp(dist, temp, rng) {
   });
 
   function syncThemeBtn() {
-    document.getElementById("btn-theme").textContent = isLight() ? "Theme: Paper" : "Theme: Dark";
+    document.getElementById("btn-theme").textContent = isLight() ? "Paper" : "Dark";
   }
 
   document.getElementById("btn-theme").addEventListener("click", () => {
@@ -2953,12 +3171,12 @@ function sampleTemp(dist, temp, rng) {
     drawFrame(performance.now());
   });
 
-  // Companion 4-Tab Switcher
+  // Class Kit 4-Tab Switcher (matches Dec 10 classroom priority order)
   const tabMap = [
     { btn: "tab-edits", panel: "panel-edits" },
-    { btn: "tab-diagrams", panel: "panel-diagrams" },
+    { btn: "tab-mimi", panel: "panel-mimi" },
     { btn: "tab-p5", panel: "panel-p5" },
-    { btn: "tab-mimi", panel: "panel-mimi" }
+    { btn: "tab-diagrams", panel: "panel-diagrams" }
   ];
   function activateKitTab(index) {
     tabMap.forEach((item, i) => {
@@ -2970,6 +3188,14 @@ function sampleTemp(dist, temp, rng) {
   tabMap.forEach((item, idx) => {
     document.getElementById(item.btn).addEventListener("click", () => activateKitTab(idx));
   });
+
+  // Printable 3x5 Index Card Button
+  const btnPrintCard = document.getElementById("btn-print-card");
+  if (btnPrintCard) {
+    btnPrintCard.addEventListener("click", () => {
+      window.print();
+    });
+  }
 
   // p5.js & Mimi TSV/CSV Exporters
   document.getElementById("chk-sync-p5").addEventListener("change", renderP5Code);
@@ -3030,8 +3256,12 @@ function sampleTemp(dist, temp, rng) {
       setGeneration((state.genIdx + 10) % 11, true);
     } else if (e.key === "r" || e.key === "R") {
       setGeneration(0, true);
-    } else if (e.key >= "1" && e.key <= "4") {
-      activateKitTab(parseInt(e.key, 10) - 1);
+    } else if (e.key === "1") {
+      activateMainView("studio");
+    } else if (e.key === "2") {
+      activateMainView("manifest");
+    } else if (e.key === "3") {
+      activateMainView("kit");
     }
   });
 
@@ -3048,5 +3278,6 @@ function sampleTemp(dist, temp, rng) {
   applyConfig(BASELINE_CFG, "baseline", 0, false);
   renderEditsPlaybook();
   renderMimiTable();
+  activateMainView("studio");
   requestAnimationFrame(animate);
 })();

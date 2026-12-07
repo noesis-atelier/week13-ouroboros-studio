@@ -368,3 +368,38 @@ test("13. Browser UMD global mounting (window.OuroborosModels) works without Com
   assert.equal(res.generations[8].vocabPct, 13);
 });
 
+test("14. Species 2 customEmbeddings supports 384-D pretrained vectors with fast matrix-free PCA", () => {
+  const base = M.runSpecies("embedding-rag", M.BASELINE_CFG);
+  assert.equal(base.generations[0].viz.dim, 16);
+  assert.match(base.generations[0].viz.embeddingSource, /16-D/);
+
+  const vectors = Object.create(null);
+  base.baseVocab.forEach((word, idx) => {
+    const v = new Float32Array(384);
+    for (let d = 0; d < 384; d++) {
+      v[d] = Math.sin((idx + 1) * 0.73 + d * 0.19) + 0.4 * Math.cos((idx + 3) * 1.11 - d * 0.07);
+    }
+    vectors[word] = v;
+  });
+
+  const t0 = performance.now();
+  const customBase = M.runSpecies("embedding-rag", M.BASELINE_CFG, {
+    customEmbeddings: { label: "384-D MiniLM (Pretrained)", dim: 384, vectors }
+  });
+  const customRescue = M.runSpecies("embedding-rag", M.PRESETS[6].cfg, {
+    customEmbeddings: { label: "384-D MiniLM (Pretrained)", dim: 384, vectors }
+  });
+  const dt = performance.now() - t0;
+
+  assert.equal(customBase.generations[0].viz.dim, 384);
+  assert.equal(customBase.generations[0].viz.embeddingSource, "384-D MiniLM (Pretrained)");
+  assert.equal(customBase.generations[8].viz.points.length, base.baseVocab.length);
+  for (const pt of customBase.generations[8].viz.points) {
+    assert.ok(Number.isFinite(pt.x) && Number.isFinite(pt.y), "384-D PCA coords must be finite");
+  }
+  assert.ok(customRescue.generations[8].vocabPct > customBase.generations[8].vocabPct + 25,
+    `384-D rescue (${customRescue.generations[8].vocabPct}%) must beat collapse (${customBase.generations[8].vocabPct}%)`);
+  assert.ok(dt < 250, `384-D embedding-rag + PCA took ${dt.toFixed(1)}ms (>=250ms budget)`);
+});
+
+
