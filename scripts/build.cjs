@@ -22,6 +22,13 @@ const MANIFEST_FILES = [
   "quiet-studies.js",
 ];
 
+const EMBODIED_FILES = [
+  "embodied.html",
+  "embodied.css",
+  "ouroboros-nano.js",
+  "embodied-app.js",
+];
+
 function sha256Buffer(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
 }
@@ -99,6 +106,15 @@ function buildManifestPortableHtml(manifestHtml, manifestCssText, quietStudiesJs
   return out.endsWith("\n") ? out : `${out}\n`;
 }
 
+function buildEmbodiedPortableHtml(embodiedHtml, embodiedCssText, weightsJs, nanoJs, embodiedAppJs) {
+  let out = inlineStylesheet(embodiedHtml, "embodied.css", embodiedCssText);
+  out = inlineScript(out, "weights/ouroboros-nano-weights.js", weightsJs).html;
+  out = inlineScript(out, "ouroboros-nano.js", nanoJs).html;
+  out = inlineScript(out, "embodied-app.js", embodiedAppJs).html;
+
+  return out.endsWith("\n") ? out : `${out}\n`;
+}
+
 function listFilesRecursive(baseDir, currentDir = baseDir) {
   const results = [];
   const entries = fs.readdirSync(currentDir, { withFileTypes: true });
@@ -140,24 +156,34 @@ function buildAll(rootDir = ROOT_DIR) {
   const distDir = path.join(rootDir, "dist");
   const imagesSrcDir = path.join(rootDir, "images");
   const distImagesDir = path.join(distDir, "images");
+  const weightsSrcPath = path.join(rootDir, "weights", "ouroboros-nano-weights.json");
+  const distWeightsDir = path.join(distDir, "weights");
 
-  const allRequired = [...REQUIRED_FILES, ...MANIFEST_FILES];
+  const allRequired = [...REQUIRED_FILES, ...MANIFEST_FILES, ...EMBODIED_FILES];
   const missing = allRequired.filter((fileName) => !fs.existsSync(path.join(rootDir, fileName)));
+  if (!fs.existsSync(weightsSrcPath)) missing.push("weights/ouroboros-nano-weights.json");
   if (missing.length > 0) {
     throw new Error(
       `Cannot build week13-ouroboros-studio: missing required source file(s): ${missing.join(", ")}. ` +
-        "Ensure all studio and manifest modules are present before running npm run build."
+        "Ensure all studio, manifest, embodied, and weights modules are present before running npm run build."
     );
   }
 
-  // Clean and recreate dist/ and dist/images/
+  // Clean and recreate dist/, dist/images/, dist/weights/
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distImagesDir, { recursive: true });
+  fs.mkdirSync(distWeightsDir, { recursive: true });
 
-  // Copy core static files + Quiet Machines manifest files
+  // Copy core static files + Quiet Machines manifest + Embodied real-weights files
   for (const fileName of allRequired) {
     fs.copyFileSync(path.join(rootDir, fileName), path.join(distDir, fileName));
   }
+
+  // Copy weights JSON + emit browser-safe JS wrapper (works cleanly over HTTP & file://)
+  const weightsJsonText = fs.readFileSync(weightsSrcPath, "utf8").trim();
+  const weightsJsText = `window.__OUROBOROS_NANO_WEIGHTS__ = ${weightsJsonText};\n`;
+  fs.writeFileSync(path.join(distWeightsDir, "ouroboros-nano-weights.json"), `${weightsJsonText}\n`, "utf8");
+  fs.writeFileSync(path.join(distWeightsDir, "ouroboros-nano-weights.js"), weightsJsText, "utf8");
 
   // Copy all images/*.png deterministically
   let pngCount = 0;
@@ -180,16 +206,28 @@ function buildAll(rootDir = ROOT_DIR) {
   const modelsJs = fs.readFileSync(path.join(rootDir, "ouroboros-models.js"), "utf8");
   const appJs = fs.readFileSync(path.join(rootDir, "studio-app.js"), "utf8");
   const portableHtml = buildPortableHtml(indexHtml, cssText, modelsJs, appJs);
-  const portablePath = path.join(distDir, "portable.html");
-  fs.writeFileSync(portablePath, portableHtml, "utf8");
+  fs.writeFileSync(path.join(distDir, "portable.html"), portableHtml, "utf8");
 
-  // Emit self-contained dist/quiet-manifest-portable.html with manifest CSS + quiet-studies JS inlined
+  // Emit self-contained dist/quiet-manifest-portable.html
   const manifestHtml = fs.readFileSync(path.join(rootDir, "manifest.html"), "utf8");
   const manifestCssText = fs.readFileSync(path.join(rootDir, "manifest.css"), "utf8");
   const quietStudiesJs = fs.readFileSync(path.join(rootDir, "quiet-studies.js"), "utf8");
   const quietPortableHtml = buildManifestPortableHtml(manifestHtml, manifestCssText, quietStudiesJs);
-  const quietPortablePath = path.join(distDir, "quiet-manifest-portable.html");
-  fs.writeFileSync(quietPortablePath, quietPortableHtml, "utf8");
+  fs.writeFileSync(path.join(distDir, "quiet-manifest-portable.html"), quietPortableHtml, "utf8");
+
+  // Emit self-contained dist/embodied-portable.html (CSS + real PyTorch weights + JS inlined)
+  const embodiedHtml = fs.readFileSync(path.join(rootDir, "embodied.html"), "utf8");
+  const embodiedCssText = fs.readFileSync(path.join(rootDir, "embodied.css"), "utf8");
+  const nanoJs = fs.readFileSync(path.join(rootDir, "ouroboros-nano.js"), "utf8");
+  const embodiedAppJs = fs.readFileSync(path.join(rootDir, "embodied-app.js"), "utf8");
+  const embodiedPortableHtml = buildEmbodiedPortableHtml(
+    embodiedHtml,
+    embodiedCssText,
+    weightsJsText,
+    nanoJs,
+    embodiedAppJs
+  );
+  fs.writeFileSync(path.join(distDir, "embodied-portable.html"), embodiedPortableHtml, "utf8");
 
   // GitHub Pages static marker
   fs.writeFileSync(path.join(distDir, ".nojekyll"), "", "utf8");
@@ -206,18 +244,20 @@ function buildAll(rootDir = ROOT_DIR) {
     portable_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html",
     quiet_manifest_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/manifest.html",
     quiet_manifest_portable_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/quiet-manifest-portable.html",
+    embodied_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/embodied.html",
+    embodied_portable_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/embodied-portable.html",
     manifest_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json",
     asset_count: assets.length,
     total_bytes: totalBytes,
     assets,
   };
-  const manifestPath = path.join(distDir, "MANIFEST.json");
-  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+  fs.writeFileSync(path.join(distDir, "MANIFEST.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 
   return {
     distDir,
     portableBytes: Buffer.byteLength(portableHtml, "utf8"),
     quietPortableBytes: Buffer.byteLength(quietPortableHtml, "utf8"),
+    embodiedPortableBytes: Buffer.byteLength(embodiedPortableHtml, "utf8"),
     pngCount,
     assetCount: assets.length,
     totalBytes,
@@ -229,7 +269,7 @@ if (require.main === module) {
   try {
     const res = buildAll();
     console.log(
-      `Built dist/ (${res.assetCount} assets, ${res.pngCount} PNG plates, portable.html ${res.portableBytes} bytes, quiet-manifest-portable.html ${res.quietPortableBytes} bytes, total ${res.totalBytes} bytes)`
+      `Built dist/ (${res.assetCount} assets, ${res.pngCount} PNG plates, portable.html ${res.portableBytes} B, quiet-manifest-portable.html ${res.quietPortableBytes} B, embodied-portable.html ${res.embodiedPortableBytes} B, total ${res.totalBytes} B)`
     );
   } catch (err) {
     console.error(`[build] ${err.message}`);
@@ -240,10 +280,12 @@ if (require.main === module) {
 module.exports = {
   REQUIRED_FILES,
   MANIFEST_FILES,
+  EMBODIED_FILES,
   sha256Buffer,
   inlineStylesheet,
   buildPortableHtml,
   buildManifestPortableHtml,
+  buildEmbodiedPortableHtml,
   collectManifestAssets,
   buildAll,
 };

@@ -2,8 +2,11 @@
 
 Deterministic, zero-dependency observatory of recursive model collapse across **five genuine model species** (`Gen 0` to `Gen 10`), built for **NYU ITP ICM Week 13 Final**.
 
-- **Live GitHub Pages Studio:** [https://noesis-atelier.github.io/week13-ouroboros-studio/](https://noesis-atelier.github.io/week13-ouroboros-studio/)
-- **Single-File Portable Edition:** [portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html) *(inlined `studio.css`, `ouroboros-models.js`, and `studio-app.js`)*
+- **Live 5-Species Studio:** [https://noesis-atelier.github.io/week13-ouroboros-studio/](https://noesis-atelier.github.io/week13-ouroboros-studio/)
+- **Quiet Machines — Anti-Slop Poetic Manifest (~30-line Studies):** [manifest.html](https://noesis-atelier.github.io/week13-ouroboros-studio/manifest.html)
+- **Feed the Ouroboros — Embodied Real-Weights Stage (`Ouroboros-Nano` PyTorch):** [embodied.html](https://noesis-atelier.github.io/week13-ouroboros-studio/embodied.html) *(live room typing + Week-11 harmonic drone + `14,448` real PyTorch weights, JS↔PyTorch parity `< 1e-4`)*
+- **Reproducible PyTorch Pretraining Script:** [train/train_ouroboros_nano.py](train/train_ouroboros_nano.py) → [weights/ouroboros-nano-weights.json](weights/ouroboros-nano-weights.json)
+- **Single-File Portable Editions:** [portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html) · [quiet-manifest-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/quiet-manifest-portable.html) · [embodied-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/embodied-portable.html)
 - **Sealed Asset Manifest:** [MANIFEST.json](https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json) *(deterministic SHA-256 digests and byte sizes)*
 - **Pure p5.js Web Editor Sketch:** [ouroboros-p5-sketch.js](ouroboros-p5-sketch.js)
 
