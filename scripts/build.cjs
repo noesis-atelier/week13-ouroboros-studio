@@ -16,6 +16,12 @@ const REQUIRED_FILES = [
   "ouroboros-p5-sketch.js",
 ];
 
+const MANIFEST_FILES = [
+  "manifest.html",
+  "manifest.css",
+  "quiet-studies.js",
+];
+
 function sha256Buffer(buffer) {
   return crypto.createHash("sha256").update(buffer).digest("hex");
 }
@@ -38,6 +44,18 @@ function injectBeforeTag(html, closingTag, block) {
     return html.replace(re, () => `${block}\n${closingTag}`);
   }
   return `${html}\n${block}\n`;
+}
+
+function inlineStylesheet(html, fileName, cssText) {
+  const safeCss = escapeStyleContent(cssText.trimEnd());
+  const styleBlock = `<style data-inlined="${fileName}">\n${safeCss}\n</style>`;
+  const linkRe = new RegExp(
+    `<link\\b[^>]*href=(["'])(?:\\.\\/)?${escapeRegex(fileName)}(?:\\?[^"']*)?\\1[^>]*>`,
+    "i"
+  );
+  return linkRe.test(html)
+    ? html.replace(linkRe, () => styleBlock)
+    : injectBeforeTag(html, "</head>", styleBlock);
 }
 
 function inlineScript(html, fileName, jsText) {
@@ -67,17 +85,16 @@ function inlineScript(html, fileName, jsText) {
 }
 
 function buildPortableHtml(indexHtml, cssText, modelsJs, appJs) {
-  const safeCss = escapeStyleContent(cssText.trimEnd());
-  const styleBlock = `<style data-inlined="studio.css">\n${safeCss}\n</style>`;
-  const linkRe =
-    /<link\b[^>]*href=(["'])(?:\.\/)?studio\.css(?:\?[^"']*)?\1[^>]*>/i;
-
-  let out = linkRe.test(indexHtml)
-    ? indexHtml.replace(linkRe, () => styleBlock)
-    : injectBeforeTag(indexHtml, "</head>", styleBlock);
-
+  let out = inlineStylesheet(indexHtml, "studio.css", cssText);
   out = inlineScript(out, "ouroboros-models.js", modelsJs).html;
   out = inlineScript(out, "studio-app.js", appJs).html;
+
+  return out.endsWith("\n") ? out : `${out}\n`;
+}
+
+function buildManifestPortableHtml(manifestHtml, manifestCssText, quietStudiesJs) {
+  let out = inlineStylesheet(manifestHtml, "manifest.css", manifestCssText);
+  out = inlineScript(out, "quiet-studies.js", quietStudiesJs).html;
 
   return out.endsWith("\n") ? out : `${out}\n`;
 }
@@ -124,11 +141,12 @@ function buildAll(rootDir = ROOT_DIR) {
   const imagesSrcDir = path.join(rootDir, "images");
   const distImagesDir = path.join(distDir, "images");
 
-  const missing = REQUIRED_FILES.filter((fileName) => !fs.existsSync(path.join(rootDir, fileName)));
+  const allRequired = [...REQUIRED_FILES, ...MANIFEST_FILES];
+  const missing = allRequired.filter((fileName) => !fs.existsSync(path.join(rootDir, fileName)));
   if (missing.length > 0) {
     throw new Error(
       `Cannot build week13-ouroboros-studio: missing required source file(s): ${missing.join(", ")}. ` +
-        "Ensure all studio modules (index.html, studio.css, ouroboros-models.js, studio-app.js, ouroboros-p5-sketch.js) are present before running npm run build."
+        "Ensure all studio and manifest modules are present before running npm run build."
     );
   }
 
@@ -136,8 +154,8 @@ function buildAll(rootDir = ROOT_DIR) {
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distImagesDir, { recursive: true });
 
-  // Copy core static files
-  for (const fileName of REQUIRED_FILES) {
+  // Copy core static files + Quiet Machines manifest files
+  for (const fileName of allRequired) {
     fs.copyFileSync(path.join(rootDir, fileName), path.join(distDir, fileName));
   }
 
@@ -156,7 +174,7 @@ function buildAll(rootDir = ROOT_DIR) {
     }
   }
 
-  // Emit self-contained dist/portable.html with CSS + JS cleanly inlined
+  // Emit self-contained dist/portable.html with studio CSS + JS cleanly inlined
   const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
   const cssText = fs.readFileSync(path.join(rootDir, "studio.css"), "utf8");
   const modelsJs = fs.readFileSync(path.join(rootDir, "ouroboros-models.js"), "utf8");
@@ -164,6 +182,14 @@ function buildAll(rootDir = ROOT_DIR) {
   const portableHtml = buildPortableHtml(indexHtml, cssText, modelsJs, appJs);
   const portablePath = path.join(distDir, "portable.html");
   fs.writeFileSync(portablePath, portableHtml, "utf8");
+
+  // Emit self-contained dist/quiet-manifest-portable.html with manifest CSS + quiet-studies JS inlined
+  const manifestHtml = fs.readFileSync(path.join(rootDir, "manifest.html"), "utf8");
+  const manifestCssText = fs.readFileSync(path.join(rootDir, "manifest.css"), "utf8");
+  const quietStudiesJs = fs.readFileSync(path.join(rootDir, "quiet-studies.js"), "utf8");
+  const quietPortableHtml = buildManifestPortableHtml(manifestHtml, manifestCssText, quietStudiesJs);
+  const quietPortablePath = path.join(distDir, "quiet-manifest-portable.html");
+  fs.writeFileSync(quietPortablePath, quietPortableHtml, "utf8");
 
   // GitHub Pages static marker
   fs.writeFileSync(path.join(distDir, ".nojekyll"), "", "utf8");
@@ -178,6 +204,8 @@ function buildAll(rootDir = ROOT_DIR) {
     course: "NYU ITP ICM-2026-Media (Week 13 Final)",
     live_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/",
     portable_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html",
+    quiet_manifest_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/manifest.html",
+    quiet_manifest_portable_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/quiet-manifest-portable.html",
     manifest_url: "https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json",
     asset_count: assets.length,
     total_bytes: totalBytes,
@@ -189,6 +217,7 @@ function buildAll(rootDir = ROOT_DIR) {
   return {
     distDir,
     portableBytes: Buffer.byteLength(portableHtml, "utf8"),
+    quietPortableBytes: Buffer.byteLength(quietPortableHtml, "utf8"),
     pngCount,
     assetCount: assets.length,
     totalBytes,
@@ -200,7 +229,7 @@ if (require.main === module) {
   try {
     const res = buildAll();
     console.log(
-      `Built dist/ (${res.assetCount} assets, ${res.pngCount} PNG plates, portable.html ${res.portableBytes} bytes, total ${res.totalBytes} bytes)`
+      `Built dist/ (${res.assetCount} assets, ${res.pngCount} PNG plates, portable.html ${res.portableBytes} bytes, quiet-manifest-portable.html ${res.quietPortableBytes} bytes, total ${res.totalBytes} bytes)`
     );
   } catch (err) {
     console.error(`[build] ${err.message}`);
@@ -210,8 +239,11 @@ if (require.main === module) {
 
 module.exports = {
   REQUIRED_FILES,
+  MANIFEST_FILES,
   sha256Buffer,
+  inlineStylesheet,
   buildPortableHtml,
+  buildManifestPortableHtml,
   collectManifestAssets,
   buildAll,
 };
