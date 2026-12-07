@@ -1,0 +1,17 @@
+title = "week13-ouroboros-studio Tier-0 gitleaks config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tier0-hardcoded-home-path"
+description = "Disallow hardcoded local home paths."
+regex = '''(?:/[Uu]sers/|/home/|/mnt/[A-Za-z]/[Uu]sers/|[A-Za-z]:[/\\][Uu]sers[/\\])([A-Za-z0-9._-]+)[/\\]'''
+secretGroup = 1
+
+[[rules.allowlists]]
+paths = ['''(?:^|/)\.gitleaks\.toml$''']
+
+[allowlist]
+description = "Allowlist build output"
+paths = ['''(?:^|/)dist/''']

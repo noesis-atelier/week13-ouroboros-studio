@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ouroboros Glass-Box Studio — 5-Species SOTA Illustrated Manifest and live-coding NYU ITP ICM Week 13 Final demonstrating recursive AI Model Collapse across Markov, Embedding RAG, Attention Weights, Text Diffusion, and SAE + Titans." />
+  <title>Ouroboros Glass-Box Studio — 5-Species SOTA Manifest &amp; Live-Coding Studio</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="studio.css" />
+  <script>
+    // Early image fallback handler: flips cleanly to theme-aware schematic SVG if offline/detached
+    window.__ouroImgError = function (img) {
+      if (!img) return;
+      if (!img.dataset.triedAlt && img.dataset.fallbackSrc) {
+        img.dataset.triedAlt = "1";
+        img.src = img.dataset.fallbackSrc;
+        return;
+      }
+      var wrap = img.closest("[data-plate]");
+      if (!wrap) return;
+      var art = wrap.querySelector("[data-plate-art]");
+      var svg = wrap.querySelector("[data-plate-svg]");
+      var btnArt = wrap.querySelector('[data-plate-mode="art"]');
+      var btnSvg = wrap.querySelector('[data-plate-mode="svg"]');
+      if (art) art.classList.add("hidden");
+      if (svg) svg.classList.remove("hidden");
+      if (btnArt) btnArt.setAttribute("aria-pressed", "false");
+      if (btnSvg) btnSvg.setAttribute("aria-pressed", "true");
+    };
+  </script>
+</head>
+<body>
+  <!-- 2px Tufte Reading Progress Rule -->
+  <div id="scroll-rule" class="scroll-rule" aria-hidden="true"></div>
+
+  <!-- Minimal Swiss-Editorial Masthead (Zero Headline Biscuit Pills) -->
+  <header class="masthead hairline-b">
+    <div class="container masthead-inner">
+      <div class="masthead-brand">
+        <div class="eyebrow font-code muted-ink">
+          NYU ITP · ICM-2026-MEDIA · WEEK 13 FINAL · 5-SPECIES STUDIO
+        </div>
+        <h1 class="site-title font-editorial">Ouroboros Glass-Box Studio</h1>
+      </div>
+      <div class="masthead-actions font-code">
+        <a href="#section-stage" class="btn-subtle nav-link-desktop">Stage</a>
+        <a href="#section-manifest" class="btn-subtle nav-link-desktop">Manifest &amp; Plates</a>
+        <a href="#section-kit" class="btn-subtle nav-link-desktop">Class Kit</a>
+        <button id="btn-sound" type="button" aria-pressed="false" class="btn-subtle" title="Toggle Week-11 just-intonation harmonic collapse sonifier (muted by default)">
+          <span id="sound-dot" class="sound-dot" aria-hidden="true"></span>
+          <span id="sound-label">Sound: Off</span>
+        </button>
+        <button id="btn-snapshot" type="button" class="btn-subtle" title="Export current canvas frame as PNG">
+          Snapshot PNG
+        </button>
+        <button id="btn-theme" type="button" class="btn-subtle" title="Switch Darkroom / Warm Paper">
+          Theme: Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <!-- Editorial Thesis Banner (Tufte Hairline Measure — Zero Nested Cards) -->
+    <section class="thesis-banner hairline-b">
+      <div class="measure-prose">
+        <p class="thesis-lead font-editorial">
+          When a language model feeds on its own output, the rare long tail dies first — across every architecture.
+        </p>
+        <p class="thesis-body muted-ink">
+          Inspect <strong>five deterministic glass-box model species</strong> executing real math from <span class="font-code ink-strong">Gen 0 → Gen 10</span> in-browser with <strong>0 MB download</strong> and <strong>0 APIs</strong>, then hand-type <strong>5 small [DATA] &amp; [LOGIC] lines</strong> to ignite human grounding (<span class="font-code">Hatch 2</span>) and white-box tail gating (<span class="font-code">Hatch 4</span>).
+        </p>
+      </div>
+      <div class="thesis-meta font-code">
+        <div class="thesis-meta-item">
+          <span class="meta-label muted-ink">Current Regime</span>
+          <span id="regime-status" class="regime-val tag-collapse">COLLAPSE ATTRACTOR · 13% @ G8</span>
+        </div>
+        <div class="thesis-meta-item thesis-meta-divider">
+          <span class="meta-label muted-ink">Active Species</span>
+          <span id="active-species-banner" class="ink-strong">1/5 · Markov n-Gram</span>
+        </div>
+        <div class="thesis-meta-item thesis-meta-divider">
+          <span class="meta-label muted-ink">Determinism</span>
+          <span>Seed 2026 · 0 APIs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE 5-SPECIES HERO STAGE (LEFT) + 5-LINE LIVE-CODE STUDIO (RIGHT) -->
+    <section id="section-stage" class="stage-grid">
+      <!-- Left (7 cols): 5-Species Switcher + Dedicated 60fps Canvas + Transport + Live Poetry + Circuit Probe -->
+      <div class="surface-panel stage-panel">
+        <!-- Crisp 5-Species Switcher Directly Above Canvas -->
+        <div class="species-bar hairline-b font-code" role="group" aria-label="Select model species">
+          <button type="button" class="species-btn" data-species="markov" aria-pressed="true">1 · Markov</button>
+          <button type="button" class="species-btn" data-species="embedding-rag" aria-pressed="false">2 · Embeddings + RAG</button>
+          <button type="button" class="species-btn" data-species="attention-weights" aria-pressed="false">3 · Attention Weights</button>
+          <button type="button" class="species-btn" data-species="text-diffusion" aria-pressed="false">4 · Text Diffusion</button>
+          <button type="button" class="species-btn" data-species="sae-titans" aria-pressed="false">5 · SAE + Titans</button>
+        </div>
+
+        <!-- 1-Line Collapse Mechanism Subtitle for Active Species -->
+        <div class="species-subtitle-bar hairline-b font-code">
+          <span id="species-collapse-subtitle" class="muted-ink">Explicit Count-Table · Collapse: Tail Truncation &amp; Modal Cliché Loop (Shumailov 2024)</span>
+          <span id="stage-species-metric" class="tag-data tabular-nums">Modal Core: 17%</span>
+        </div>
+
+        <!-- Stage Status Header -->
+        <div class="stage-header hairline-b font-code">
+          <div class="stage-badges">
+            <span id="stage-gen-badge" class="ink-primary"><strong>GEN 0 / 10</strong></span>
+            <span id="stage-corpus-badge" class="muted-ink">CORPUS: BASHO</span>
+            <span id="stage-hatch-badges"></span>
+          </div>
+          <span id="stage-hint" class="muted-ink">Click any orbiting word to dissect transitions</span>
+        </div>
+
+        <!-- Dedicated 60fps / DPR-Sharp Canvas Renderer for All 5 Species -->
+        <div class="canvas-wrap">
+          <canvas id="ouro-canvas" aria-label="Interactive 5-species Ouroboros real-math glass-box visualization"></canvas>
+        </div>
+
+        <!-- Transport Scrubber -->
+        <div class="transport-bar hairline-t font-code">
+          <button id="btn-play" type="button" class="btn-primary">Pause</button>
+          <button id="btn-prev" type="button" class="btn-subtle">−1 Gen</button>
+          <button id="btn-next" type="button" class="btn-subtle">+1 Gen</button>
+          <button id="btn-reset" type="button" class="btn-subtle">Reset G0</button>
+          <label class="slider-label muted-ink">
+            <span>Gen</span>
+            <input id="gen-slider" type="range" min="0" max="10" step="1" value="0" />
+            <span id="gen-slider-val" class="slider-val tabular-nums ink-strong">G0</span>
+          </label>
+        </div>
+
+        <!-- Contextual Species-Specific Controls (Attention Head Ablation / Diffusion T=0..5 Scrubber / RAG / SAE) -->
+        <div id="species-controls-bar" class="species-controls-bar hairline-t surface-recess font-code hidden">
+          <!-- Attention Weights Controls -->
+          <div id="ctrl-attention" class="species-controls-group hidden">
+            <span class="muted-ink">Causal Head Ablation:</span>
+            <div class="seg-toggle" role="group" aria-label="Attention head ablation">
+              <button type="button" class="seg-btn" data-ablate-head="none" aria-pressed="true">Both Active</button>
+              <button type="button" class="seg-btn" data-ablate-head="0" aria-pressed="false">Ablate Head 0</button>
+              <button type="button" class="seg-btn" data-ablate-head="1" aria-pressed="false">Ablate Head 1</button>
+            </div>
+            <span class="muted-ink">View:</span>
+            <div class="seg-toggle" role="group" aria-label="Attention matrix view">
+              <button type="button" class="seg-btn" data-attn-view="combined" aria-pressed="true">Combined</button>
+              <button type="button" class="seg-btn" data-attn-view="0" aria-pressed="false">Head 0</button>
+              <button type="button" class="seg-btn" data-attn-view="1" aria-pressed="false">Head 1</button>
+            </div>
+          </div>
+
+          <!-- Text Diffusion T=0..5 Step Scrubber -->
+          <div id="ctrl-diffusion" class="species-controls-group hidden" style="width: 100%;">
+            <span class="muted-ink">Unmask Step (T=0..5):</span>
+            <div class="seg-toggle" role="group" aria-label="Diffusion denoising step">
+              <button type="button" class="seg-btn" data-diff-step="0" aria-pressed="false">T0</button>
+              <button type="button" class="seg-btn" data-diff-step="1" aria-pressed="false">T1</button>
+              <button type="button" class="seg-btn" data-diff-step="2" aria-pressed="false">T2</button>
+              <button type="button" class="seg-btn" data-diff-step="3" aria-pressed="false">T3</button>
+              <button type="button" class="seg-btn" data-diff-step="4" aria-pressed="false">T4</button>
+              <button type="button" class="seg-btn" data-diff-step="5" aria-pressed="true">T5</button>
+            </div>
+            <label class="slider-label muted-ink">
+              <input id="diff-slider" type="range" min="0" max="5" step="1" value="5" aria-label="Scrub diffusion unmasking step" />
+              <span id="diff-slider-val" class="slider-val tabular-nums ink-strong">T5</span>
+            </label>
+            <button id="btn-diff-replay" type="button" class="btn-subtle btn-sm">Animate T0→T5</button>
+          </div>
+
+          <!-- Embedding RAG Strip -->
+          <div id="ctrl-rag" class="species-controls-group hidden" style="width: 100%; justify-content: space-between;">
+            <span id="rag-bank-summary" class="muted-ink">Frozen 16-D Vectors (0 weight updates) · Bank: 16 human / 0 self</span>
+            <a href="#section-recipes" class="btn-subtle btn-sm">Upgrade to 384-D MiniLM Recipe ↓</a>
+          </div>
+
+          <!-- SAE + Titans Strip -->
+          <div id="ctrl-sae" class="species-controls-group hidden" style="width: 100%; justify-content: space-between;">
+            <span id="sae-gate-summary" class="muted-ink">Top-K=2 Sparse Dictionary (6 Concepts) · Titans Gate θ = 5.15 bits</span>
+            <a href="#section-recipes" class="btn-subtle btn-sm">Local Gemma Scope 2 Recipe ↓</a>
+          </div>
+        </div>
+
+        <!-- Live Generated Output Strip -->
+        <div class="poem-strip hairline-t surface-recess">
+          <div class="poem-strip-head font-code">
+            <span class="muted-ink">LIVE OUTPUT · <span id="poem-gen-label">Gen 0 · Authentic Human Seed</span></span>
+            <div class="poem-legend">
+              <span class="poem-rare">● Rare Tail</span>
+              <span class="poem-rescued">● Prism Rescued</span>
+              <span class="poem-loop">● Loop Cliché</span>
+            </div>
+          </div>
+          <p id="live-poem" class="live-poem font-editorial"></p>
+        </div>
+
+        <!-- Glass-Box Circuit Probe -->
+        <div id="circuit-inspector" class="circuit-probe hairline-t">
+          <div class="probe-top">
+            <div class="probe-ident font-code">
+              <span class="muted-ink">GLASS-BOX PROBE:</span>
+              <strong id="probe-word" class="probe-word tag-logic">click any word orb</strong>
+              <span id="probe-meta" class="muted-ink"></span>
+            </div>
+            <div id="probe-actions" class="probe-actions font-code hidden">
+              <button id="btn-ablate-word" type="button" class="btn-subtle btn-sm">Ablate (Silence)</button>
+              <button id="btn-anchor-word" type="button" class="btn-subtle btn-sm">Anchor (Pin)</button>
+              <button id="btn-clear-word" type="button" class="btn-subtle btn-sm">Clear</button>
+            </div>
+          </div>
+          <div id="probe-transitions" class="probe-transitions font-code muted-ink">
+            Click any orbiting word on the canvas to inspect its exact outgoing Markov transition probabilities, or silence/pin it live.
+          </div>
+        </div>
+      </div>
+
+      <!-- Right (5 cols): Unwrapped 5-Line Hand-Typed Editor + Rehearsal Chips + Tufte Telemetry -->
+      <div class="sidebar-col">
+        <!-- Live Hand-Typed Config Block -->
+        <div class="surface-panel panel-pad">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title font-editorial">Live Hand-Typed Config (5 Edits)</h2>
+              <p class="panel-sub muted-ink">Type directly during class or click any step below.</p>
+            </div>
+            <button id="btn-run-code" type="button" class="btn-primary font-code">
+              Run (⌘/Ctrl+↵)
+            </button>
+          </div>
+
+          <label for="live-code-editor" class="sr-only">Editable 5-line Ouroboros configuration code</label>
+          <textarea id="live-code-editor" rows="5" wrap="off" spellcheck="false" class="code-area font-code"></textarea>
+
+          <div class="code-feedback-row font-code">
+            <span id="code-feedback" class="muted-ink">Parsed 5/5 parameters · Seed 2026</span>
+            <span id="code-diff-pill" class="muted-ink">Baseline (0 edits)</span>
+          </div>
+
+          <!-- 7 Zero-Truncation Rehearsal Steps -->
+          <div class="chips-section hairline-t">
+            <div class="eyebrow font-code muted-ink">Rehearse the 5 Class Edits</div>
+            <div id="step-chips" class="step-chips-grid font-code"></div>
+          </div>
+
+          <!-- Presentation Cue (Tailored to Active Species & Preset!) -->
+          <div class="cue-section hairline-t">
+            <div class="eyebrow font-code ink-primary">Say Out Loud in Class</div>
+            <p id="demo-cue" class="cue-text muted-ink"></p>
+          </div>
+        </div>
+
+        <!-- Tufte Dual-Curve Telemetry Panel -->
+        <div class="surface-panel panel-pad">
+          <div class="panel-head">
+            <h2 id="telemetry-heading" class="panel-title font-editorial">Autophagy Telemetry (G0 → G10)</h2>
+            <span class="font-code muted-ink" style="font-size: 12px;">Dashed = Collapse Base</span>
+          </div>
+
+          <div class="kpi-grid hairline-t hairline-b">
+            <div class="kpi-cell">
+              <div class="kpi-label muted-ink">Vocab Alive</div>
+              <div id="kpi-vocab" class="kpi-val font-code tabular-nums">100%</div>
+              <div id="kpi-vocab-delta" class="kpi-sub font-code muted-ink">vs base</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label muted-ink">Rare Tail</div>
+              <div id="kpi-tail" class="kpi-val font-code tabular-nums">100%</div>
+              <div id="kpi-tail-delta" class="kpi-sub font-code muted-ink">vs base</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label muted-ink">Entropy (H)</div>
+              <div id="kpi-entropy" class="kpi-val font-code tabular-nums">5.96</div>
+              <div id="kpi-entropy-delta" class="kpi-sub font-code muted-ink">bits · G0</div>
+            </div>
+          </div>
+
+          <div id="species-kpi-strip" class="species-kpi-strip surface-recess font-code">
+            <span id="species-kpi-label" class="muted-ink">Species Metric · Modal Core Share</span>
+            <strong id="species-kpi-val" class="tabular-nums tag-data">17%</strong>
+          </div>
+
+          <div class="svg-wrap">
+            <svg id="telemetry-svg" viewBox="0 0 420 152" class="svg-fluid" role="img" aria-label="Generation 0 to 10 Vocabulary Survival and Rare Tail Retention chart for active model species"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRETRAINED, EMBEDDINGS, WEIGHTS & BEYOND? + 3 BESPOKE PLATES -->
+    <section id="section-manifest" class="manifest-section hairline-t">
+      <div class="measure-prose">
+        <div class="eyebrow font-code muted-ink">SOTA Architecture Manifest &amp; Visual Specimen Plates</div>
+        <h2 class="section-heading font-editorial">Pretrained Models, Embeddings, Weights &amp; Beyond?</h2>
+        <p class="section-sub muted-ink">
+          <strong class="ink-strong">Yes — via a strict Capability Ladder, not an opaque API wrapper.</strong>
+          Dropping a black-box cloud LLM into an artwork about Model Collapse destroys the glass box. Default to <span class="font-code ink-strong">Tier 0 (ouroboros-models.js)</span> for 5 real-math species running in ~60 ms with 0 MB download; opt into <span class="font-code ink-strong">Tier 1 (Transformers.js v3 MiniLM, 23 MB WASM)</span> for pretrained 384-D vectors, and pair locally with <span class="font-code ink-strong">Tier 3 (marimo on 127.0.0.1 + TransformerLens + SAELens + Gemma Scope 2)</span>.
+        </p>
+      </div>
+
+      <!-- Fig. 1 (Full-Width): 5-Species Architecture Specimen Plate + 5-Column Clickable Specimen Key -->
+      <figure data-plate="plate-species" class="surface-panel plate-card">
+        <div class="plate-head hairline-b font-code">
+          <span><strong>Fig. 1 · Five Model Species Architecture Specimen Plate</strong> (Click any column below to load into Stage)</span>
+          <div class="seg-toggle" role="group" aria-label="Fig 1 view toggle">
+            <button type="button" data-plate-mode="art" aria-pressed="true" class="seg-btn">Editorial Plate</button>
+            <button type="button" data-plate-mode="svg" aria-pressed="false" class="seg-btn">Schematic SVG</button>
+          </div>
+        </div>
+        <div data-plate-art class="plate-media">
+          <img
+            src="images/ouroboros_five_species_plate.png"
+            data-fallback-src="../images/ouroboros_five_species_plate.png"
+            alt="Five-column architectural specimen plate on matte obsidian charcoal separated by muted brass vertical hairlines depicting five model species: Column 1 shows a concentric brass and teal Markov orbital node ring; Column 2 shows a 3D constellation of gold, teal, and ivory vectors projecting cosine rays onto a dark glass plane; Column 3 shows an isometric smoked-glass attention weight matrix with burnished-gold and terracotta-coral diagonal cells and beam links; Column 4 shows four stacked frosted-glass diffusion planes dissolving noise shards into aligned crystalline tokens; Column 5 shows a faceted hexagonal emerald-teal SAE optical prism refracting rays into a glowing golden icosahedron Titans memory core."
+            decoding="async"
+            class="plate-img"
+            onerror="window.__ouroImgError(this)"
+          />
+        </div>
+        <div data-plate-svg class="plate-media plate-svg-pad hidden">
+          <svg viewBox="0 0 688 384" class="svg-fluid" role="img" aria-label="Schematic diagram of the five Ouroboros model species: Markov, Embeddings RAG, Attention Weights, Text Diffusion, and SAE plus Titans">
+            <rect x="0" y="0" width="688" height="384" fill="var(--background,#0d0f12)" />
+            <line x1="138" y1="22" x2="138" y2="362" stroke="var(--border,#2a303c)" />
+            <line x1="275" y1="22" x2="275" y2="362" stroke="var(--border,#2a303c)" />
+            <line x1="413" y1="22" x2="413" y2="362" stroke="var(--border,#2a303c)" />
+            <line x1="550" y1="22" x2="550" y2="362" stroke="var(--border,#2a303c)" />
+
+            <!-- Col 1: Markov -->
+            <text x="69" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">I · MARKOV</text>
+            <circle cx="69" cy="192" r="48" fill="none" stroke="var(--primary,#d99b43)" stroke-width="1.6" />
+            <circle cx="69" cy="192" r="30" fill="none" stroke="var(--accent,#4ec9b0)" stroke-width="1.4" stroke-dasharray="4 3" />
+            <circle cx="69" cy="144" r="6" fill="var(--primary,#d99b43)" />
+            <circle cx="69" cy="240" r="6" fill="var(--primary,#d99b43)" />
+            <circle cx="39" cy="192" r="5" fill="var(--accent,#4ec9b0)" />
+            <circle cx="99" cy="192" r="5" fill="var(--accent,#4ec9b0)" />
+            <text x="69" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">13% → 85%</text>
+            <text x="69" y="350" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Tail Loop</text>
+
+            <!-- Col 2: Embeddings + RAG -->
+            <text x="206" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">II · EMB-RAG</text>
+            <ellipse cx="206" cy="264" rx="44" ry="14" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" stroke-width="1.4" />
+            <line x1="206" y1="264" x2="178" y2="148" stroke="var(--primary,#d99b43)" stroke-width="1.2" opacity="0.7" />
+            <line x1="206" y1="264" x2="206" y2="122" stroke="var(--primary,#d99b43)" stroke-width="1.4" opacity="0.8" />
+            <line x1="206" y1="264" x2="236" y2="152" stroke="var(--accent,#4ec9b0)" stroke-width="1.3" opacity="0.8" />
+            <line x1="206" y1="264" x2="192" y2="176" stroke="var(--accent,#4ec9b0)" stroke-width="1.2" opacity="0.75" />
+            <circle cx="206" cy="122" r="6" fill="var(--primary,#d99b43)" />
+            <circle cx="178" cy="148" r="5.5" fill="var(--primary,#d99b43)" />
+            <circle cx="236" cy="152" r="5.5" fill="var(--accent,#4ec9b0)" />
+            <circle cx="192" cy="176" r="5" fill="var(--success,#52c987)" />
+            <text x="206" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">9% → 87%</text>
+            <text x="206" y="350" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">0-Wt Echo</text>
+
+            <!-- Col 3: Attention Weights -->
+            <text x="344" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">III · ATTN</text>
+            <rect x="298" y="140" width="22" height="22" fill="var(--error,#e06c58)" stroke="var(--border,#2a303c)" />
+            <rect x="320" y="140" width="22" height="22" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
+            <rect x="342" y="140" width="22" height="22" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
+            <rect x="364" y="140" width="22" height="22" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
+            <rect x="298" y="162" width="22" height="22" fill="var(--error,#e06c58)" opacity="0.82" stroke="var(--border,#2a303c)" />
+            <rect x="320" y="162" width="22" height="22" fill="var(--primary,#d99b43)" stroke="var(--border,#2a303c)" />
+            <rect x="342" y="162" width="22" height="22" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
+            <rect x="364" y="162" width="22" height="22" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
+            <rect x="298" y="184" width="22" height="22" fill="var(--primary,#d99b43)" opacity="0.7" stroke="var(--border,#2a303c)" />
+            <rect x="320" y="184" width="22" height="22" fill="var(--accent,#4ec9b0)" opacity="0.7" stroke="var(--border,#2a303c)" />
+            <rect x="342" y="184" width="22" height="22" fill="var(--primary,#d99b43)" stroke="var(--border,#2a303c)" />
+            <rect x="364" y="184" width="22" height="22" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
+            <rect x="298" y="206" width="22" height="22" fill="var(--error,#e06c58)" opacity="0.65" stroke="var(--border,#2a303c)" />
+            <rect x="320" y="206" width="22" height="22" fill="var(--accent,#4ec9b0)" opacity="0.6" stroke="var(--border,#2a303c)" />
+            <rect x="342" y="206" width="22" height="22" fill="var(--accent,#4ec9b0)" opacity="0.85" stroke="var(--border,#2a303c)" />
+            <rect x="364" y="206" width="22" height="22" fill="var(--primary,#d99b43)" stroke="var(--border,#2a303c)" />
+            <text x="344" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">5% → 77%</text>
+            <text x="344" y="350" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Attn Sink</text>
+
+            <!-- Col 4: Text Diffusion -->
+            <text x="481" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">IV · DIFFUSE</text>
+            <polygon points="481,96 523,116 481,136 439,116" fill="var(--card,#13161c)" stroke="var(--muted-foreground,#98938a)" stroke-dasharray="3 2" />
+            <polygon points="481,144 523,164 481,184 439,164" fill="var(--card,#13161c)" stroke="var(--primary,#d99b43)" opacity="0.7" />
+            <polygon points="481,192 523,212 481,232 439,212" fill="var(--card,#13161c)" stroke="var(--accent,#4ec9b0)" opacity="0.85" />
+            <polygon points="481,240 523,260 481,280 439,260" fill="var(--card,#13161c)" stroke="var(--success,#52c987)" stroke-width="1.6" />
+            <circle cx="468" cy="260" r="4" fill="var(--accent,#4ec9b0)" />
+            <circle cx="481" cy="260" r="4" fill="var(--success,#52c987)" />
+            <circle cx="494" cy="260" r="4" fill="var(--primary,#d99b43)" />
+            <text x="481" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">4% → 72%</text>
+            <text x="481" y="350" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Grey Blur</text>
+
+            <!-- Col 5: SAE + Titans -->
+            <text x="619" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">V · SAE+TIT</text>
+            <polygon points="619,92 643,106 643,166 619,180 595,166 595,106" fill="color-mix(in srgb, var(--accent,#4ec9b0) 14%, transparent)" stroke="var(--accent,#4ec9b0)" stroke-width="1.8" />
+            <line x1="605" y1="176" x2="600" y2="230" stroke="var(--accent,#4ec9b0)" stroke-width="1.3" />
+            <line x1="619" y1="180" x2="619" y2="224" stroke="var(--success,#52c987)" stroke-width="1.5" />
+            <line x1="633" y1="176" x2="638" y2="230" stroke="var(--primary,#d99b43)" stroke-width="1.3" />
+            <polygon points="619,224 643,238 643,266 619,280 595,266 595,238" fill="color-mix(in srgb, var(--primary,#d99b43) 18%, transparent)" stroke="var(--primary,#d99b43)" stroke-width="1.8" />
+            <text x="619" y="330" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">5% → 83%</text>
+            <text x="619" y="350" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Surprise Gate</text>
+          </svg>
+        </div>
+        <!-- 5-Column Clickable Specimen Key Directly Underneath Fig. 1 -->
+        <div id="species-plate-keys" class="species-keys-grid hairline-t font-code"></div>
+      </figure>
+
+      <!-- Fig. 2 & Fig. 3 Side-by-Side -->
+      <div class="plates-two-col">
+        <!-- Fig. 2: Autophagy Vortex & Glass-Box Prism Apparatus -->
+        <figure data-plate="plate-autophagy" class="surface-panel plate-card">
+          <div class="plate-head hairline-b font-code">
+            <span><strong>Fig. 2 · Autophagy Vortex &amp; Glass-Box Prism</strong></span>
+            <div class="seg-toggle" role="group" aria-label="Fig 2 view toggle">
+              <button type="button" data-plate-mode="art" aria-pressed="true" class="seg-btn">Editorial Plate</button>
+              <button type="button" data-plate-mode="svg" aria-pressed="false" class="seg-btn">Schematic SVG</button>
+            </div>
+          </div>
+          <div data-plate-art class="plate-media">
+            <img
+              src="images/ouroboros_autophagy_plate.png"
+              data-fallback-src="../images/ouroboros_autophagy_plate.png"
+              alt="Architectural scientific illustration on deep obsidian charcoal showing a circular Ouroboros ring of burnished gold and mineral teal orbs spiraling inward into a terracotta-grey collapse knot on the left while a crystalline hexagonal Glass-Box Interpretability Prism on the right refracts endangered emerald-teal rays outward into stable orbits anchored by six golden provenance beams."
+              decoding="async"
+              class="plate-img"
+              onerror="window.__ouroImgError(this)"
+            />
+          </div>
+          <div data-plate-svg class="plate-media plate-svg-pad hidden">
+            <svg viewBox="0 0 688 384" class="svg-fluid" role="img" aria-label="Architectural schematic of the Ouroboros Autophagy Loop and Glass-Box Interpretability Prism">
+              <rect x="0" y="0" width="688" height="384" fill="var(--background,#0d0f12)" />
+              <line x1="344" y1="24" x2="344" y2="360" stroke="var(--border,#2a303c)" stroke-dasharray="4 4" />
+              <circle cx="176" cy="196" r="114" fill="none" stroke="var(--border,#2a303c)" stroke-dasharray="3 5" />
+              <circle cx="176" cy="196" r="70" fill="none" stroke="var(--error,#e06c58)" stroke-opacity="0.55" stroke-width="1.5" />
+              <circle cx="176" cy="196" r="28" fill="color-mix(in srgb, var(--error,#e06c58) 22%, transparent)" stroke="var(--error,#e06c58)" stroke-width="2" />
+              <path d="M 88 124 Q 145 148 164 182" fill="none" stroke="var(--error,#e06c58)" stroke-width="1.8" />
+              <path d="M 248 274 Q 204 238 188 208" fill="none" stroke="var(--error,#e06c58)" stroke-width="1.8" />
+              <circle cx="88" cy="124" r="6" fill="var(--muted-foreground,#98938a)" opacity="0.55" />
+              <circle cx="248" cy="274" r="6" fill="var(--muted-foreground,#98938a)" opacity="0.55" />
+              <text x="176" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="var(--error,#e06c58)" font-family="ui-monospace,monospace">CLOSED-LOOP AUTOPHAGY</text>
+              <text x="176" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">13% CORE</text>
+              <text x="176" y="348" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Rare tail erodes to ash (HUMAN_MIX=0)</text>
+              <polygon points="512,76 614,136 614,256 512,316 410,256 410,136" fill="color-mix(in srgb, var(--accent,#4ec9b0) 7%, transparent)" stroke="var(--accent,#4ec9b0)" stroke-width="2" />
+              <circle cx="512" cy="196" r="76" fill="none" stroke="var(--primary,#d99b43)" stroke-width="1.6" stroke-dasharray="5 4" />
+              <line x1="512" y1="56" x2="512" y2="120" stroke="var(--primary,#d99b43)" stroke-width="1.8" />
+              <line x1="634" y1="196" x2="588" y2="196" stroke="var(--primary,#d99b43)" stroke-width="1.8" />
+              <line x1="390" y1="196" x2="436" y2="196" stroke="var(--primary,#d99b43)" stroke-width="1.8" />
+              <circle cx="512" cy="120" r="7" fill="var(--primary,#d99b43)" />
+              <circle cx="588" cy="196" r="7" fill="var(--success,#52c987)" />
+              <circle cx="436" cy="196" r="7" fill="var(--accent,#4ec9b0)" />
+              <circle cx="512" cy="272" r="7" fill="var(--success,#52c987)" />
+              <text x="512" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">GLASS-BOX PRISM RESCUE</text>
+              <text x="512" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">85% ALIVE</text>
+              <text x="512" y="348" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">H2 Human Anchor + H4 Tail Gate Prism</text>
+            </svg>
+          </div>
+          <figcaption class="plate-caption hairline-t muted-ink">
+            <strong class="ink-strong">Left:</strong> Closed-loop self-training pulls outer rare tokens into a tight terracotta modal vortex while abandoned words fracture into ash. <strong class="ink-strong">Right:</strong> Six burnished-gold provenance rays (<span class="font-code">HUMAN_MIX</span>) and the hexagonal crystalline Glass-Box Prism (<span class="font-code">TAIL_FLOOR</span>) refract endangered words back into stable orbit.
+          </figcaption>
+        </figure>
+
+        <!-- Fig. 3: Four-Regime Phase Specimen Atlas (Clickable Regime Loader + Live Data SVG) -->
+        <figure data-plate="plate-atlas" class="surface-panel plate-card">
+          <div class="plate-head hairline-b font-code">
+            <span><strong>Fig. 3 · Four-Regime Phase Specimen Atlas</strong></span>
+            <div class="seg-toggle" role="group" aria-label="Fig 3 view toggle">
+              <button type="button" data-plate-mode="art" aria-pressed="true" class="seg-btn">Editorial Plate</button>
+              <button type="button" data-plate-mode="svg" aria-pressed="false" class="seg-btn">Live Data SVG</button>
+            </div>
+          </div>
+          <div data-plate-art class="plate-media">
+            <img
+              src="images/ouroboros_phase_atlas.png"
+              data-fallback-src="../images/ouroboros_phase_atlas.png"
+              alt="Four-panel horizontal editorial specimen plate on matte obsidian charcoal separated by thin brass hairlines: Panel 1 shows a collapsing terracotta-grey spiral; Panel 2 shows singular 2-orb collapse inside faint ash dust; Panel 3 shows six golden provenance rays stabilizing a mid-density ring; Panel 4 shows a luminous hexagonal emerald-teal prism ringing a flourishing constellation of gold and teal spheres."
+              decoding="async"
+              class="plate-img"
+              onerror="window.__ouroImgError(this)"
+            />
+          </div>
+          <div data-plate-svg class="plate-media plate-svg-pad hidden">
+            <svg id="phase-atlas-svg" viewBox="0 0 688 384" class="svg-fluid" role="img" aria-label="Live data-driven 4-panel phase portrait comparing Collapse, Singularity, Provenance, and Full Rescue"></svg>
+          </div>
+          <div id="phase-atlas-keys" class="atlas-keys-grid hairline-t font-code"></div>
+        </figure>
+      </div>
+
+      <!-- 6-Tier "Pretrained Models, Embeddings, Weights & Beyond" Decision Matrix -->
+      <div class="surface-panel panel-pad">
+        <div class="panel-head">
+          <div class="measure-prose">
+            <div class="eyebrow font-code muted-ink">Dec 2026 Capability Ladder · Honest Engineering Tradeoffs</div>
+            <h3 class="kit-title font-editorial">Six-Tier Decision Matrix: Pretrained, Embeddings, Weights &amp; Beyond</h3>
+          </div>
+          <span class="font-code tag-rescue" style="font-size: 12px;">OSI-Allowlisted · 0 Banned Wrappers</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="tufte-table">
+            <thead>
+              <tr class="surface-recess font-code muted-ink">
+                <th>Tier</th>
+                <th>Runtime &amp; Representative Models</th>
+                <th>Cold Download &amp; Speed</th>
+                <th>Glass-Box Depth</th>
+                <th>Public Pages Fit</th>
+                <th>Week 13 Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="font-code ink-strong"><strong>Tier 0</strong><br /><span class="muted-ink">Browser Core</span></td>
+                <td><span class="font-code">ouroboros-models.js</span> (Seed 2026): Markov, 16-D Embedding RAG + 2D PCA, 2-Head Self-Attention (<span class="font-code">d=8</span> SGD), T=6 Masked Diffusion, Top-K SAE + Titans</td>
+                <td class="font-code tabular-nums"><strong>0 MB</strong><br />52–65 ms all 5</td>
+                <td><strong>100% White-Box:</strong> exact counts, 16-D vectors, real <span class="font-code">W_Q/W_K/W_V</span> grads, 8×8 matrices, SAE latents</td>
+                <td class="font-code tag-rescue">Native static HTML</td>
+                <td class="font-code tag-rescue"><strong>ADOPT AS DEFAULT</strong></td>
+              </tr>
+              <tr>
+                <td class="font-code ink-strong"><strong>Tier 1</strong><br /><span class="muted-ink">Opt-In WASM</span></td>
+                <td><span class="font-code">@huggingface/transformers@3</span> (<span class="font-code">Apache-2.0</span>) + <span class="font-code">Xenova/all-MiniLM-L6-v2</span> (<span class="font-code">q8</span>, 384-D, &gt;1B pairs)</td>
+                <td class="font-code tabular-nums">~23 MB ONNX<br />+ 4 MB WASM</td>
+                <td>Real frozen neural cosine geometry for Species 2 RAG; internal 384 dims opaque</td>
+                <td class="font-code tag-logic">Good (click opt-in)</td>
+                <td class="font-code tag-logic"><strong>OPT-IN BRIDGE</strong></td>
+              </tr>
+              <tr>
+                <td class="font-code ink-strong"><strong>Tier 2</strong><br /><span class="muted-ink">WebGPU SLM</span></td>
+                <td><span class="font-code">WebLLM</span> / <span class="font-code">Transformers.js</span> running <span class="font-code">SmolLM2-135M</span> or <span class="font-code">Qwen3-0.6B</span> (<span class="font-code">q4f16</span>)</td>
+                <td class="font-code tabular-nums">120–600 MB<br />+ WGSL shaders</td>
+                <td>Real neural decoding, but <strong>no live weight training</strong> and no attention/SAE hooks in browser</td>
+                <td class="font-code tag-data">Cautionary (VRAM)</td>
+                <td class="font-code tag-data"><strong>LAB DEMO ONLY</strong></td>
+              </tr>
+              <tr>
+                <td class="font-code ink-strong"><strong>Tier 3</strong><br /><span class="muted-ink">Local 127.0.0.1</span></td>
+                <td><span class="font-code">uv</span> + <span class="font-code">marimo</span> + <span class="font-code">TransformerLens (&lt;4.0)</span> + <span class="font-code">SAELens 6.54+</span> + <strong>Gemma Scope 2</strong> (<span class="font-code">Gemma 3</span> JumpReLU SAEs)</td>
+                <td class="font-code tabular-nums">0.6–55 GB local<br />MPS / CUDA</td>
+                <td><strong>Gold-Standard MechInterp:</strong> activation patching, head ablation, JumpReLU SAEs, <span class="font-code">circuit-tracer</span></td>
+                <td class="font-code muted-ink">Local loopback only</td>
+                <td class="font-code tag-rescue"><strong>LOCAL COMPANION</strong></td>
+              </tr>
+              <tr>
+                <td class="font-code ink-strong"><strong>Tier 4</strong><br /><span class="muted-ink">Memory Stack</span></td>
+                <td><span class="font-code">Letta</span> + <span class="font-code">Graphiti</span> + <span class="font-code">Qwen3-Embedding</span> + <span class="font-code">xerj</span> + <span class="font-code">PageIndex</span> + <span class="font-code">Graphify</span></td>
+                <td class="font-code tabular-nums">Local daemons<br />+ 0.6B–8B</td>
+                <td>Bi-temporal &amp; vectorless tree memory; directly tests Escape Hatch 2 against Self-RAG Collapse</td>
+                <td class="font-code muted-ink">Local agent infra</td>
+                <td class="font-code tag-logic"><strong>REFERENCE ARCH</strong></td>
+              </tr>
+              <tr>
+                <td class="font-code ink-strong"><strong>Tier 5</strong><br /><span class="muted-ink">Cloud APIs</span></td>
+                <td>Hosted frontier endpoints (OpenAI / Anthropic / Gemini)</td>
+                <td class="font-code tabular-nums">$ per call<br />Network latency</td>
+                <td><strong>Opaque Black-Box:</strong> zero weights, zero attention maps, zero SAE hooks, zero gradient control</td>
+                <td class="font-code tag-collapse">Incompatible (keys)</td>
+                <td class="font-code tag-collapse"><strong>SKIP FOR DEC 10</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="caveats-grid hairline-t">
+          <div>
+            <div class="font-code ink-primary"><strong>01 · SAEs Are Microscopes, Not Oracles</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">2026 audits show SAE dictionaries stay incomplete; always pair SAE latent probes against dense linear probes and random baselines in local notebooks.</p>
+          </div>
+          <div>
+            <div class="font-code tag-logic"><strong>02 · Narrow Verifiers Still Collapse</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Yi et al. (ICLR 2026) &amp; Qiao et al. (ICML 2026) prove biased verifiers shrink tail variance at a power-law rate — requiring <em>both</em> Hatch 2 and Hatch 4.</p>
+          </div>
+          <div>
+            <div class="font-code tag-collapse"><strong>03 · Zero-Weight-Update Collapse Is Real</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Druck &amp; Smith (Aug 2026) proved even 1 self-authored retrieved RAG chunk triggers paraphrase collapse in 79.6% of runs — proven live in Species 2 above.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opt-In Real Weights Lab Recipes (Zero Auto-Download Blocking Initial Load) -->
+      <div id="section-recipes" class="recipes-grid">
+        <div class="surface-panel recipe-block">
+          <div class="recipe-head">
+            <div>
+              <div class="eyebrow font-code tag-logic">Recipe A · Tier 1 Opt-In Browser WASM (~23 MB on click)</div>
+              <h3 class="panel-title font-editorial">Transformers.js v3 · Real 384-D MiniLM Embeddings</h3>
+              <p class="panel-sub muted-ink">Zero auto-download on page boot. Paste into a click handler to upgrade Species 2 to pretrained neural cosine geometry.</p>
+            </div>
+            <div class="recipe-actions font-code">
+              <button id="btn-copy-recipe-a" type="button" class="btn-primary btn-sm">Copy JS</button>
+              <button id="btn-dl-recipe-a" type="button" class="btn-subtle btn-sm">Download .mjs</button>
+            </div>
+          </div>
+          <pre id="recipe-a-code" class="code-area code-pre font-code"></pre>
+        </div>
+
+        <div class="surface-panel recipe-block">
+          <div class="recipe-head">
+            <div>
+              <div class="eyebrow font-code tag-rescue">Recipe B · Tier 3 Local 127.0.0.1 Open-Weight MechInterp</div>
+              <h3 class="panel-title font-editorial">uv + marimo + TransformerLens (&lt;4.0) + Gemma Scope 2</h3>
+              <p class="panel-sub muted-ink">Strictly local loopback (<span class="font-code">127.0.0.1</span>), PEP-723 isolated via <span class="font-code">uv run</span>, verified <span class="font-code">transformer-lens&lt;4.0</span> pin for <span class="font-code">SAELens 6.54+</span>.</p>
+            </div>
+            <div class="recipe-actions font-code">
+              <button id="btn-copy-recipe-b" type="button" class="btn-primary btn-sm">Copy Python</button>
+              <button id="btn-dl-recipe-b" type="button" class="btn-subtle btn-sm">Download .py</button>
+            </div>
+          </div>
+          <pre id="recipe-b-code" class="code-area code-pre font-code"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4 COMPANION EXECUTION TABS (GUARDED KEYS 1-4) -->
+    <section id="section-kit" class="surface-panel kit-panel">
+      <nav role="tablist" aria-label="Class Execution and SOTA Design Kit" class="kit-tablist hairline-b font-code">
+        <button id="tab-edits" role="tab" aria-selected="true" aria-controls="panel-edits" type="button" class="tab-btn">
+          1 · 5 Hand-Typed Edits (DATA + LOGIC)
+        </button>
+        <button id="tab-diagrams" role="tab" aria-selected="false" aria-controls="panel-diagrams" type="button" class="tab-btn">
+          2 · SOTA Diagrams &amp; Design Skills
+        </button>
+        <button id="tab-p5" role="tab" aria-selected="false" aria-controls="panel-p5" type="button" class="tab-btn">
+          3 · Pure p5.js Web Editor Sketch
+        </button>
+        <button id="tab-mimi" role="tab" aria-selected="false" aria-controls="panel-mimi" type="button" class="tab-btn">
+          4 · Mimi Spreadsheet &amp; Handwritten Card
+        </button>
+      </nav>
+
+      <!-- Tab 1: 5 Hand-Typed Edits (Live-Computed Deltas for Active Species) -->
+      <div id="panel-edits" role="tabpanel" aria-labelledby="tab-edits" class="kit-body">
+        <div class="kit-header">
+          <div class="measure-prose">
+            <h3 id="edits-heading" class="kit-title font-editorial">5 Small Edits You Can Type by Hand in Class — Markov n-Gram</h3>
+            <p class="panel-sub muted-ink">Satisfies Mimi's Week 13 prompt cleanly: 2 [DATA] edits + 3 [LOGIC] edits. Every metric below recomputes live for whichever of the 5 species is active above.</p>
+          </div>
+          <button id="btn-run-full-rescue" type="button" class="btn-primary font-code">
+            Jump to Full Rescue (85% @ G8)
+          </button>
+        </div>
+        <div id="edits-grid" class="edits-grid"></div>
+      </div>
+
+      <!-- Tab 2: SOTA Diagrams & Design Skills -->
+      <div id="panel-diagrams" role="tabpanel" aria-labelledby="tab-diagrams" class="kit-body hidden">
+        <div class="kit-header">
+          <div class="measure-prose">
+            <h3 class="kit-title font-editorial">SOTA Diagram-as-Code &amp; Illustration Craft</h3>
+            <p class="panel-sub muted-ink">
+              Pinned to the <span class="font-code">study-harness</span> <span class="font-code">diagram-and-handout</span> toolchain: <span class="font-code">d2 0.10.0</span> (TALA), <span class="font-code">mmdc 12.2.0</span> (ELK), <span class="font-code">typst 0.15.1</span> + <span class="font-code">@preview/cetz:0.5.2</span>, and inline semantic SVG.
+            </p>
+          </div>
+          <div class="kit-controls font-code">
+            <div class="seg-toggle" role="group" aria-label="Diagram engine switcher">
+              <button type="button" data-diag-engine="d2" aria-pressed="true" class="seg-btn">D2 0.10 (TALA)</button>
+              <button type="button" data-diag-engine="mermaid" aria-pressed="false" class="seg-btn">Mermaid 12 (ELK)</button>
+              <button type="button" data-diag-engine="typst" aria-pressed="false" class="seg-btn">Typst + CeTZ</button>
+              <button type="button" data-diag-engine="svg" aria-pressed="false" class="seg-btn">Semantic SVG</button>
+            </div>
+            <button id="btn-copy-diag" type="button" class="btn-primary">Copy Source</button>
+            <button id="btn-download-diag" type="button" class="btn-subtle">Download</button>
+          </div>
+        </div>
+
+        <div class="diag-grid">
+          <div class="diag-col">
+            <div class="diag-col-head font-code">
+              <span class="muted-ink">LIVE ARCHITECTURAL PREVIEW</span>
+              <span id="diag-cli-cmd" class="tag-logic">d2 --layout=tala --theme=200 ouroboros_5species.d2 ouroboros_5species.svg</span>
+            </div>
+            <div class="diag-svg-box surface-recess">
+              <svg id="diag-preview-svg" viewBox="0 0 600 326" class="svg-fluid" role="img" aria-label="Ouroboros 5-Species Glass-Box recursive pipeline architecture diagram"></svg>
+            </div>
+          </div>
+          <div class="diag-col">
+            <div class="diag-col-head font-code">
+              <span id="diag-filename" class="muted-ink">ouroboros_5species.d2</span>
+              <span id="diag-meta-tag" class="tag-logic">D2 0.10.0 · Open-Source TALA</span>
+            </div>
+            <pre id="diag-code-view" class="code-area code-pre font-code"></pre>
+          </div>
+        </div>
+
+        <div class="principles-grid hairline-t">
+          <div>
+            <div class="font-code ink-primary"><strong>01 · Zero-Text Plates + Separate Keys</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Generated editorial artwork stays pure optical geometry; all labels live in crisp HTML/SVG typography so text never blurs or garbles.</p>
+          </div>
+          <div>
+            <div class="font-code tag-logic"><strong>02 · Anti-Slop Mineral Palette</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Obsidian, warm paper, burnished gold, mineral teal, emerald, and terracotta coral — zero neon gradients, glowing outlines, biscuit pills, or 3-deep cards.</p>
+          </div>
+          <div>
+            <div class="font-code tag-rescue"><strong>03 · Offline-Resilient Art ↔ SVG</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Every plate carries an inline semantic SVG schematic with automatic <span class="font-code">onerror</span> fallback and live <span class="font-code">themechange</span> redraw.</p>
+          </div>
+          <div>
+            <div class="font-code ink-strong"><strong>04 · Zero-CDN Single-File Build</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Zero external CDNs, zero root token overrides, <span class="font-code">&gt;=12px</span> DOM &amp; SVG floor, and deterministic <span class="font-code">portable.html</span> packaging.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Pure p5.js Web Editor Sketch -->
+      <div id="panel-p5" role="tabpanel" aria-labelledby="tab-p5" class="kit-body hidden">
+        <div class="kit-header">
+          <div class="measure-prose">
+            <h3 class="kit-title font-editorial">Zero-Dependency `sketch.js` for p5.js Web Editor</h3>
+            <p class="panel-sub muted-ink">
+              Zero external files, zero CORS errors, deterministic <span class="font-code">randomSeed(2026)</span>. Lines 8–12 hold your 5 hand-typed class edits — synced automatically to your current CONFIG.
+            </p>
+          </div>
+          <div class="kit-controls font-code">
+            <label class="chk-label muted-ink">
+              <input id="chk-sync-p5" type="checkbox" checked />
+              <span>Sync current CONFIG</span>
+            </label>
+            <button id="btn-copy-p5" type="button" class="btn-primary">Copy sketch.js</button>
+            <button id="btn-download-p5" type="button" class="btn-subtle">Download .js</button>
+          </div>
+        </div>
+
+        <div class="p5-steps-grid hairline-t hairline-b">
+          <div>
+            <div class="font-code ink-primary"><strong>Step 1 · Open Editor (10s)</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Open <span class="font-code">editor.p5js.org</span>, select all in <span class="font-code">sketch.js</span>, and paste this file. Zero extra files or uploads.</p>
+          </div>
+          <div>
+            <div class="font-code ink-primary"><strong>Step 2 · Run Baseline (30s)</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Press Play. Let Gen 0→8 advance (~11s) so class watches Bashō collapse to 13% vocabulary.</p>
+          </div>
+          <div>
+            <div class="font-code ink-primary"><strong>Step 3 · Hand-Type Lines 8–12</strong></div>
+            <p class="muted-ink" style="margin: 4px 0 0;">Edit one line at a time, press Play, and use <span class="font-code">Space</span> / <span class="font-code">→</span> / <span class="font-code">R</span> to step through generations.</p>
+          </div>
+        </div>
+
+        <pre id="p5-code-view" class="code-area code-pre font-code" style="max-height: 380px;"></pre>
+      </div>
+
+      <!-- Tab 4: Mimi Spreadsheet Change-Log + Handwritten Index Card -->
+      <div id="panel-mimi" role="tabpanel" aria-labelledby="tab-mimi" class="kit-body hidden">
+        <div class="kit-header">
+          <div class="measure-prose">
+            <h3 id="mimi-heading" class="kit-title font-editorial">Mimi's Class Change-Log — Markov n-Gram</h3>
+            <p class="panel-sub muted-ink">Every metric below is computed live by <span class="font-code">OuroborosModels</span> for the active species — ready to paste directly into Mimi's Google Sheet.</p>
+          </div>
+          <div class="kit-controls font-code">
+            <button id="btn-copy-tsv" type="button" class="btn-primary">Copy TSV (Google Sheets)</button>
+            <button id="btn-download-csv" type="button" class="btn-subtle">Download CSV</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="tufte-table">
+            <thead>
+              <tr class="surface-recess font-code muted-ink">
+                <th>Step</th>
+                <th>Type</th>
+                <th>Hand-Typed Code Edit</th>
+                <th>G0 → G8 Vocab / Tail / H</th>
+                <th id="mimi-species-col">Species Metric</th>
+                <th>Gen 8 Output Excerpt</th>
+                <th>Why It Is Interesting</th>
+              </tr>
+            </thead>
+            <tbody id="mimi-log-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Printable Handwritten Index Card Reference -->
+        <div class="surface-recess index-card">
+          <div class="panel-head">
+            <h4 class="panel-title font-editorial">Handwritten Index-Card Cheat Sheet (Copy Onto Paper Before Thursday Dec 10)</h4>
+            <span class="font-code muted-ink" style="font-size: 12px;">Mimi Rule: "Notes should be handwritten" · 3-Min Demo</span>
+          </div>
+          <ol class="index-card-list">
+            <li><strong>0:00 · Baseline (<span class="font-code">basho, mix=0, order=1, temp=0.45, tail=0</span>):</strong> "Watch the outer teal halo — rare Bashō words die first. By Gen 8, 87% of vocabulary is gone and the model loops forever."</li>
+            <li><strong>0:35 · Edit 1 [DATA] (<span class="font-code">CORPUS = "america"</span>):</strong> "Swap to <em>America the Beautiful</em> — it collapses even harder (3% vocab: <em>'shining sea to shining sea'</em>). Collapse is structural, not poetic."</li>
+            <li><strong>1:05 · Edit 2 [DATA] (<span class="font-code">HUMAN_MIX = 0.25</span>):</strong> "Restore 25% fresh human text (Escape Hatch 2). Golden provenance beams ignite — collapse stops and vocab rebounds past 55%."</li>
+            <li><strong>1:35 · Edit 3 [LOGIC] (<span class="font-code">ORDER = 2</span>, <span class="font-code">HUMAN_MIX = 0</span>):</strong> "Bigram context makes lines read <em>fluently</em> — yet vocab is still 21%. Surface fluency hides silent memorization collapse!"</li>
+            <li><strong>2:05 · Edit 4 [LOGIC] (<span class="font-code">TEMP = 1.15</span>, <span class="font-code">ORDER = 1</span>):</strong> "Turn up temperature: breaks the greedy trap briefly, then still erodes to 29%. Heat delays death; it cannot cure it."</li>
+            <li><strong>2:35 · Edit 5 [LOGIC] (<span class="font-code">TAIL_FLOOR = 0.15</span>, <span class="font-code">TEMP = 0.45</span>):</strong> "Ignite the Glass-Box Prism (Escape Hatch 4): catches endangered tail tokens pre-commit — then click Species 2–5 to prove the same law hits RAG, Attention, Diffusion, and SAE+Titans."</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="studio-footer hairline-t font-code muted-ink">
+      <span>Ouroboros Glass-Box Studio · NYU ITP ICM Week 13 Final · Zero CDNs · MIT License</span>
+      <span>Keys: [Space] Play/Pause · [←/→] Gen · [R] Reset G0 · [1–4] Kit Tabs</span>
+    </footer>
+  </main>
+
+  <!-- Accessible Live Toast -->
+  <div id="toast" role="status" aria-live="polite" class="toast surface-panel font-code"></div>
+
+  <script src="ouroboros-models.js"></script>
+  <script src="studio-app.js"></script>
+</body>
+</html>

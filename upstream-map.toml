@@ -1,0 +1,18 @@
+[metadata]
+schema = "tier0.upstream-map.v1"
+org = "noesis-atelier"
+overlay = "illustration-learning"
+
+[upstreams]
+p5 = { repo = "https://github.com/processing/p5.js", spdx = "LGPL-2.1" }
+transformers_js = { repo = "https://github.com/huggingface/transformers.js", spdx = "Apache-2.0", optional = true }
+transformer_lens = { repo = "https://github.com/TransformerLensOrg/TransformerLens", spdx = "MIT" }
+sae_lens = { repo = "https://github.com/decoderesearch/SAELens", spdx = "MIT" }
+circuit_tracer = { repo = "https://github.com/decoderesearch/circuit-tracer", spdx = "MIT" }
+letta = { repo = "https://github.com/letta-ai/letta", spdx = "Apache-2.0" }
+graphiti = { repo = "https://github.com/getzep/graphiti", spdx = "Apache-2.0" }
+d2 = { repo = "https://github.com/terrastruct/d2", spdx = "MPL-2.0" }
+mermaid = { repo = "https://github.com/mermaid-js/mermaid", spdx = "MIT" }
+typst = { repo = "https://github.com/typst/typst", spdx = "Apache-2.0" }
+cetz = { repo = "https://github.com/cetz-package/cetz", spdx = "LGPL-3.0" }
+icm_media = { repo = "https://github.com/ITPNYU/ICM-2026-Media", spdx = "CC-BY-NC-SA-4.0" }
