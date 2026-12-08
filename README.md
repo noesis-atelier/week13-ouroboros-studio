@@ -1,58 +1,57 @@
-# Week 13 · Ouroboros Glass-Box Studio
+# Week 13 · Two Ways a Machine Forgets (`week13-ouroboros-studio`)
 
-Deterministic, zero-dependency observatory of recursive model collapse across **five genuine model species** (`Gen 0` to `Gen 10`), built for **NYU ITP ICM Week 13 Final**.
+An approachable, anti-slop live manifest for **NYU ITP ICM Week 13 Final** running **two real pretrained PyTorch micro-models** directly in the browser with zero boot CDNs and `< 1e-4` verified JS↔PyTorch numerical parity:
 
-- **Live 5-Species Studio:** [https://noesis-atelier.github.io/week13-ouroboros-studio/](https://noesis-atelier.github.io/week13-ouroboros-studio/)
-- **Quiet Machines — Anti-Slop Poetic Manifest (~30-line Studies):** [manifest.html](https://noesis-atelier.github.io/week13-ouroboros-studio/manifest.html)
-- **Feed the Ouroboros — Embodied Real-Weights Stage (`Ouroboros-Nano` PyTorch):** [embodied.html](https://noesis-atelier.github.io/week13-ouroboros-studio/embodied.html) *(live room typing + Week-11 harmonic drone + `14,448` real PyTorch weights, JS↔PyTorch parity `< 1e-4`)*
-- **Reproducible PyTorch Pretraining Script:** [train/train_ouroboros_nano.py](train/train_ouroboros_nano.py) → [weights/ouroboros-nano-weights.json](weights/ouroboros-nano-weights.json)
-- **Single-File Portable Editions:** [portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html) · [quiet-manifest-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/quiet-manifest-portable.html) · [embodied-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/embodied-portable.html)
-- **Sealed Asset Manifest:** [MANIFEST.json](https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json) *(deterministic SHA-256 digests and byte sizes)*
-- **Pure p5.js Web Editor Sketch:** [ouroboros-p5-sketch.js](ouroboros-p5-sketch.js)
+- **Live Unified Manifest (Root):** [https://noesis-atelier.github.io/week13-ouroboros-studio/](https://noesis-atelier.github.io/week13-ouroboros-studio/)
+  - **Part I · The Speaking Machine (`Ouroboros-Nano`):** Real 2-layer, 2-head PyTorch Transformer (`14,448` weights) contrasting `G8` Model Collapse (`5%` vocab, `2%` rare tail) vs. Titans-Rescued (`62%` vocab, `54%` rare tail — `27×` rare survival) with live room typing and opt-in Week-11 harmonic drone.
+  - **Part II · The Silent World (`JEPA-Nano`):** Real PyTorch LeCun World Model (`644` weights) contrasting unguarded Representation Collapse (`MSE 0.00002`, `R² 1.2%` — entire world crushed to 1 dot) vs. `VICReg` Grounded Manifold (`R² 99.9%`, `86.7%` random leaf noise filtered automatically, 8-step pure latent dreaming with zero pixel decoding).
+  - **Part III · Synthesis & Dec 10 Class Kit:** Plain-English comparison table, 5 hand-typed `[DATA]` + `[LOGIC]` class edits, 1-click **Copy TSV** for Mimi's Google Sheet, and printable **3×5 index card** (`@media print`).
+- **Companion Views (All Live):**
+  - **5-Species Glass-Box Lab:** [lab.html](https://noesis-atelier.github.io/week13-ouroboros-studio/lab.html) *(Markov, 16-D / opt-in 384-D MiniLM Embeddings + RAG, Attention Weights, Text Diffusion, SAE + Titans)*
+  - **Quiet Machines (5 ~30-Line Poetic Studies):** [manifest.html](https://noesis-atelier.github.io/week13-ouroboros-studio/manifest.html)
+  - **Full-Stage Embodied Transformer:** [embodied.html](https://noesis-atelier.github.io/week13-ouroboros-studio/embodied.html)
+- **Single-File Portable Editions:** [portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html) · [lab-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/lab-portable.html) · [quiet-manifest-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/quiet-manifest-portable.html) · [embodied-portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/embodied-portable.html)
+- **Standalone `p5.js` Sketch (~48 lines for `editor.p5js.org`):** [ouroboros-p5-sketch.js](ouroboros-p5-sketch.js)
+- **Sealed Asset Manifest:** [MANIFEST.json](https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json)
 
-![Five Model Species Specimen Plate](images/ouroboros_five_species_plate.png)
+![Quiet Machines Epigraph Engraving](images/quiet_machines_epigraph.png)
 
-## Five Deterministic Model Species (`ouroboros-models.js`)
+## Reproducible PyTorch Pretraining (`uv` + PyTorch CPU, Seed `2026`)
 
-Organized into three focused views (**1 · Studio**, **2 · Plates & Models**, **3 · Class Kit** with printable 3×5 rehearsal card), all five architectures run deterministically in-browser (Mulberry32 seed `2026`, zero external boot dependencies, zero faked animations) over three built-in corpora (`basho`, `america`, `cosmos`):
+Both real neural checkpoints are trained reproducibly on CPU in seconds and exported to JSON under [`weights/`](weights/):
 
-| # | Species ID | Architecture | Collapse Mechanism Exposed |
+```bash
+# Part I — Ouroboros-Nano (14,448 weights, G0..G8 Collapse vs Titans-Rescued)
+uv run --no-project --index-url https://download.pytorch.org/whl/cpu \
+  --with torch --with numpy train/train_ouroboros_nano.py
+
+# Part II — JEPA-Nano (644 weights, Collapsed guard=0 vs VICReg Grounded guard=1)
+uv run --no-project --index-url https://download.pytorch.org/whl/cpu \
+  --with torch --with numpy train/train_jepa_nano.py
+```
+
+| Model | File | Params | Collapsed Checkpoint | Rescued / Guarded Checkpoint | JS↔PyTorch Parity |
+|---|---|---:|---|---|---|
+| **Ouroboros-Nano** | [`weights/ouroboros-nano-weights.json`](weights/ouroboros-nano-weights.json) | `14,448` | `G8`: `5%` vocab, `2%` rare tail, `‖ΔW‖ = 68.18` | `G8`: `62%` vocab, `54%` rare tail (`27×`), `‖ΔW‖ = 20.13` | `< 1e-4` (`npm test`) |
+| **JEPA-Nano** | [`weights/jepa-nano-weights.json`](weights/jepa-nano-weights.json) | `644` | `guard=0`: `MSE 0.000018`, `std 0.004`, `R² 1.2%` | `guard=1`: `std 0.908`, `R² 99.9%`, `86.7%` noise cut | `< 1e-4` (`npm test`) |
+
+## Five Hand-Typed Class Demo Edits (`2 [DATA]` + `3 [LOGIC]`)
+
+| # | Type | Small Live Change | What Changes & Why It's Interesting |
 |---|---|---|---|
-| 1 | `markov` | Symbolic Autoregressive n-Gram (Order 1 / 2) | Discrete long-tail extinction and modal loop lock-in |
-| 2 | `embedding-rag` | 16-D Distributional Embeddings (default) + Opt-In Live Pretrained `all-MiniLM-L6-v2` (384-D WASM via `Transformers.js v3`) + Cosine Self-RAG | Self-authored retrieval centroid drift with zero weight updates |
-| 3 | `attention-weights` | Single-Layer 2-Head Self-Attention (`d=8`, real `W_Q`, `W_K`, `W_V` gradient updates) | Attention-sink concentration and routing entropy collapse |
-| 4 | `text-diffusion` | Discrete Masked Text Diffusion (`T=6` iterative unmasking steps) | Recursive mode-averaging and grey-blur homogenization |
-| 5 | `sae-titans` | Top-K Sparse Autoencoder (6 latent features) + Titans Surprise Write-Gate (`S(w) = -log2 p(w)`) | White-box feature inspection and surprise-gated tail preservation |
-
-## Five Hand-Typed Class Demo Edits (`[DATA]` + `[LOGIC]`)
-
-Both the interactive studio and the standalone `p5.js` sketch share the same five single-line edits at the top of the configuration block:
-
-| Edit | Layer | Parameter | Baseline -> Edited | Mechanism |
-|---|---|---|---|---|
-| 1 | `[DATA]` | `CORPUS` | `"basho"` -> `"america"` or `"cosmos"` | Swaps source distribution and tail density |
-| 2 | `[DATA]` | `HUMAN_MIX` | `0.00` -> `0.25` | Escape Hatch 2: fresh human-anchored token injection |
-| 3 | `[LOGIC]` | `ORDER` | `1` -> `2` | Expands Markov context window from unigram to bigram |
-| 4 | `[LOGIC]` | `TEMP` | `0.45` -> `1.15` | Raises sampling temperature to resist modal sharpness |
-| 5 | `[LOGIC]` | `TAIL_FLOOR` | `0.00` -> `0.15` | Escape Hatch 4: glass-box rare-tail preservation gate |
-
-## Pure `p5.js` Web Editor Quickstart
-
-1. Open [https://editor.p5js.org](https://editor.p5js.org).
-2. Copy the complete contents of [`ouroboros-p5-sketch.js`](ouroboros-p5-sketch.js) into `sketch.js` and press **Play**.
-3. Controls:
-   - `SPACE` — Play / pause automatic generation stepping (`Gen 0`..`10`)
-   - `RIGHT` / `LEFT` — Step forward or backward one generation
-   - `R` — Reset to `Gen 0`
-4. Modify lines 8–12 (`CORPUS`, `HUMAN_MIX`, `ORDER`, `TEMP`, `TAIL_FLOOR`) live in class to contrast collapse against human-anchored and glass-box rescue regimes.
+| 1 | `[DATA]` | Part I · Type a classmate's word into stage | Breaks the G8 echo loop live; golden ripple pulls starved weights back toward human richness |
+| 2 | `[DATA]` | `lineage = "collapse"` → `"rescued"` | Swaps `5%` collapse weights for `62%` Titans-rescued weights (`27×` rare tail) hands-free |
+| 3 | `[LOGIC]` | `ablateSink = 0` → `1` | Cuts real Layer-2 Attention Sink at pos 0; arcs scatter and entropy rises measurably |
+| 4 | `[LOGIC]` | `guard = 0` → `1` | Unfolds collapsed JEPA dot (`R² 1.2%`) into `99.9%` teal physics map ignoring `86.7%` noise leaves |
+| 5 | `[LOGIC]` | `horizon = 5` → `8` | Extends pure latent imagination 8 steps ahead of cursor with zero pixel generation |
 
 ## Local Verification & Build
 
 Requires **Node.js >= 22** (zero `npm install` needed).
 
 ```bash
-npm test       # Run built-in Node test suite across all 5 model species (*.test.cjs)
-npm run build  # Emit dist/, dist/portable.html, and deterministic dist/MANIFEST.json
+npm test       # 31 built-in Node unit & PyTorch parity tests (*.test.cjs)
+npm run build  # Emit dist/, portable editions, weights/*.js, and MANIFEST.json
 just check     # Full gate: npm test + npm run build + zizmor + gitleaks
 ```
 

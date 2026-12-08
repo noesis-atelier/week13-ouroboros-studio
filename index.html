@@ -3,692 +3,375 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Ouroboros Glass-Box Studio — Anti-slop 5-Species SOTA Manifest and live-coding NYU ITP ICM Week 13 Final demonstrating recursive AI Model Collapse across Markov, Pretrained/16-D Embeddings + RAG, Attention Weights, Text Diffusion, and SAE + Titans." />
-  <title>Ouroboros Glass-Box Studio — 5-Species SOTA Manifest</title>
+  <meta name="description" content="Two Ways a Machine Forgets — Unified NYU ITP ICM Week 13 Manifest running two real pretrained PyTorch micro-models live in browser: Ouroboros-Nano (Transformer Model Collapse vs Rescue) and JEPA-Nano (LeCun World Model Representation Collapse vs VICReg Latent Dreaming)." />
+  <title>Two Ways a Machine Forgets — NYU ITP ICM Week 13</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="studio.css" />
+  <link rel="stylesheet" href="folio.css" />
   <script>
-    window.__ouroImgError = function (img) {
+    window.__folioPlateFallback = function (img) {
       if (!img) return;
-      if (!img.dataset.triedAlt && img.dataset.fallbackSrc) {
-        img.dataset.triedAlt = "1";
-        img.src = img.dataset.fallbackSrc;
-        return;
-      }
-      var wrap = img.closest("[data-plate]");
-      if (!wrap) return;
-      var art = wrap.querySelector("[data-plate-art]");
-      var svg = wrap.querySelector("[data-plate-svg]");
-      var btnArt = wrap.querySelector('[data-plate-mode="art"]');
-      var btnSvg = wrap.querySelector('[data-plate-mode="svg"]');
-      if (art) art.classList.add("hidden");
+      img.classList.add("hidden");
+      var svg = document.getElementById("epigraph-fallback-svg");
       if (svg) svg.classList.remove("hidden");
-      if (btnArt) btnArt.setAttribute("aria-pressed", "false");
-      if (btnSvg) btnSvg.setAttribute("aria-pressed", "true");
     };
   </script>
 </head>
-<body>
-  <div id="scroll-rule" class="scroll-rule no-print" aria-hidden="true"></div>
+<body id="top">
+  <!-- 1. Quiet Single-Line Top Bar -->
+  <header class="topbar no-print">
+    <div class="shell topbar-inner">
+      <a href="#top" class="brand-link font-serif">Two Ways a Machine Forgets</a>
 
-  <!-- Slim Single-Line Swiss-Editorial Masthead -->
-  <header class="masthead hairline-b no-print">
-    <div class="container masthead-inner">
-      <div class="masthead-brand">
-        <h1 class="site-title font-editorial">Ouroboros Glass-Box Studio</h1>
-        <span class="brand-meta font-code muted-ink">ICM Week 13</span>
-      </div>
-
-      <nav class="primary-nav font-code" role="tablist" aria-label="Workspace views">
-        <button id="nav-studio" type="button" role="tab" data-main-view="studio" aria-selected="true" aria-controls="view-studio" class="nav-tab">
-          1 · Studio
-        </button>
-        <button id="nav-manifest" type="button" role="tab" data-main-view="manifest" aria-selected="false" aria-controls="view-manifest" class="nav-tab">
-          2 · Plates &amp; Models
-        </button>
-        <button id="nav-kit" type="button" role="tab" data-main-view="kit" aria-selected="false" aria-controls="view-kit" class="nav-tab">
-          3 · Class Kit
-        </button>
+      <nav class="jump-nav font-mono" aria-label="Manifest sections">
+        <a href="#part-language" class="text-link">I · Language</a>
+        <span class="muted" aria-hidden="true">·</span>
+        <a href="#part-world" class="text-link">II · World</a>
+        <span class="muted" aria-hidden="true">·</span>
+        <a href="#part-kit" class="text-link">III · Class Kit</a>
       </nav>
 
-      <div class="masthead-actions font-code">
-        <a href="embodied.html" class="btn-subtle btn-sm">Embodied</a>
-        <a href="manifest.html" class="btn-subtle btn-sm">Manifest</a>
-        <button id="btn-sound" type="button" aria-pressed="false" class="btn-subtle btn-sm" title="Toggle Week-11 just-intonation harmonic collapse audio (muted by default)">
-          <span id="sound-dot" class="sound-dot" aria-hidden="true"></span>
+      <div class="topbar-actions font-mono">
+        <button id="btn-sound" type="button" aria-pressed="false" class="text-btn sound-btn" title="Toggle opt-in Week-11 just-intonation entropy drone">
+          <span class="sound-dot" aria-hidden="true"></span>
           <span id="sound-label">Sound: Off</span>
         </button>
-        <button id="btn-snapshot" type="button" class="btn-subtle btn-sm" title="Save current canvas frame as PNG">PNG</button>
-        <button id="btn-theme" type="button" class="btn-subtle btn-sm" title="Switch Obsidian Dark / Warm Paper">Dark</button>
+        <button id="btn-theme" type="button" class="text-btn" title="Switch Obsidian Dark and Warm Paper">Dark</button>
+        <a href="lab.html" class="text-link ink-gold">5-Species Lab →</a>
       </div>
     </div>
   </header>
 
-  <main class="container page-main">
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: LIVE STUDIO (CLEAN, FOCUSED, ABOVE-THE-FOLD AT 1280x860)      -->
-    <!-- ===================================================================== -->
-    <section id="view-studio" role="tabpanel" aria-labelledby="nav-studio" class="view-section no-print">
-      <!-- Single-Line Editorial Thesis Strip -->
-      <div class="thesis-strip hairline-b">
-        <p class="thesis-one-line font-editorial">
-          When a language model feeds on its own output, the rare long tail dies first — type 5 small lines to rescue it.
-        </p>
-        <div class="thesis-readout font-code">
-          <span id="regime-status" class="tag-collapse">COLLAPSE ATTRACTOR · 13% @ G8</span>
-          <span class="muted-ink desktop-only" id="active-species-banner">1/5 · Markov</span>
+  <main class="shell page-main no-print">
+    <!-- 2. Serene Opening Epigraph -->
+    <section class="epigraph" aria-labelledby="hero-heading">
+      <p class="eyebrow font-mono muted">NYU ITP ICM · Week 13 Final · Two Real Pretrained PyTorch Micro-Models</p>
+      <h1 id="hero-heading" class="hero-title font-serif">Two Ways a Machine Forgets</h1>
+      <p class="hero-thesis font-serif">
+        A speaking machine forgets by repeating its own words until rare ideas starve. A silent world model forgets by collapsing the whole room into one dead dot so its predictions never miss. Both run live below on real PyTorch weights trained from scratch — and both stay lucid for the same reason: <em>protecting variance, surprise, and human presence.</em>
+      </p>
+
+      <figure class="epigraph-plate">
+        <div class="plate-frame">
+          <img
+            src="images/quiet_machines_epigraph.png"
+            alt="Minimalist obsidian engraving showing slender cream and sea-glass teal wave streams converging with hammered gold focal nodes"
+            class="plate-img"
+            width="1376"
+            height="768"
+            onerror="window.__folioPlateFallback(this)"
+          />
+          <svg id="epigraph-fallback-svg" class="plate-svg hidden" viewBox="0 0 1080 200" role="img" aria-label="Minimalist cream, sea-glass teal, and hammered gold convergence waves">
+            <rect width="1080" height="200" fill="#0e0f12" />
+            <path d="M 40 52 C 260 112, 420 56, 620 74 C 780 88, 900 100, 1040 100" fill="none" stroke="#eae6df" stroke-opacity="0.45" stroke-width="1.4" />
+            <path d="M 40 148 C 260 88, 420 144, 620 126 C 780 112, 900 100, 1040 100" fill="none" stroke="#5fb8a6" stroke-opacity="0.62" stroke-width="1.4" />
+            <line x1="40" y1="100" x2="1040" y2="100" stroke="#d8a35a" stroke-opacity="0.72" stroke-width="1.2" />
+            <circle cx="340" cy="100" r="4" fill="#d8a35a" />
+            <circle cx="620" cy="74" r="3.5" fill="#5fb8a6" />
+            <circle cx="760" cy="100" r="4.5" fill="#d8a35a" />
+          </svg>
         </div>
+        <figcaption class="plate-caption font-mono muted">
+          <span>Zero boot CDNs · Exact JS↔PyTorch parity (&lt; 0.0001)</span>
+          <span class="tabular-nums">Ouroboros-Nano (14,448 weights) · JEPA-Nano (644 weights)</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PART I: THE SPEAKING MACHINE (OUROBOROS-NANO REAL PYTORCH WEIGHTS)  -->
+    <!-- =================================================================== -->
+    <section id="part-language" class="folio-part" aria-labelledby="part1-heading">
+      <div class="part-head">
+        <div class="part-meta font-mono">
+          <span class="ink-gold">Part I · Language</span>
+          <span id="lang-status" class="muted tabular-nums">COLLAPSE WEIGHTS · G0 · 100% VOCAB</span>
+        </div>
+        <h2 id="part1-heading" class="part-title font-serif">The Speaking Machine — Model Collapse vs. Human Rescue</h2>
+        <p class="part-question font-serif">
+          What happens when a real 2-layer PyTorch Transformer feeds on its own silence — and how does one unexpected word from the room break its echo loop?
+        </p>
       </div>
 
-      <!-- Primary Split Stage: Artwork Canvas (Left) + 5-Line Hand-Typed Studio (Right) -->
-      <div id="section-stage" class="stage-grid">
-        <!-- Left (7 cols): 5-Species Switcher + Unified Status + 60fps Canvas + Transport + Live Poem -->
-        <div class="surface-panel stage-panel">
-          <!-- 5-Species Switcher -->
-          <div class="species-bar hairline-b font-code" role="group" aria-label="Select model species">
-            <button type="button" class="species-btn" data-species="markov" aria-pressed="true">1 · Markov</button>
-            <button type="button" class="species-btn" data-species="embedding-rag" aria-pressed="false">2 · Embeddings</button>
-            <button type="button" class="species-btn" data-species="attention-weights" aria-pressed="false">3 · Attention</button>
-            <button type="button" class="species-btn" data-species="text-diffusion" aria-pressed="false">4 · Diffusion</button>
-            <button type="button" class="species-btn" data-species="sae-titans" aria-pressed="false">5 · SAE + Titans</button>
+      <div class="spread">
+        <!-- Left (~56%): Live 680x360 Obsidian Transformer Stage -->
+        <div class="stage-col">
+          <div class="canvas-frame">
+            <canvas id="lang-canvas" class="live-canvas" aria-label="Interactive obsidian stage running real PyTorch Ouroboros-Nano weights with Layer-2 attention arcs and live room word feeding"></canvas>
           </div>
 
-          <!-- Single Unified Status Strip (Zero Duplicate Headers!) -->
-          <div class="stage-header hairline-b font-code">
-            <div class="stage-badges">
-              <strong id="stage-gen-badge" class="ink-primary">GEN 0/10</strong>
-              <span id="stage-corpus-badge" class="muted-ink">BASHO</span>
-              <span id="stage-hatch-badges"></span>
-            </div>
-            <div class="stage-meta-right">
-              <span id="stage-species-metric" class="tag-data tabular-nums">Modal Core: 17%</span>
-              <span id="species-collapse-subtitle" class="muted-ink desktop-only">Tail Truncation Loop</span>
-            </div>
-          </div>
-
-          <!-- High-DPI 60fps Interactive Canvas -->
-          <div class="canvas-wrap">
-            <canvas id="ouro-canvas" aria-label="Interactive 5-species Ouroboros glass-box canvas"></canvas>
-          </div>
-
-          <!-- Transport & Generation Scrubber -->
-          <div class="transport-bar hairline-t font-code">
-            <button id="btn-play" type="button" class="btn-primary btn-sm">Pause</button>
-            <button id="btn-prev" type="button" class="btn-subtle btn-sm">−1</button>
-            <button id="btn-next" type="button" class="btn-subtle btn-sm">+1</button>
-            <button id="btn-reset" type="button" class="btn-subtle btn-sm">G0</button>
-            <label class="slider-label muted-ink">
-              <span>Gen</span>
-              <input id="gen-slider" type="range" min="0" max="10" step="1" value="0" />
-              <span id="gen-slider-val" class="slider-val tabular-nums ink-strong">G0</span>
-            </label>
-          </div>
-
-          <!-- Contextual Controls Bar (Only Visible When Species Needs Dedicated Controls) -->
-          <div id="species-controls-bar" class="species-controls-bar hairline-t surface-recess font-code hidden">
-            <!-- Species 2: Live Opt-In Pretrained Embeddings (Transformers.js v3 MiniLM 384-D) -->
-            <div id="ctrl-rag" class="species-controls-group hidden" style="width: 100%; justify-content: space-between;">
-              <span id="rag-bank-summary" class="muted-ink">16-D Built-in (0 ms) · Bank: 16 human / 0 self</span>
-              <div class="inline-actions">
-                <button id="btn-load-minilm" type="button" class="btn-primary btn-sm" title="Opt-in download (~23 MB q8 WASM) of Xenova/all-MiniLM-L6-v2 pretrained 384-D neural embeddings">
-                  Load Pretrained MiniLM (384-D)
-                </button>
-                <button id="btn-toggle-minilm" type="button" class="btn-subtle btn-sm hidden">Use 16-D</button>
-              </div>
+          <div class="stage-bar font-mono">
+            <div class="whisper-group">
+              <span class="muted">Feed a word:</span>
+              <form id="room-word-form" class="room-form" autocomplete="off">
+                <label for="room-word-input" class="sr-only">Type a human word to feed the speaking machine</label>
+                <input id="room-word-input" type="text" maxlength="22" placeholder="type + enter…" class="room-input" />
+              </form>
+              <button type="button" data-whisper="solstice" class="whisper-btn">solstice</button>
+              <button type="button" data-whisper="origami" class="whisper-btn">origami</button>
+              <button type="button" data-whisper="kestrel" class="whisper-btn">kestrel</button>
+              <button type="button" data-whisper="fire" class="whisper-btn">fire</button>
             </div>
 
-            <!-- Species 3: Attention Head Ablation -->
-            <div id="ctrl-attention" class="species-controls-group hidden">
-              <span class="muted-ink">Head Ablation:</span>
-              <div class="seg-toggle" role="group" aria-label="Attention head ablation">
-                <button type="button" class="seg-btn" data-ablate-head="none" aria-pressed="true">Both</button>
-                <button type="button" class="seg-btn" data-ablate-head="0" aria-pressed="false">Ablate H0</button>
-                <button type="button" class="seg-btn" data-ablate-head="1" aria-pressed="false">Ablate H1</button>
-              </div>
-              <div class="seg-toggle" role="group" aria-label="Attention matrix view">
-                <button type="button" class="seg-btn" data-attn-view="combined" aria-pressed="true">Avg</button>
-                <button type="button" class="seg-btn" data-attn-view="0" aria-pressed="false">H0</button>
-                <button type="button" class="seg-btn" data-attn-view="1" aria-pressed="false">H1</button>
-              </div>
-            </div>
-
-            <!-- Species 4: Diffusion T0..T5 Step Scrubber -->
-            <div id="ctrl-diffusion" class="species-controls-group hidden" style="width: 100%;">
-              <span class="muted-ink">Denoise:</span>
-              <div class="seg-toggle" role="group" aria-label="Diffusion denoising step">
-                <button type="button" class="seg-btn" data-diff-step="0" aria-pressed="false">T0</button>
-                <button type="button" class="seg-btn" data-diff-step="1" aria-pressed="false">T1</button>
-                <button type="button" class="seg-btn" data-diff-step="2" aria-pressed="false">T2</button>
-                <button type="button" class="seg-btn" data-diff-step="3" aria-pressed="false">T3</button>
-                <button type="button" class="seg-btn" data-diff-step="4" aria-pressed="false">T4</button>
-                <button type="button" class="seg-btn" data-diff-step="5" aria-pressed="true">T5</button>
-              </div>
-              <label class="slider-label muted-ink">
-                <input id="diff-slider" type="range" min="0" max="5" step="1" value="5" aria-label="Scrub diffusion unmasking step" />
-                <span id="diff-slider-val" class="slider-val tabular-nums ink-strong">T5</span>
-              </label>
-              <button id="btn-diff-replay" type="button" class="btn-subtle btn-sm">Animate</button>
-            </div>
-
-            <!-- Species 5: SAE + Titans Summary -->
-            <div id="ctrl-sae" class="species-controls-group hidden" style="width: 100%; justify-content: space-between;">
-              <span id="sae-gate-summary" class="muted-ink">Top-K=2 Sparse Dictionary (6 Concepts) · Titans Gate θ = 5.15 bits</span>
-              <button id="btn-jump-recipes" type="button" class="btn-subtle btn-sm">Local Gemma Scope 2 →</button>
-            </div>
-          </div>
-
-          <!-- Live Color-Coded Poetry Line -->
-          <div class="poem-strip hairline-t surface-recess">
-            <div class="poem-strip-head font-code">
-              <span class="muted-ink" id="poem-gen-label">Gen 0 · Authentic Human Seed</span>
-              <div class="poem-legend">
-                <span class="poem-rare">● Tail</span>
-                <span class="poem-rescued">● Rescued</span>
-                <span class="poem-loop">● Loop</span>
-              </div>
-            </div>
-            <p id="live-poem" class="live-poem font-editorial"></p>
-          </div>
-
-          <!-- Quiet 1-Line Glass-Box Circuit Probe -->
-          <div id="circuit-inspector" class="circuit-probe hairline-t">
-            <div class="probe-top">
-              <div class="probe-ident font-code">
-                <span class="muted-ink">PROBE:</span>
-                <strong id="probe-word" class="probe-word tag-logic">click canvas</strong>
-                <span id="probe-meta" class="muted-ink"></span>
-              </div>
-              <div id="probe-actions" class="probe-actions font-code hidden">
-                <button id="btn-ablate-word" type="button" class="btn-subtle btn-sm">Ablate</button>
-                <button id="btn-anchor-word" type="button" class="btn-subtle btn-sm">Anchor</button>
-                <button id="btn-clear-word" type="button" class="btn-subtle btn-sm">Clear</button>
-              </div>
-            </div>
-            <div id="probe-transitions" class="probe-transitions font-code muted-ink">
-              <span id="stage-hint">Click any orbiting word to inspect live transitions, or silence/pin it.</span>
+            <div class="stage-actions">
+              <button id="btn-lang-pause" type="button" class="text-btn">Pause</button>
+              <button id="btn-lang-step" type="button" class="text-btn">Step</button>
+              <button id="btn-lang-reset" type="button" class="text-btn">Reset</button>
             </div>
           </div>
         </div>
 
-        <!-- Right (5 cols): 5-Line Hand-Typed Code Editor + Rehearsal Chips + Compact Telemetry -->
-        <div class="sidebar-col">
-          <div class="surface-panel panel-pad">
-            <div class="panel-head">
-              <div>
-                <h2 class="panel-title font-editorial">5 Hand-Typed Lines</h2>
-                <p class="panel-sub muted-ink">Edit directly in class or click a rehearsal step.</p>
-              </div>
-              <button id="btn-run-code" type="button" class="btn-primary btn-sm font-code">Run ⌘↵</button>
-            </div>
-
-            <label for="live-code-editor" class="sr-only">Editable 5-line Ouroboros configuration code</label>
-            <textarea id="live-code-editor" rows="5" wrap="off" spellcheck="false" class="code-area font-code"></textarea>
-
-            <div class="code-feedback-row font-code">
-              <span id="code-feedback" class="muted-ink">Parsed 5/5 · Seed 2026</span>
-              <span id="code-diff-pill" class="muted-ink">Baseline (0 edits)</span>
-            </div>
-
-            <div class="chips-section hairline-t">
-              <div id="step-chips" class="step-chips-grid font-code"></div>
-            </div>
-
-            <div class="cue-section hairline-t">
-              <div class="eyebrow font-code ink-primary">Say Out Loud</div>
-              <p id="demo-cue" class="cue-text muted-ink"></p>
+        <!-- Right (~44%): Clean Readable ~28-Line Editable Code -->
+        <div class="code-col">
+          <div class="code-head font-mono">
+            <span class="muted">ouroboros_nano.js · real Transformer</span>
+            <div class="code-btns">
+              <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
+              <button id="btn-lang-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
+              <button id="btn-lang-copy" type="button" class="text-btn">Copy p5.js</button>
             </div>
           </div>
 
-          <!-- Compact Tufte Telemetry -->
-          <div class="surface-panel panel-pad telemetry-compact">
-            <div class="panel-head">
-              <h2 id="telemetry-heading" class="panel-title font-editorial">Autophagy Curve (G0 → G10)</h2>
-              <span class="font-code muted-ink" style="font-size: 12px;">-- Collapse Base</span>
-            </div>
+          <label for="code-lang" class="sr-only">Editable Part I Ouroboros-Nano parameters and logic</label>
+          <textarea id="code-lang" rows="19" wrap="off" spellcheck="false" class="code-editor"></textarea>
 
-            <div class="kpi-grid hairline-t hairline-b">
-              <div class="kpi-cell">
-                <div class="kpi-label muted-ink">Vocab</div>
-                <div id="kpi-vocab" class="kpi-val font-code tabular-nums">100%</div>
-                <div id="kpi-vocab-delta" class="kpi-sub font-code muted-ink">vs base</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label muted-ink">Rare Tail</div>
-                <div id="kpi-tail" class="kpi-val font-code tabular-nums">100%</div>
-                <div id="kpi-tail-delta" class="kpi-sub font-code muted-ink">vs base</div>
-              </div>
-              <div class="kpi-cell">
-                <div class="kpi-label muted-ink">Entropy</div>
-                <div id="kpi-entropy" class="kpi-val font-code tabular-nums">5.96</div>
-                <div id="kpi-entropy-delta" class="kpi-sub font-code muted-ink">bits</div>
-              </div>
-            </div>
-
-            <div id="species-kpi-strip" class="species-kpi-strip surface-recess font-code">
-              <span id="species-kpi-label" class="muted-ink">Modal Core Share</span>
-              <strong id="species-kpi-val" class="tabular-nums tag-data">17%</strong>
-            </div>
-
-            <div class="svg-wrap">
-              <svg id="telemetry-svg" viewBox="0 0 420 132" class="svg-fluid" role="img" aria-label="Generation 0 to 10 Vocabulary Survival and Rare Tail Retention chart"></svg>
-            </div>
-          </div>
+          <p id="lang-note" class="code-note font-mono muted">
+            Stay silent in <strong class="ink-ember">collapse</strong> and watch real PyTorch weights slide from 100% to 5% vocab as rare teal words fall to ash. Type any word into the room, or set <span class="ink-teal">lineage = "rescued"</span> (62% vocab, 27× more rare tail).
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: PLATES & MODELS (CLEAN GALLERY + CAPABILITY LADDER)           -->
-    <!-- ===================================================================== -->
-    <section id="view-manifest" role="tabpanel" aria-labelledby="nav-manifest" class="view-section hidden no-print">
-      <div class="manifest-intro hairline-b">
-        <div class="measure-prose">
-          <div class="eyebrow font-code muted-ink">Visual Specimen Plates &amp; Model Architecture</div>
-          <h2 class="section-heading font-editorial">Pretrained Models, Embeddings, Weights &amp; Beyond</h2>
-          <p class="section-sub muted-ink">
-            Use <strong class="ink-strong">Tier 0</strong> (5 real-math browser engines, 0 MB, ~55 ms) for a zero-failure live demo; click <strong class="ink-strong">Load Pretrained MiniLM (384-D)</strong> inside Species 2 when online to swap in real neural embeddings; pair locally with <strong class="ink-strong">Tier 3</strong> (<span class="font-code">marimo + TransformerLens + Gemma Scope 2</span>) for full residual-stream weights.
+    <!-- =================================================================== -->
+    <!-- PART II: THE SILENT WORLD (JEPA-NANO REAL PYTORCH WORLD MODEL)      -->
+    <!-- =================================================================== -->
+    <section id="part-world" class="folio-part" aria-labelledby="part2-heading">
+      <div class="part-head">
+        <div class="part-meta font-mono">
+          <span class="ink-teal">Part II · World Model (LeCun JEPA)</span>
+          <span id="world-status" class="muted tabular-nums">GUARD=0 COLLAPSED · MSE 0.00002 · R² 1.2%</span>
+        </div>
+        <h2 id="part2-heading" class="part-title font-serif">The Silent World — Representation Collapse vs. Latent Dreaming</h2>
+        <p class="part-question font-serif">
+          Yann LeCun argues intelligence shouldn't predict every fluttering leaf pixel by pixel — it should predict abstract physics in latent space. Move your cursor across the left arena and watch why JEPA needs an anti-collapse guard.
+        </p>
+      </div>
+
+      <div class="spread">
+        <!-- Left (~56%): Live 680x360 Split Physical World / Latent Manifold Stage -->
+        <div class="stage-col">
+          <div class="canvas-frame">
+            <canvas id="world-canvas" class="live-canvas" aria-label="Interactive split stage comparing noisy 10-D physical world on the left with real PyTorch JEPA-Nano 2-D latent manifold and imagined trajectories on the right"></canvas>
+          </div>
+
+          <div class="stage-bar font-mono">
+            <span class="muted">Steer orb on left · 6 twinkling leaves = unpredictable noise</span>
+            <div class="stage-actions">
+              <button id="btn-world-collapse" type="button" class="text-btn ink-ember">Collapse (guard=0)</button>
+              <button id="btn-world-grounded" type="button" class="text-btn ink-teal">Unfold (guard=1)</button>
+              <button id="btn-world-reset" type="button" class="text-btn">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (~44%): Clean Readable ~28-Line Editable Code -->
+        <div class="code-col">
+          <div class="code-head font-mono">
+            <span class="muted">jepa_nano.js · real PyTorch JEPA</span>
+            <div class="code-btns">
+              <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
+              <button id="btn-world-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
+              <button id="btn-world-copy" type="button" class="text-btn">Copy p5.js</button>
+            </div>
+          </div>
+
+          <label for="code-world" class="sr-only">Editable Part II JEPA-Nano parameters and logic</label>
+          <textarea id="code-world" rows="19" wrap="off" spellcheck="false" class="code-editor"></textarea>
+
+          <p id="world-note" class="code-note font-mono muted">
+            With <strong class="ink-ember">guard = 0</strong>, prediction MSE drops to <span class="tabular-nums">0.00002</span> — yet the entire world collapses to one blind ember dot (<span class="tabular-nums">R² 1.2%</span>). Flip <span class="ink-teal">guard = 1</span> (VICReg) to unfold a <span class="tabular-nums">99.9%</span>-faithful teal geometry that filters <span class="tabular-nums">86.7%</span> of random leaf noise and dreams <span class="ink-gold">horizon</span> steps ahead.
           </p>
         </div>
       </div>
+    </section>
 
-      <!-- Fig. 1: Compact Framed 5-Species Specimen Plate -->
-      <figure data-plate="plate-species" class="surface-panel plate-card">
-        <div class="plate-head hairline-b font-code">
-          <span><strong>Fig. 1 · Five Model Species</strong> — click any column to open in Studio</span>
-          <div class="seg-toggle" role="group" aria-label="Fig 1 view toggle">
-            <button type="button" data-plate-mode="art" aria-pressed="true" class="seg-btn">Plate</button>
-            <button type="button" data-plate-mode="svg" aria-pressed="false" class="seg-btn">Schematic</button>
-          </div>
+    <!-- =================================================================== -->
+    <!-- PART III: ONE CALM COMPARISON + PYTORCH PROOF + DEC 10 CLASS KIT    -->
+    <!-- =================================================================== -->
+    <section id="part-kit" class="folio-part" aria-labelledby="part3-heading">
+      <div class="part-head">
+        <div class="part-meta font-mono">
+          <span class="ink-gold">Part III · Synthesis &amp; Thursday Dec 10 Class Kit</span>
+          <span class="muted">Mimi Yin Section 07 · Thinking vs. Feeling to Understand</span>
         </div>
-        <div data-plate-art class="plate-media plate-media-wide">
-          <img
-            src="images/ouroboros_five_species_plate.png"
-            data-fallback-src="../images/ouroboros_five_species_plate.png"
-            alt="Five-column obsidian editorial specimen plate depicting Symbolic Markov, 3D Embedding Cloud, Isometric Attention Matrix, Layered Masked Text Diffusion, and Hexagonal SAE Prism with Titans Core."
-            decoding="async"
-            class="plate-img plate-img-wide"
-            onerror="window.__ouroImgError(this)"
-          />
-        </div>
-        <div data-plate-svg class="plate-media plate-svg-pad hidden">
-          <svg viewBox="0 0 688 340" class="svg-fluid" role="img" aria-label="Schematic of the 5 Ouroboros model species">
-            <rect x="0" y="0" width="688" height="340" fill="var(--background,#0d0f12)" />
-            <line x1="138" y1="18" x2="138" y2="322" stroke="var(--border,#2a303c)" />
-            <line x1="275" y1="18" x2="275" y2="322" stroke="var(--border,#2a303c)" />
-            <line x1="413" y1="18" x2="413" y2="322" stroke="var(--border,#2a303c)" />
-            <line x1="550" y1="18" x2="550" y2="322" stroke="var(--border,#2a303c)" />
-            <text x="69" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">I · MARKOV</text>
-            <circle cx="69" cy="170" r="46" fill="none" stroke="var(--primary,#d99b43)" stroke-width="1.6" />
-            <circle cx="69" cy="170" r="28" fill="none" stroke="var(--accent,#4ec9b0)" stroke-width="1.4" stroke-dasharray="4 3" />
-            <circle cx="69" cy="124" r="5.5" fill="var(--primary,#d99b43)" />
-            <circle cx="69" cy="216" r="5.5" fill="var(--primary,#d99b43)" />
-            <circle cx="41" cy="170" r="5" fill="var(--accent,#4ec9b0)" />
-            <circle cx="97" cy="170" r="5" fill="var(--accent,#4ec9b0)" />
-            <text x="69" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">13% → 85%</text>
-            <text x="69" y="314" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Tail Loop</text>
-            <text x="206" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">II · EMB-RAG</text>
-            <ellipse cx="206" cy="236" rx="42" ry="13" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" stroke-width="1.4" />
-            <line x1="206" y1="236" x2="178" y2="128" stroke="var(--primary,#d99b43)" stroke-width="1.2" opacity="0.75" />
-            <line x1="206" y1="236" x2="206" y2="104" stroke="var(--primary,#d99b43)" stroke-width="1.4" opacity="0.85" />
-            <line x1="206" y1="236" x2="234" y2="132" stroke="var(--accent,#4ec9b0)" stroke-width="1.3" opacity="0.8" />
-            <circle cx="206" cy="104" r="5.5" fill="var(--primary,#d99b43)" />
-            <circle cx="178" cy="128" r="5" fill="var(--primary,#d99b43)" />
-            <circle cx="234" cy="132" r="5" fill="var(--accent,#4ec9b0)" />
-            <text x="206" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">9% → 87%</text>
-            <text x="206" y="314" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">0-Wt Echo</text>
-            <text x="344" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">III · ATTN</text>
-            <rect x="302" y="124" width="21" height="21" fill="var(--error,#e06c58)" stroke="var(--border,#2a303c)" />
-            <rect x="323" y="124" width="21" height="21" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
-            <rect x="344" y="124" width="21" height="21" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
-            <rect x="365" y="124" width="21" height="21" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
-            <rect x="302" y="145" width="21" height="21" fill="var(--error,#e06c58)" opacity="0.8" stroke="var(--border,#2a303c)" />
-            <rect x="323" y="145" width="21" height="21" fill="var(--primary,#d99b43)" stroke="var(--border,#2a303c)" />
-            <rect x="344" y="145" width="21" height="21" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
-            <rect x="365" y="145" width="21" height="21" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
-            <rect x="302" y="166" width="21" height="21" fill="var(--primary,#d99b43)" opacity="0.7" stroke="var(--border,#2a303c)" />
-            <rect x="323" y="166" width="21" height="21" fill="var(--accent,#4ec9b0)" opacity="0.7" stroke="var(--border,#2a303c)" />
-            <rect x="344" y="166" width="21" height="21" fill="var(--primary,#d99b43)" stroke="var(--border,#2a303c)" />
-            <rect x="365" y="166" width="21" height="21" fill="var(--card,#13161c)" stroke="var(--border,#2a303c)" />
-            <rect x="302" y="187" width="21" height="21" fill="var(--error,#e06c58)" opacity="0.6" stroke="var(--border,#2a303c)" />
-            <rect x="323" y="187" width="21" height="21" fill="var(--accent,#4ec9b0)" opacity="0.6" stroke="var(--border,#2a303c)" />
-            <rect x="344" y="187" width="21" height="21" fill="var(--accent,#4ec9b0)" opacity="0.85" stroke="var(--border,#2a303c)" />
-            <rect x="365" y="187" width="21" height="21" fill="var(--primary,#d99b43)" stroke="var(--border,#2a303c)" />
-            <text x="344" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">5% → 77%</text>
-            <text x="344" y="314" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Attn Sink</text>
-            <text x="481" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">IV · DIFFUSE</text>
-            <polygon points="481,82 521,100 481,118 441,100" fill="var(--card,#13161c)" stroke="var(--muted-foreground,#98938a)" stroke-dasharray="3 2" />
-            <polygon points="481,126 521,144 481,162 441,144" fill="var(--card,#13161c)" stroke="var(--primary,#d99b43)" opacity="0.7" />
-            <polygon points="481,170 521,188 481,206 441,188" fill="var(--card,#13161c)" stroke="var(--accent,#4ec9b0)" opacity="0.85" />
-            <polygon points="481,214 521,232 481,250 441,232" fill="var(--card,#13161c)" stroke="var(--success,#52c987)" stroke-width="1.6" />
-            <text x="481" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">4% → 72%</text>
-            <text x="481" y="314" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Grey Blur</text>
-            <text x="619" y="36" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">V · SAE+TIT</text>
-            <polygon points="619,82 642,96 642,150 619,164 596,150 596,96" fill="color-mix(in srgb, var(--accent,#4ec9b0) 14%, transparent)" stroke="var(--accent,#4ec9b0)" stroke-width="1.8" />
-            <line x1="606" y1="160" x2="601" y2="206" stroke="var(--accent,#4ec9b0)" stroke-width="1.3" />
-            <line x1="619" y1="164" x2="619" y2="202" stroke="var(--success,#52c987)" stroke-width="1.5" />
-            <line x1="632" y1="160" x2="637" y2="206" stroke="var(--primary,#d99b43)" stroke-width="1.3" />
-            <polygon points="619,202 642,216 642,242 619,256 596,242 596,216" fill="color-mix(in srgb, var(--primary,#d99b43) 18%, transparent)" stroke="var(--primary,#d99b43)" stroke-width="1.8" />
-            <text x="619" y="294" text-anchor="middle" font-size="12" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">5% → 83%</text>
-            <text x="619" y="314" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Surprise Gate</text>
-          </svg>
-        </div>
-        <div id="species-plate-keys" class="species-keys-grid hairline-t font-code"></div>
-      </figure>
-
-      <!-- Fig. 2 & Fig. 3 Side-by-Side -->
-      <div class="plates-two-col">
-        <figure data-plate="plate-autophagy" class="surface-panel plate-card">
-          <div class="plate-head hairline-b font-code">
-            <span><strong>Fig. 2 · Autophagy Vortex &amp; Prism</strong></span>
-            <div class="seg-toggle" role="group" aria-label="Fig 2 view toggle">
-              <button type="button" data-plate-mode="art" aria-pressed="true" class="seg-btn">Plate</button>
-              <button type="button" data-plate-mode="svg" aria-pressed="false" class="seg-btn">Schematic</button>
-            </div>
-          </div>
-          <div data-plate-art class="plate-media">
-            <img
-              src="images/ouroboros_autophagy_plate.png"
-              data-fallback-src="../images/ouroboros_autophagy_plate.png"
-              alt="Cutaway illustration contrasting closed-loop autophagy vortex on the left with a crystalline hexagonal Glass-Box Prism and golden provenance beams on the right."
-              decoding="async"
-              class="plate-img"
-              onerror="window.__ouroImgError(this)"
-            />
-          </div>
-          <div data-plate-svg class="plate-media plate-svg-pad hidden">
-            <svg viewBox="0 0 688 384" class="svg-fluid" role="img" aria-label="Autophagy Loop vs Glass-Box Prism schematic">
-              <rect x="0" y="0" width="688" height="384" fill="var(--background,#0d0f12)" />
-              <line x1="344" y1="24" x2="344" y2="360" stroke="var(--border,#2a303c)" stroke-dasharray="4 4" />
-              <circle cx="176" cy="196" r="114" fill="none" stroke="var(--border,#2a303c)" stroke-dasharray="3 5" />
-              <circle cx="176" cy="196" r="70" fill="none" stroke="var(--error,#e06c58)" stroke-opacity="0.55" stroke-width="1.5" />
-              <circle cx="176" cy="196" r="28" fill="color-mix(in srgb, var(--error,#e06c58) 22%, transparent)" stroke="var(--error,#e06c58)" stroke-width="2" />
-              <text x="176" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="var(--error,#e06c58)" font-family="ui-monospace,monospace">CLOSED-LOOP AUTOPHAGY</text>
-              <text x="176" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">13% CORE</text>
-              <text x="176" y="348" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">Rare tail erodes (HUMAN_MIX=0)</text>
-              <polygon points="512,76 614,136 614,256 512,316 410,256 410,136" fill="color-mix(in srgb, var(--accent,#4ec9b0) 7%, transparent)" stroke="var(--accent,#4ec9b0)" stroke-width="2" />
-              <circle cx="512" cy="196" r="76" fill="none" stroke="var(--primary,#d99b43)" stroke-width="1.6" stroke-dasharray="5 4" />
-              <text x="512" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="var(--success,#52c987)" font-family="ui-monospace,monospace">GLASS-BOX PRISM RESCUE</text>
-              <text x="512" y="200" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground,#ece7dd)" font-family="ui-monospace,monospace">85% ALIVE</text>
-              <text x="512" y="348" text-anchor="middle" font-size="12" fill="var(--muted-foreground,#98938a)" font-family="ui-monospace,monospace">H2 Human Anchor + H4 Tail Gate</text>
-            </svg>
-          </div>
-          <figcaption class="plate-caption hairline-t muted-ink">
-            <strong class="ink-strong">Left:</strong> Unanchored self-training pulls outer rare tokens into a tight modal vortex. <strong class="ink-strong">Right:</strong> Human provenance (<span class="font-code">HUMAN_MIX</span>) and the hexagonal Glass-Box Prism (<span class="font-code">TAIL_FLOOR</span>) keep orbits open.
-          </figcaption>
-        </figure>
-
-        <figure data-plate="plate-atlas" class="surface-panel plate-card">
-          <div class="plate-head hairline-b font-code">
-            <span><strong>Fig. 3 · Four-Regime Phase Atlas</strong></span>
-            <div class="seg-toggle" role="group" aria-label="Fig 3 view toggle">
-              <button type="button" data-plate-mode="art" aria-pressed="true" class="seg-btn">Plate</button>
-              <button type="button" data-plate-mode="svg" aria-pressed="false" class="seg-btn">Live SVG</button>
-            </div>
-          </div>
-          <div data-plate-art class="plate-media">
-            <img
-              src="images/ouroboros_phase_atlas.png"
-              data-fallback-src="../images/ouroboros_phase_atlas.png"
-              alt="Four-panel phase specimen plate comparing Collapse, Singularity, Golden Provenance, and Emerald Prism Rescue."
-              decoding="async"
-              class="plate-img"
-              onerror="window.__ouroImgError(this)"
-            />
-          </div>
-          <div data-plate-svg class="plate-media plate-svg-pad hidden">
-            <svg id="phase-atlas-svg" viewBox="0 0 688 384" class="svg-fluid" role="img" aria-label="Live data-driven 4-panel phase portrait"></svg>
-          </div>
-          <div id="phase-atlas-keys" class="atlas-keys-grid hairline-t font-code"></div>
-        </figure>
+        <h2 id="part3-heading" class="part-title font-serif">One Principle Across Two Architectures</h2>
+        <p class="part-question font-serif">
+          Both language models and world models die the moment they optimize for effortless self-agreement. Keeping a machine alive means refusing to let it erase variance.
+        </p>
       </div>
 
-      <!-- Crisp 6-Tier Capability Ladder + Collapsible Opt-In Recipes -->
-      <div class="surface-panel panel-pad">
-        <div class="panel-head">
-          <h3 class="kit-title font-editorial">Six-Tier Capability Ladder: Pretrained, Embeddings &amp; Weights</h3>
-          <span class="font-code tag-rescue" style="font-size: 12px;">OSI-Clean · 0 Banned Wrappers</span>
+      <div class="table-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Lens</th>
+              <th>Part I · Speaking Machine (LLM)</th>
+              <th>Part II · Silent World (LeCun JEPA)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">What it predicts</th>
+              <td>Next token in a poetic ribbon (<span class="font-mono tabular-nums">14,448</span> PyTorch weights).</td>
+              <td>Next hidden physical state (<span class="font-mono tabular-nums">644</span> PyTorch weights, zero pixel decoder).</td>
+            </tr>
+            <tr>
+              <th scope="row">How it forgets</th>
+              <td><strong class="ink-ember">Model Collapse</strong> — eats its own speech until <span class="font-mono tabular-nums">5%</span> vocab &amp; <span class="font-mono tabular-nums">2%</span> rare tail remain.</td>
+              <td><strong class="ink-ember">Representation Collapse</strong> — maps every place in the room to 1 dead dot (<span class="font-mono tabular-nums">MSE 0.00002</span>, <span class="font-mono tabular-nums">R² 1.2%</span>).</td>
+            </tr>
+            <tr>
+              <th scope="row">What rescues it</th>
+              <td><strong class="ink-teal">Provenance + Surprise Gate</strong> (<span class="font-mono tabular-nums">62%</span> vocab, <span class="font-mono tabular-nums">27×</span> rare tail) + a live human word.</td>
+              <td><strong class="ink-teal">VICReg Variance Guard</strong> (<span class="font-mono tabular-nums">R² 99.9%</span>, <span class="font-mono tabular-nums">86.7%</span> noise leaves filtered automatically).</td>
+            </tr>
+            <tr>
+              <th scope="row">What you feel</th>
+              <td>A voice shrinking into a flat drone until someone in the room speaks back.</td>
+              <td>A blind ember snapping open into a map that can dream 8 steps ahead of your hand.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Thursday Dec 10 Five Hand-Typed Class Edits -->
+      <div class="kit-block">
+        <div class="kit-head">
+          <h3 class="kit-title font-serif">Five Hand-Typed Class Edits (Mimi's Change-Log)</h3>
+          <div class="kit-actions font-mono">
+            <button id="btn-copy-tsv" type="button" class="text-btn ink-gold">Copy TSV (Google Sheet)</button>
+            <button id="btn-print-card" type="button" class="text-btn ink-teal">Print 3×5 Card</button>
+            <button id="btn-copy-standalone" type="button" class="text-btn">Copy Standalone sketch.js</button>
+          </div>
         </div>
 
         <div class="table-scroll">
-          <table class="tufte-table">
+          <table class="kit-table">
             <thead>
-              <tr class="surface-recess font-code muted-ink">
-                <th>Tier</th>
-                <th>Stack &amp; Models</th>
-                <th>Footprint</th>
-                <th>Glass-Box Access</th>
-                <th>Verdict</th>
+              <tr>
+                <th>#</th>
+                <th>Type</th>
+                <th>Small Live Edit</th>
+                <th>What Changes &amp; Why It's Interesting</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="font-code ink-strong"><strong>Tier 0</strong></td>
-                <td><span class="font-code">ouroboros-models.js</span> (Markov, 16-D RAG, 2-Head Attention SGD, T=6 Diffusion, SAE+Titans)</td>
-                <td class="font-code tabular-nums">0 MB · ~55 ms</td>
-                <td>100% white-box counts, vectors, grads &amp; latents</td>
-                <td class="font-code tag-rescue"><strong>DEFAULT CORE</strong></td>
+                <td class="font-mono muted">1</td>
+                <td class="font-mono ink-gold">[DATA]</td>
+                <td class="font-mono">Part I · Type a classmate's word</td>
+                <td>Breaks the G8 echo loop live; golden attention ripple pulls starved weights back toward human richness.</td>
               </tr>
               <tr>
-                <td class="font-code ink-strong"><strong>Tier 1</strong></td>
-                <td><span class="font-code">@huggingface/transformers@3</span> + <span class="font-code">Xenova/all-MiniLM-L6-v2</span> (384-D <span class="font-code">q8</span> WASM)</td>
-                <td class="font-code tabular-nums">~23 MB on click</td>
-                <td>Real pretrained neural cosine geometry (live in Species 2)</td>
-                <td class="font-code tag-logic"><strong>OPT-IN LIVE</strong></td>
+                <td class="font-mono muted">2</td>
+                <td class="font-mono ink-gold">[DATA]</td>
+                <td class="font-mono">lineage = "collapse" → "rescued"</td>
+                <td>Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27× rare tail) with hands off.</td>
               </tr>
               <tr>
-                <td class="font-code ink-strong"><strong>Tier 2</strong></td>
-                <td><span class="font-code">WebLLM</span> / <span class="font-code">Transformers.js</span> (<span class="font-code">SmolLM2-135M</span>, <span class="font-code">Qwen3-0.6B</span> WebGPU)</td>
-                <td class="font-code tabular-nums">120–600 MB</td>
-                <td>Real decoding; no live SGD or SAE hooks in browser</td>
-                <td class="font-code tag-data"><strong>EXPLORATORY</strong></td>
+                <td class="font-mono muted">3</td>
+                <td class="font-mono ink-teal">[LOGIC]</td>
+                <td class="font-mono">ablateSink = 0 → 1</td>
+                <td>Cuts Layer-2 Attention Sink at position 0; arcs scatter off the anchor and live logit entropy jumps immediately.</td>
               </tr>
               <tr>
-                <td class="font-code ink-strong"><strong>Tier 3</strong></td>
-                <td>Local <span class="font-code">127.0.0.1</span> <span class="font-code">uv</span> + <span class="font-code">marimo</span> + <span class="font-code">TransformerLens &lt;4.0</span> + <span class="font-code">SAELens</span> + Gemma Scope 2</td>
-                <td class="font-code tabular-nums">0.6–55 GB local</td>
-                <td>Gold-standard patching, head ablation &amp; JumpReLU SAEs</td>
-                <td class="font-code tag-rescue"><strong>LOCAL LAB</strong></td>
+                <td class="font-mono muted">4</td>
+                <td class="font-mono ink-teal">[LOGIC]</td>
+                <td class="font-mono">guard = 0 → 1</td>
+                <td>Replaces collapsed JEPA (MSE 0.00002, R² 1.2%) with VICReg-grounded JEPA (R² 99.9%, 86.7% noise leaves ignored).</td>
               </tr>
               <tr>
-                <td class="font-code ink-strong"><strong>Tier 4</strong></td>
-                <td><span class="font-code">Letta</span> + <span class="font-code">Graphiti</span> + <span class="font-code">Qwen3-Embedding</span> + <span class="font-code">xerj</span> + <span class="font-code">PageIndex</span></td>
-                <td class="font-code tabular-nums">Local daemons</td>
-                <td>Bi-temporal &amp; vectorless memory against RAG collapse</td>
-                <td class="font-code muted-ink"><strong>REFERENCE</strong></td>
-              </tr>
-              <tr>
-                <td class="font-code ink-strong"><strong>Tier 5</strong></td>
-                <td>Hosted Cloud APIs (OpenAI / Anthropic / Gemini)</td>
-                <td class="font-code tabular-nums">Per-call / keys</td>
-                <td>Opaque black-box: zero weights, zero attention, key risk</td>
-                <td class="font-code tag-collapse"><strong>SKIP DEC 10</strong></td>
+                <td class="font-mono muted">5</td>
+                <td class="font-mono ink-teal">[LOGIC]</td>
+                <td class="font-mono">horizon = 5 → 8</td>
+                <td>Rolls the predictor 8 steps ahead in 2-D latent space so golden imagined futures curve ahead of your hand with zero pixel decoding.</td>
               </tr>
             </tbody>
           </table>
         </div>
-
-        <!-- Collapsible Opt-In Recipes (Zero Visual Noise Until Opened) -->
-        <details id="section-recipes" class="recipes-disclosure hairline-t">
-          <summary class="font-code disclosure-summary">
-            <span>Inspect &amp; Copy Real-Weights Starter Recipes (Tier 1 MiniLM WASM · Tier 3 Local marimo MechInterp)</span>
-          </summary>
-          <div class="recipes-grid">
-            <div class="recipe-col">
-              <div class="recipe-head">
-                <div class="font-code tag-logic"><strong>Recipe A · Transformers.js v3 MiniLM (384-D)</strong></div>
-                <div class="recipe-actions font-code">
-                  <button id="btn-copy-recipe-a" type="button" class="btn-primary btn-sm">Copy JS</button>
-                  <button id="btn-dl-recipe-a" type="button" class="btn-subtle btn-sm">.mjs</button>
-                </div>
-              </div>
-              <pre id="recipe-a-code" class="code-area code-pre font-code"></pre>
-            </div>
-            <div class="recipe-col">
-              <div class="recipe-head">
-                <div class="font-code tag-rescue"><strong>Recipe B · Local marimo + Gemma Scope 2</strong></div>
-                <div class="recipe-actions font-code">
-                  <button id="btn-copy-recipe-b" type="button" class="btn-primary btn-sm">Copy Py</button>
-                  <button id="btn-dl-recipe-b" type="button" class="btn-subtle btn-sm">.py</button>
-                </div>
-              </div>
-              <pre id="recipe-b-code" class="code-area code-pre font-code"></pre>
-            </div>
-          </div>
-        </details>
       </div>
+
+      <!-- Collapsible Real PyTorch Training Proof -->
+      <details class="proof-drawer">
+        <summary class="disclosure-summary font-mono">
+          Reproducible PyTorch Pretraining Proof &amp; Weight Downloads (Seed 2026 · 31/31 Parity Tests)
+        </summary>
+        <div class="proof-grid">
+          <div>
+            <div class="code-head font-mono">
+              <span class="muted">Part I · train/train_ouroboros_nano.py</span>
+              <a href="weights/ouroboros-nano-weights.json" download class="text-link ink-gold">Download JSON (230 KB)</a>
+            </div>
+            <pre class="proof-pre font-mono">uv run --no-project \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --with torch --with numpy \
+  train/train_ouroboros_nano.py
+
+# 2L · 2H · d=24 · 14,448 real weights (Seed 2026)
+# G0 Human Base   : 100% vocab · 100% tail · loss 0.4748
+# G8 Collapse     :   5% vocab ·   2% tail · ‖ΔW‖ 68.18
+# G8 Titans-Rescue:  62% vocab ·  54% tail · ‖ΔW‖ 20.13</pre>
+          </div>
+
+          <div>
+            <div class="code-head font-mono">
+              <span class="muted">Part II · train/train_jepa_nano.py</span>
+              <a href="weights/jepa-nano-weights.json" download class="text-link ink-teal">Download JSON (14 KB)</a>
+            </div>
+            <pre class="proof-pre font-mono">uv run --no-project \
+  --index-url https://download.pytorch.org/whl/cpu \
+  --with torch --with numpy \
+  train/train_jepa_nano.py
+
+# 10-D noisy obs -&gt; 2-D latent + action pred (644 weights)
+# Collapsed (guard=0): MSE 0.000018 · std 0.004 · R²  1.2%
+# Grounded  (guard=1): MSE 0.000342 · std 0.908 · R² 99.9%
+# Automatic noise-leaf filtering: 86.7% · JS parity &lt; 1e-4</pre>
+          </div>
+        </div>
+      </details>
+
+      <footer class="folio-footer font-mono muted">
+        <span>Two Ways a Machine Forgets · NYU ITP ICM Week 13 · Zero Boot CDNs · MIT</span>
+        <span class="footer-links">
+          <a href="lab.html" class="text-link">5-Species Lab</a>
+          <a href="manifest.html" class="text-link">5 Quiet Studies</a>
+          <a href="embodied.html" class="text-link">Embodied Stage</a>
+          <a href="#top" class="text-link">Top ↑</a>
+        </span>
+      </footer>
     </section>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: THURSDAY DEC 10 CLASS KIT (4 FOCUSED SUB-TABS + PRINT CARD)   -->
-    <!-- ===================================================================== -->
-    <section id="view-kit" role="tabpanel" aria-labelledby="nav-kit" class="view-section hidden">
-      <div class="surface-panel kit-panel">
-        <nav role="tablist" aria-label="Class Execution Kit" class="kit-tablist hairline-b font-code no-print">
-          <button id="tab-edits" role="tab" aria-selected="true" aria-controls="panel-edits" type="button" class="tab-btn">
-            1 · 5 Hand-Typed Edits
-          </button>
-          <button id="tab-mimi" role="tab" aria-selected="false" aria-controls="panel-mimi" type="button" class="tab-btn">
-            2 · Mimi Sheet &amp; 3×5 Card
-          </button>
-          <button id="tab-p5" role="tab" aria-selected="false" aria-controls="panel-p5" type="button" class="tab-btn">
-            3 · Pure p5.js Sketch
-          </button>
-          <button id="tab-diagrams" role="tab" aria-selected="false" aria-controls="panel-diagrams" type="button" class="tab-btn">
-            4 · SOTA Diagrams (D2 · Mermaid · Typst)
-          </button>
-        </nav>
-
-        <!-- Sub-Tab 1: 5 Hand-Typed Edits -->
-        <div id="panel-edits" role="tabpanel" aria-labelledby="tab-edits" class="kit-body no-print">
-          <div class="kit-header">
-            <div class="measure-prose">
-              <h3 id="edits-heading" class="kit-title font-editorial">5 Small Hand-Typed Edits — Markov n-Gram</h3>
-              <p class="panel-sub muted-ink">2 [DATA] edits + 3 [LOGIC] edits. Click any card to apply it live in Studio.</p>
-            </div>
-            <button id="btn-run-full-rescue" type="button" class="btn-primary btn-sm font-code">
-              Open Full Rescue in Studio
-            </button>
-          </div>
-          <div id="edits-grid" class="edits-grid"></div>
-        </div>
-
-        <!-- Sub-Tab 2: Mimi Spreadsheet + Printable 3x5 Handwritten Card -->
-        <div id="panel-mimi" role="tabpanel" aria-labelledby="tab-mimi" class="kit-body hidden">
-          <div class="kit-header no-print">
-            <div class="measure-prose">
-              <h3 id="mimi-heading" class="kit-title font-editorial">Mimi's Class Change-Log — Markov n-Gram</h3>
-              <p class="panel-sub muted-ink">Live-computed metrics ready to paste directly into Mimi's Google Sheet.</p>
-            </div>
-            <div class="kit-controls font-code">
-              <button id="btn-copy-tsv" type="button" class="btn-primary btn-sm">Copy TSV (Google Sheets)</button>
-              <button id="btn-download-csv" type="button" class="btn-subtle btn-sm">CSV</button>
-              <button id="btn-print-card" type="button" class="btn-subtle btn-sm">Print 3×5 Card</button>
-            </div>
-          </div>
-
-          <div class="table-scroll no-print">
-            <table class="tufte-table">
-              <thead>
-                <tr class="surface-recess font-code muted-ink">
-                  <th>Step</th>
-                  <th>Type</th>
-                  <th>Hand-Typed Edit</th>
-                  <th>G0 → G8 Metrics</th>
-                  <th id="mimi-species-col">Species Metric</th>
-                  <th>Gen 8 Excerpt</th>
-                  <th>Why Interesting</th>
-                </tr>
-              </thead>
-              <tbody id="mimi-log-body"></tbody>
-            </table>
-          </div>
-
-          <!-- Printable 3x5 Handwritten Notes Cheat-Card -->
-          <div id="printable-index-card" class="surface-recess index-card">
-            <div class="panel-head">
-              <h4 class="panel-title font-editorial">3-Min Class Rehearsal Card (Transcribe By Hand Onto Paper)</h4>
-              <span class="font-code muted-ink" style="font-size: 12px;">Homework-Mimi-07 · Dec 10</span>
-            </div>
-            <ol class="index-card-list">
-              <li><strong>0:00 · Baseline (<span class="font-code">basho · mix=0 · order=1 · temp=0.45 · tail=0</span>):</strong> Rare Bashō words on the outer teal halo die first; by Gen 8 only 13% vocab survives in a repeating loop.</li>
-              <li><strong>0:35 · Edit 1 [DATA] (<span class="font-code">CORPUS = "america"</span>):</strong> Collapses even faster to 3% vocab (<em>"shining sea to shining sea"</em>) — collapse is structural, not poetic.</li>
-              <li><strong>1:05 · Edit 2 [DATA] (<span class="font-code">HUMAN_MIX = 0.25</span>):</strong> Golden provenance rays ignite (Hatch 2) — vocab rebounds from 13% to 56%.</li>
-              <li><strong>1:35 · Edit 3 [LOGIC] (<span class="font-code">ORDER = 2</span>, <span class="font-code">mix=0</span>):</strong> Output reads smoothly, yet vocab is only 21% — <em>fluency hides silent memorization collapse</em>.</li>
-              <li><strong>2:05 · Edit 4 [LOGIC] (<span class="font-code">TEMP = 1.15</span>, <span class="font-code">order=1</span>):</strong> Heat breaks greedy lock-in briefly (40% @ G4), then still erodes to 29% @ G8.</li>
-              <li><strong>2:35 · Edit 5 [LOGIC] (<span class="font-code">TAIL_FLOOR = 0.15</span>, <span class="font-code">temp=0.45</span>):</strong> Hexagonal Glass-Box Prism catches rare words pre-commit (68% vocab; 85% combined) — flip Species 2–5 (or live MiniLM 384-D) to show the same law hits RAG, Attention, Diffusion &amp; SAE+Titans.</li>
-            </ol>
-          </div>
-        </div>
-
-        <!-- Sub-Tab 3: Pure p5.js Web Editor Sketch -->
-        <div id="panel-p5" role="tabpanel" aria-labelledby="tab-p5" class="kit-body hidden no-print">
-          <div class="kit-header">
-            <div class="measure-prose">
-              <h3 class="kit-title font-editorial">Zero-Dependency `sketch.js` for editor.p5js.org</h3>
-              <p class="panel-sub muted-ink">Deterministic <span class="font-code">randomSeed(2026)</span>, zero assets, lines 8–12 hold your 5 hand-typed edits synced to Studio.</p>
-            </div>
-            <div class="kit-controls font-code">
-              <label class="chk-label muted-ink">
-                <input id="chk-sync-p5" type="checkbox" checked />
-                <span>Sync CONFIG</span>
-              </label>
-              <button id="btn-copy-p5" type="button" class="btn-primary btn-sm">Copy sketch.js</button>
-              <button id="btn-download-p5" type="button" class="btn-subtle btn-sm">Download .js</button>
-            </div>
-          </div>
-          <pre id="p5-code-view" class="code-area code-pre font-code" style="max-height: 400px;"></pre>
-        </div>
-
-        <!-- Sub-Tab 4: SOTA Diagrams -->
-        <div id="panel-diagrams" role="tabpanel" aria-labelledby="tab-diagrams" class="kit-body hidden no-print">
-          <div class="kit-header">
-            <div class="measure-prose">
-              <h3 class="kit-title font-editorial">SOTA Diagram-as-Code (study-harness Toolchain)</h3>
-              <p class="panel-sub muted-ink"><span class="font-code">d2 0.10.0</span> (TALA) · <span class="font-code">mmdc 12.2.0</span> (ELK) · <span class="font-code">typst 0.15.1 + cetz 0.5.2</span> · Semantic SVG.</p>
-            </div>
-            <div class="kit-controls font-code">
-              <div class="seg-toggle" role="group" aria-label="Diagram engine switcher">
-                <button type="button" data-diag-engine="d2" aria-pressed="true" class="seg-btn">D2</button>
-                <button type="button" data-diag-engine="mermaid" aria-pressed="false" class="seg-btn">Mermaid</button>
-                <button type="button" data-diag-engine="typst" aria-pressed="false" class="seg-btn">Typst</button>
-                <button type="button" data-diag-engine="svg" aria-pressed="false" class="seg-btn">SVG</button>
-              </div>
-              <button id="btn-copy-diag" type="button" class="btn-primary btn-sm">Copy</button>
-              <button id="btn-download-diag" type="button" class="btn-subtle btn-sm">Download</button>
-            </div>
-          </div>
-
-          <div class="diag-grid">
-            <div class="diag-col">
-              <div class="diag-col-head font-code">
-                <span class="muted-ink">ARCHITECTURAL PREVIEW</span>
-                <span id="diag-cli-cmd" class="tag-logic">d2 --layout=tala --theme=200 ouroboros_5species.d2 ouroboros_5species.svg</span>
-              </div>
-              <div class="diag-svg-box surface-recess">
-                <svg id="diag-preview-svg" viewBox="0 0 600 326" class="svg-fluid" role="img" aria-label="Ouroboros 5-Species Glass-Box pipeline diagram"></svg>
-              </div>
-            </div>
-            <div class="diag-col">
-              <div class="diag-col-head font-code">
-                <span id="diag-filename" class="muted-ink">ouroboros_5species.d2</span>
-                <span id="diag-meta-tag" class="tag-logic">D2 0.10.0 · TALA</span>
-              </div>
-              <pre id="diag-code-view" class="code-area code-pre font-code"></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="studio-footer hairline-t font-code muted-ink no-print">
-      <span>Ouroboros Glass-Box Studio · NYU ITP ICM Week 13 · Zero Boot CDNs · MIT</span>
-      <span>Keys: [Space] Play · [←/→] Gen · [R] G0 · [1–3] Views</span>
-    </footer>
   </main>
 
-  <div id="toast" role="status" aria-live="polite" class="toast surface-panel font-code no-print"></div>
+  <!-- Printable 3x5 Index Card (Hidden on Screen, Isolated in @media print) -->
+  <section class="print-card" aria-label="Printable 3 by 5 class presentation note card">
+    <h2>Two Ways a Machine Forgets — Week 13 Demo Card</h2>
+    <p class="print-sub">NYU ITP ICM (Mimi Yin Sec 07) · Real PyTorch: Ouroboros-Nano (14,448w) + JEPA-Nano (644w)</p>
+    <ol>
+      <li><strong>[DATA] Type a classmate's word (Part I):</strong> Breaks G8 echo loop; golden ripple pulls starved Transformer back toward human richness.</li>
+      <li><strong>[DATA] lineage = "collapse" → "rescued":</strong> Swaps 5% collapse weights for 62% Titans-rescued weights (27× rare tail) hands-free.</li>
+      <li><strong>[LOGIC] ablateSink = 0 → 1:</strong> Cuts Layer-2 Attention Sink at pos 0; attention arcs scatter &amp; entropy rises live.</li>
+      <li><strong>[LOGIC] guard = 0 → 1 (Part II JEPA):</strong> Collapsed dot (MSE 0.00002, R² 1.2%) unfolds into 99.9% teal physics map (86.7% noise ignored).</li>
+      <li><strong>[LOGIC] horizon = 5 → 8:</strong> Pure latent dreaming 8 steps ahead of cursor — zero pixel generation.</li>
+    </ol>
+    <p class="print-foot">Core takeaway: Both LLMs and LeCun's World Models collapse when self-agreement erases variance; both survive by protecting surprise &amp; presence.</p>
+  </section>
 
-  <script src="ouroboros-models.js"></script>
-  <script src="studio-app.js"></script>
+  <div id="toast" role="status" aria-live="polite" class="toast font-mono no-print"></div>
+
+  <script src="weights/ouroboros-nano-weights.js"></script>
+  <script src="weights/jepa-nano-weights.js"></script>
+  <script src="ouroboros-nano.js"></script>
+  <script src="jepa-nano.js"></script>
+  <script src="folio-app.js"></script>
 </body>
 </html>

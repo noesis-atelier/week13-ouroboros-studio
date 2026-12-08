@@ -1,0 +1,764 @@
+/* Two Ways a Machine Forgets — Unified Root Editorial Manifest CSS
+ * Anti-slop Swiss-editorial palette · Zero :root overrides · Zero boot CDNs
+ * Zero purple/violet/indigo hexes · >= 12px typographic floor · Clean 3x5 print card
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--background, #0e0f12);
+  color: var(--foreground, #eae6df);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.light {
+  background-color: var(--background, #f6f2e8);
+  color: var(--foreground, #1c1a17);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background, #0e0f12);
+  color: var(--foreground, #eae6df);
+  font-family: Baskerville, Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.58;
+  overflow-x: hidden;
+}
+
+html.light body {
+  background-color: var(--background, #f6f2e8);
+  color: var(--foreground, #1c1a17);
+}
+
+.hidden { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.font-serif {
+  font-family: Baskerville, Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+.font-mono {
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+
+.muted { color: var(--muted-foreground, #96938c); }
+html.light .muted { color: var(--muted-foreground, #5c5850); }
+
+.ink-gold { color: var(--primary, #d8a35a); }
+html.light .ink-gold { color: var(--primary, #9c5c12); }
+
+.ink-teal { color: var(--accent, #5fb8a6); }
+html.light .ink-teal { color: var(--accent, #1f6e5f); }
+
+.ink-ember { color: var(--error, #d96b57); }
+html.light .ink-ember { color: var(--error, #b53c28); }
+
+.shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-width: 0;
+}
+
+@media (min-width: 720px) {
+  .shell { padding: 0 32px; }
+}
+
+/* =========================================================================
+ * 1. Quiet Single-Line Sticky Top Bar
+ * ========================================================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.13));
+  background-color: color-mix(in srgb, var(--background, #0e0f12) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+html.light .topbar {
+  border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
+  background-color: color-mix(in srgb, var(--background, #f6f2e8) 92%, transparent);
+}
+
+@media (max-width: 639px) {
+  .topbar {
+    position: static;
+  }
+}
+
+.topbar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 18px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+.brand-link {
+  color: inherit;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 12px;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.text-btn, .text-link {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 3px 0;
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted-foreground, #96938c);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 140ms ease, border-color 140ms ease;
+  white-space: nowrap;
+}
+
+html.light .text-btn,
+html.light .text-link {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.text-btn:hover,
+.text-link:hover,
+.text-btn[aria-pressed="true"] {
+  color: var(--foreground, #eae6df);
+  border-bottom-color: var(--primary, #d8a35a);
+}
+
+html.light .text-btn:hover,
+html.light .text-link:hover,
+html.light .text-btn[aria-pressed="true"] {
+  color: var(--foreground, #1c1a17);
+  border-bottom-color: var(--primary, #9c5c12);
+}
+
+.text-btn.ink-gold, .text-link.ink-gold {
+  color: var(--primary, #d8a35a);
+}
+html.light .text-btn.ink-gold, html.light .text-link.ink-gold {
+  color: var(--primary, #9c5c12);
+}
+
+.text-btn.ink-teal {
+  color: var(--accent, #5fb8a6);
+}
+html.light .text-btn.ink-teal {
+  color: var(--accent, #1f6e5f);
+}
+
+.text-btn.ink-ember {
+  color: var(--error, #d96b57);
+}
+html.light .text-btn.ink-ember {
+  color: var(--error, #b53c28);
+}
+
+.text-btn:focus-visible,
+.text-link:focus-visible,
+.whisper-btn:focus-visible,
+.room-input:focus-visible,
+.code-editor:focus-visible,
+.disclosure-summary:focus-visible {
+  outline: 2px solid var(--primary, #d8a35a);
+  outline-offset: 2px;
+}
+
+.sound-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sound-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--muted-foreground, #96938c);
+  display: inline-block;
+}
+
+.sound-btn[aria-pressed="true"] .sound-dot {
+  background-color: var(--accent, #5fb8a6);
+}
+
+/* =========================================================================
+ * 2. Opening Epigraph (Serene & Concise)
+ * ========================================================================= */
+.page-main {
+  padding-top: clamp(28px, 4vw, 44px);
+  padding-bottom: 64px;
+}
+
+.epigraph {
+  padding-bottom: clamp(28px, 4vw, 42px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.8vw, 42px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+
+.hero-thesis {
+  margin: 0 0 22px;
+  max-width: 64ch;
+  font-size: 18px;
+  line-height: 1.54;
+  color: color-mix(in srgb, var(--foreground, #eae6df) 92%, transparent);
+}
+
+html.light .hero-thesis {
+  color: color-mix(in srgb, var(--foreground, #1c1a17) 92%, transparent);
+}
+
+.epigraph-plate {
+  margin: 0;
+}
+
+.plate-frame {
+  width: 100%;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--background, #0e0f12);
+}
+
+html.light .plate-frame {
+  border-color: var(--border, rgba(28, 26, 23, 0.16));
+  background-color: var(--background, #f6f2e8);
+}
+
+.plate-img {
+  display: block;
+  width: 100%;
+  height: clamp(128px, 18vw, 196px);
+  object-fit: cover;
+  object-position: center;
+}
+
+.plate-svg {
+  display: block;
+  width: 100%;
+  height: clamp(128px, 18vw, 196px);
+}
+
+.plate-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-top: 8px;
+  font-size: 12px;
+}
+
+/* =========================================================================
+ * 3. Two Live Real-Weights Folios (Part I Language & Part II World)
+ * ========================================================================= */
+.folio-part {
+  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  padding-top: clamp(34px, 4.8vw, 56px);
+  padding-bottom: clamp(38px, 5vw, 60px);
+  scroll-margin-top: 64px;
+}
+
+html.light .folio-part {
+  border-top-color: var(--border, rgba(28, 26, 23, 0.15));
+}
+
+.part-head {
+  margin-bottom: 22px;
+}
+
+.part-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.part-title {
+  margin: 6px 0 8px;
+  font-size: clamp(23px, 2.8vw, 31px);
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+.part-question {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 17px;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--foreground, #eae6df) 88%, transparent);
+}
+
+html.light .part-question {
+  color: color-mix(in srgb, var(--foreground, #1c1a17) 88%, transparent);
+}
+
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .spread {
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    gap: 30px;
+  }
+}
+
+.stage-col, .code-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.canvas-frame {
+  width: 100%;
+  aspect-ratio: 680 / 360;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.16));
+  border-radius: 3px;
+  overflow: hidden;
+  background-color: var(--background, #0e0f12);
+  position: relative;
+}
+
+html.light .canvas-frame {
+  border-color: var(--border, rgba(28, 26, 23, 0.18));
+  background-color: var(--background, #f6f2e8);
+}
+
+.live-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#lang-canvas { cursor: text; }
+#world-canvas { cursor: crosshair; touch-action: none; }
+
+.stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.1));
+  font-size: 12px;
+}
+
+html.light .stage-bar {
+  border-top-color: var(--border, rgba(28, 26, 23, 0.12));
+}
+
+.whisper-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 11px;
+  min-width: 0;
+}
+
+.room-form {
+  display: inline-flex;
+  align-items: center;
+}
+
+.room-input {
+  width: 138px;
+  padding: 4px 8px;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.24));
+  border-radius: 3px;
+  background-color: transparent;
+  color: inherit;
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, monospace;
+  font-size: 12px;
+}
+
+html.light .room-input {
+  border-color: var(--border, rgba(28, 26, 23, 0.26));
+}
+
+.whisper-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px dashed var(--border, rgba(216, 163, 90, 0.48));
+  padding: 2px 1px;
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, monospace;
+  font-size: 12px;
+  color: var(--primary, #d8a35a);
+  cursor: pointer;
+}
+
+html.light .whisper-btn {
+  color: var(--primary, #9c5c12);
+  border-bottom-color: rgba(156, 92, 18, 0.45);
+}
+
+.whisper-btn:hover {
+  border-bottom-style: solid;
+}
+
+.stage-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Right Column: Clean Readable ~28-Line Editable Code */
+.code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.12));
+  font-size: 12px;
+}
+
+html.light .code-head {
+  border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
+}
+
+.code-btns {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.code-editor {
+  width: 100%;
+  min-height: 290px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--foreground, #eae6df) 3%, var(--background, #0e0f12));
+  color: var(--foreground, #eae6df);
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: vertical;
+  overflow-x: auto;
+  white-space: pre;
+  tab-size: 2;
+}
+
+html.light .code-editor {
+  border-color: var(--border, rgba(28, 26, 23, 0.16));
+  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 3%, var(--background, #f6f2e8));
+  color: var(--foreground, #1c1a17);
+}
+
+.code-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+/* =========================================================================
+ * 4. Part III: Plain-English Comparison, PyTorch Proof & Thursday Class Kit
+ * ========================================================================= */
+.compare-table, .kit-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.compare-table th,
+.compare-table td,
+.kit-table th,
+.kit-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 12px 14px 12px 0;
+  border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.13));
+}
+
+html.light .compare-table th,
+html.light .compare-table td,
+html.light .kit-table th,
+html.light .kit-table td {
+  border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
+}
+
+.compare-table th,
+.kit-table th {
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground, #96938c);
+  padding-top: 6px;
+}
+
+html.light .compare-table th,
+html.light .kit-table th {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.kit-block {
+  margin-top: 34px;
+}
+
+.kit-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+}
+
+.kit-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.kit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+}
+
+/* Collapsible Real PyTorch Proof */
+.proof-drawer {
+  margin-top: 30px;
+  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.13));
+  padding-top: 14px;
+}
+
+html.light .proof-drawer {
+  border-top-color: var(--border, rgba(28, 26, 23, 0.14));
+}
+
+.disclosure-summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  color: var(--muted-foreground, #96938c);
+  list-style-position: outside;
+  padding: 4px 0;
+}
+
+html.light .disclosure-summary {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 14px;
+}
+
+@media (min-width: 820px) {
+  .proof-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+.proof-pre {
+  margin: 6px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.13));
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--foreground, #eae6df) 3%, var(--background, #0e0f12));
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+html.light .proof-pre {
+  border-color: var(--border, rgba(28, 26, 23, 0.15));
+  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 3%, var(--background, #f6f2e8));
+}
+
+/* Footer */
+.folio-footer {
+  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.12));
+  padding-top: 18px;
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 18px;
+  font-size: 12px;
+}
+
+html.light .folio-footer {
+  border-top-color: var(--border, rgba(28, 26, 23, 0.13));
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  padding: 8px 13px;
+  border: 1px solid var(--border, rgba(216, 163, 90, 0.45));
+  border-radius: 3px;
+  background-color: var(--background, #0e0f12);
+  color: var(--foreground, #eae6df);
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  max-width: calc(100vw - 40px);
+}
+
+html.light .toast {
+  background-color: var(--background, #f6f2e8);
+  color: var(--foreground, #1c1a17);
+  border-color: rgba(156, 92, 18, 0.45);
+}
+
+/* =========================================================================
+ * 5. Printable 3x5 Index Card (Hidden on Screen, Isolated in @media print)
+ * ========================================================================= */
+.print-card {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: 5in 3in;
+    margin: 0.22in;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-card {
+    display: block !important;
+    border: 1px solid #222222;
+    padding: 10px 12px;
+    color: #111111;
+    background: #ffffff;
+  }
+
+  .print-card h2 {
+    margin: 0 0 4px;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 12.5pt;
+    font-weight: 600;
+  }
+
+  .print-card .print-sub {
+    margin: 0 0 7px;
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    color: #444444;
+  }
+
+  .print-card ol {
+    margin: 0 0 7px;
+    padding-left: 16px;
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+  }
+
+  .print-card li {
+    margin-bottom: 3px;
+  }
+
+  .print-card .print-foot {
+    margin: 0;
+    padding-top: 5px;
+    border-top: 1px solid #cccccc;
+    font-family: Baskerville, Georgia, serif;
+    font-size: 8.5pt;
+    font-style: italic;
+  }
+}
