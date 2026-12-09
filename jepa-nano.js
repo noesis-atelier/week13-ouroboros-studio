@@ -1,8 +1,9 @@
 /* ============================================================================
- * jepa-nano.js — Real Zero-Dependency Browser JS JEPA World Model Engine
- * Runs the exact Joint Embedding Predictive Architecture (Encoder + Action-
- * Conditioned Latent Predictor) trained in PyTorch (train/train_jepa_nano.py)
- * from weights/jepa-nano-weights.json with <1e-4 exact PyTorch parity.
+ * jepa-nano.js — zero-dependency browser engine for JEPA-Nano
+ * Runs a small JEPA-style model (encoder + action-conditioned predictor of the
+ * next two-number summary) trained in PyTorch (train/train_jepa_nano.py) from
+ * weights/jepa-nano-weights.json. npm test checks that it matches PyTorch to
+ * four decimals on one reference input.
  *
  * UMD export: window.JepaNano (browser) / module.exports (Node.js)
  * Zero external dependencies · Zero eval · Zero Math.random
@@ -108,7 +109,7 @@
       let z = encode(mode, obs);
       const path = [z];
       for (let i = 0; i < steps; i++) {
-        // Gentle velocity-damped action decay over imagined horizon
+        // Gentle velocity-damped action decay over the predicted horizon
         const damp = Math.pow(0.92, i);
         z = predict(mode, z, [act[0] * damp, act[1] * damp]);
         path.push(z);
