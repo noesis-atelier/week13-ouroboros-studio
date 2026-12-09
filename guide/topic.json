@@ -1,125 +1,209 @@
 {
- "key": "checks-itself",
- "name": "Checks itself, then gets fooled",
- "title": "Can it check itself, and be fooled?",
- "direction": "A model that improves itself, read from the inside. At this size: a table that learns from its own words with the same `learn()` it used on the poem, and one count of itself that I can check.",
- "story": "The machine relearns only from the six words it just said, so its ring of words empties and its own count falls from 30 to 4 or 5. An if-line re-reads the poem when the count is under 10. Pointed at the wrong text, the same check passes at 27 while the machine only spells letters.",
- "say": "My sketch counts one thing about its own table, and an if-line I wrote acts on that count. When I give it the poem as letters, the count passes my check while the machine only spells letters, so a good number is not the same as a program understanding itself.",
+ "key": "never-forgets",
+ "name": "A curve that forgets",
+ "title": "Is there a model that never forgets?",
+ "direction": "Carries the owner's question, a model that never forgets, with real trained weights. At this size: eight weights learn white dots, then teal dots, live in the sketch.",
+ "story": "Eight real weights, each one hill at its own place, are nudged live until an amber curve passes through four white dots, and one click moves the practice to four teal dots, which pulls the curve off the two white dots whose hills the teal lesson shares. Re-reading the white dots keeps them, re-reading one keeps only that one, and hills too narrow to share never lose a dot but leave a flat line between dots: a table, not a curve.",
+ "say": "I trained eight real weights in front of you and watched them forget, and the only two ways I found to never forget were to keep re-reading the old dots or to share nothing, which turns the curve into a table that cannot guess between dots.",
  "base": {
-  "caption": "Each dot on the ring is a word the machine has read; each line joins it to a word that followed it. The white ring reads the poem in order. The teal dot is the machine, walking its lines. Amber: both are on the same word.",
-  "measured": "Runs on p5.js 2.3.4 and 2.4.0 with no errors. The poem has 69 words, 30 of them different, so the ring holds 30 dots. Tested by an AI assistant.",
-  "not_claimed": "The machine does not read the poem. It picks any word that once followed the word before, and the ring only draws that table. The columns show `s` and `t` as words, because the sketch splits `butter's` and `'t` at the apostrophe."
+  "caption": "An amber curve bends through the four white dots (lesson A) within a few seconds and ignores the teal dots (lesson B). The eight amber numbers at the bottom are its weights.",
+  "measured": "20 of 20 runs on p5 2.4.0 and 5 of 5 on 2.3.4: `lesson A off by` reached 3 px or less between frames 31 and 63, then 0; `lesson B off by` stayed at 59. No errors. Tested by an AI assistant.",
+  "not_claimed": "The curve does not see or understand the dots. Each frame it picks one white dot and nudges eight numbers to shrink how far it misses: gradient descent, nothing more.",
+  "training": "Lines 32 to 34 are the whole training. Every frame: pick one dot of the lesson, measure how far the curve misses it, and move each of the eight weights a little against that miss, more for the weights whose hill covers the dot. That rule is gradient descent.",
+  "platform": "PyTorch trains the repo's small transformer the same way in principle: 17,736 weights, each nudged against the miss (with the AdamW optimiser, 20 pieces of text at a time). 160 steps on the poem took about 1.3 seconds on this Mac's CPU and left it giving each next poem word a 77% chance."
  },
  "changes": [
   {
    "n": 1,
    "kind": "LOGIC",
-   "name": "It counts its table",
-   "title": "1. It counts its own table",
-   "where": "Click just after `i);` at the very end of line 84 (it sits on the row below the number 84), press Enter, then type the new line.",
-   "before": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n}\n",
-   "after": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
-   "typed_characters": 54,
-   "caption": "Above the two columns: `words: 30`, in teal, and amber for a moment when the two columns end on the same word. It is how many dots the ring holds, one for each word the machine has read. It does not move yet.",
-   "measured": "20 of 20 runs showed `words: 30` from the first frame, with no errors. The poem has 69 words, 30 of them different. Tested by an AI assistant.",
-   "not_claimed": "It is a count, not understanding: the number of entries in one table."
+   "name": "A click switches lessons",
+   "title": "1. A click switches it to lesson B",
+   "where": "Click just to the right of the `}` on line 49, the last `}` of `draw()` (not on the empty line 50 below it). Press Enter twice and type the two lines. Stop after `lesson = B;`: the editor has already put the closing `}` on line 53, just below the edge of the code.",
+   "before": "  for (let i = 0; i < weights.length; i++) text(round(weights[i]), 60 + i * 80, 344);\n}\n",
+   "after": "  for (let i = 0; i < weights.length; i++) text(round(weights[i]), 60 + i * 80, 344);\n}\n\nfunction mousePressed() {\n  lesson = B;\n}\n",
+   "typed_characters": 39,
+   "caption": "Click the canvas. The curve swings to the teal dots and leaves the two white dots nearest them; `lesson A off by` climbs from 0 to 45 px.",
+   "measured": "Real click after frame 120, 20 of 20 runs: A passed 30 px within 9 to 36 frames and settled at 45; B fell under 5 px within 64 to 106 frames. White dots ended about 0, 4, 39 and 137 px off. Tested by an AI assistant.",
+   "not_claimed": "It forgets only where weights are shared: the first white dot stays put. Nothing decides to forget; the nudges for the teal dots also move weights the white dots need.",
+   "steps": [
+    "Scroll to the bottom of the code. Click once just to the right of the `}` on line 49 (not on line 50).",
+    "Press Enter twice.",
+    "Type `function mousePressed() {`. When you type `(` the editor adds `)` by itself; type `)` anyway, it steps over. When you type `{` the editor puts `}` right after it.",
+    "Press Enter and type `lesson = B;` (the editor indents it).",
+    "Stop. Do not type `}`: it is already on line 53, just below the edge of the code.",
+    "Press Play, wait until the curve passes through the four white dots, then click the canvas once."
+   ],
+   "training": "What it trains on. After the click every step comes from lesson B; lesson A is never shown again.",
+   "platform": "Trained on the poem, then 150 steps on everyday sentences only: its chance per poem word fell from 77% to 0.01%, worse than guessing at random among its 323 words. Three runs, all alike."
   },
   {
    "n": 2,
    "kind": "LOGIC",
-   "name": "It relearns from itself",
-   "title": "2. It relearns from what it just said",
-   "where": "After the closing brace of `draw()` (line 86): press Enter twice and type the three lines from line 88. When you type `{`, the editor adds `}` by itself. After `learn(t);` you are done: do not type `}`. It is already on line 91, just below the edge of the code.",
-   "before": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
-   "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n",
-   "typed_characters": 52,
-   "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to four or five dots, the count drops, and the machine first circles among what it just said. Often poem words come back after a few seconds, because line 46 still falls back on the poem.",
-   "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 46 still falls back on the poem. Tested by an AI assistant.",
-   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`.",
-   "steps": [
-    "Scroll to the bottom of the code. Click once just to the right of the `}` that ends `draw()` (line 86).",
-    "Press Enter twice. Line 87 is now blank and the caret is at the start of line 88.",
-    "Type `function mousePressed() {`. When you type `(` the editor adds `)` by itself; type `)` anyway, it steps over. When you type `{` the editor puts `}` right after it.",
-    "Press Enter. The `}` moves down a line, and the caret sits on the line between, already indented.",
-    "Type `let t = lineB;`",
-    "Press Enter and type `learn(t);`",
-    "Stop. Do not type `}`. The editor already put it on line 91, just below the bottom edge of the code; scroll down one line if you want to see it.",
-    "Press Play, wait until the machine column has six words, then click the sketch once."
-   ]
+   "name": "I draw each weight's hill",
+   "title": "2. Each weight's hill, drawn above its number",
+   "where": "Line 38 is long and wraps: click just after `4));`, on the row under the number 38. Press Enter and type the two lines; the editor indents them.",
+   "before": "  for (let x = 0; x < width; x += 4) line(x, guess(x), x + 4, guess(x + 4));\n",
+   "after": "  for (let x = 0; x < width; x += 4) line(x, guess(x), x + 4, guess(x + 4));\n  stroke(216, 163, 90, 160);\n  for (let i = 0; i < 8; i++) showHill(i);\n",
+   "typed_characters": 68,
+   "caption": "Eight faint amber hills appear above the numbers, one per weight, each overlapping its neighbours. After the click, the hills under the teal dots also reach the white dots that get lost.",
+   "measured": "In 20 of 20 runs on both p5 versions, 27.5% of the band above the numbers was inked at frame 720 (0% before). A click still gives 45 px for lesson A. Frames took 2.7 to 3.4 ms, 0.5 to 0.8 without hills. Tested by an AI assistant.",
+   "not_claimed": "Every hill has one fixed height: it shows where a weight reaches, not how big it is; the numbers are the sizes.",
+   "training": "Nothing in the training changes. It draws where each weight reaches, so you can see which weights the two lessons share.",
+   "platform": "No twin was measured: this change only draws."
   },
   {
    "n": 3,
-   "kind": "DATA",
-   "name": "Only its own words",
-   "title": "3. It hears only its own words",
-   "where": "Line 46: change the word `words` to `lineB`.",
-   "before": "cur = random(chain[cur] || words);",
-   "after": "cur = random(chain[cur] || lineB);",
-   "typed_characters": 5,
-   "caption": "Click as before. Now the dot never leaves those few lines: the machine says only words that were in its column at the click. A second click often leaves `words: 1`.",
-   "measured": "No new word within 15 seconds of the click in 20 of 20 runs; with change 2 alone, 16 of 20 brought new words back. A second click gave `words: 1` in 14 of 20. Tested by an AI assistant.",
-   "not_claimed": "Amber does not measure how well it is doing. It flashed as often after the collapse (4.2 to 5.0% of frames) as before (5.0 to 5.6%), because the repeated words are still poem words."
+   "kind": "LOGIC",
+   "name": "It re-reads lesson A",
+   "title": "3. Half its practice re-reads lesson A",
+   "where": "End of line 32, `let pick = random(lesson);`: press Enter and type one line.",
+   "before": "  let pick = random(lesson);\n",
+   "after": "  let pick = random(lesson);\n  if (random() < 0.5) pick = random(A);\n",
+   "typed_characters": 38,
+   "caption": "Click: the curve wobbles toward the teal dots, then holds all eight dots. `lesson A off by` peaks near 20 px and comes back to 3 px or less after several seconds, while lesson B is learned more slowly. Wait for it.",
+   "measured": "20 of 20 runs: A peaked at 17 to 25 px, then stayed at 3 px or less from 202 to 347 frames after the click. B needed 171 to 265 frames to get under 5 px, against 64 to 106 without re-reading. Tested by an AI assistant. In the one run in the real p5 web editor, at about 33 frames a second, lesson A stayed at 3 px or less from 6.8 seconds after the click.",
+   "not_claimed": "It keeps lesson A only because I keep A's dots and keep showing them: that memory is the stored dots, not the weights. Half its practice goes to the old lesson.",
+   "training": "What it trains on. Half of all steps go back to lesson A. In machine learning this is called replay, or rehearsal.",
+   "platform": "With half of every batch from the poem the transformer kept it: 80% per poem word. It learned the new text less well (loss 0.89 against 0.74). With a tenth from the poem it kept 47%."
   },
   {
    "n": 4,
-   "kind": "LOGIC",
-   "name": "My if-line",
-   "title": "4. My if-line sends it back to the poem",
-   "where": "Inside `mousePressed()`: a new line 90, under `let t = lineB;` and above `learn(t);`",
-   "before": "  let t = lineB;\n",
-   "after": "  let t = lineB;\n  if (Object.keys(chain).length < 10) t = words;\n",
-   "typed_characters": 47,
-   "caption": "Click: the ring empties and the count falls to 4 or 5. Click again: the ring fills back to 30 dots and the machine starts the poem over; its new words come in at the bottom of its column. Each click alternates.",
-   "measured": "Four clicks, 15 seconds apart, 20 runs: low, 30, low, 30 in all 20. Tested by an AI assistant.",
-   "not_claimed": "The 10 is my number; nothing learns it. Any number from 6 to 27 gives the same result. A double click relearns and re-reads at once, so only 30 shows."
+   "kind": "DATA",
+   "name": "Re-read only one dot",
+   "title": "4. It re-reads only the fourth white dot",
+   "where": "Line 33: double-click the second `random` (the one after `pick =`), press Shift+Right three times so that `random(A)` is highlighted but not the `;`, then type `A[3]`: the fourth white dot (counting starts at 0).",
+   "before": "pick = random(A);",
+   "after": "pick = A[3];",
+   "typed_characters": 4,
+   "caption": "Click: the fourth white dot stays on the curve, but the second and third are lost, the third worse than with no re-reading at all. It keeps only what it re-reads.",
+   "measured": "20 of 20 runs, 300 frames after the click: fourth white dot 0 to 1 px off, third 75 to 81 (38 to 39 with no re-reading), second 17 to 27 (3 to 5); `lesson A off by` 24 to 28. Tested by an AI assistant.",
+   "not_claimed": "Called DATA because it only changes which dot is re-read, not the rule; some would call it logic. `A[4]` does not exist and stops the sketch.",
+   "steps": [
+    "On line 33, double-click the word `random` that comes right after `pick =` (the second `random` on the line). Only `random` is highlighted.",
+    "Hold Shift and press the Right arrow three times. The highlight now covers `random(A)`; the `;` at the end is not highlighted.",
+    "Type `A[3]`. When you type `[` the editor adds `]` by itself; typing `]` just steps over it.",
+    "Check that line 33 ends with `pick = A[3];`, then press Play."
+   ],
+   "training": "What it trains on. The re-reading shows one old dot only, always the same one.",
+   "platform": "No twin was measured with one fixed line. The nearest: while the transformer learned 24 new lines one at a time, re-reading one random poem line with each kept the poem at 15% per word, against 0.085% with none."
   },
   {
    "n": 5,
    "kind": "DATA",
-   "name": "The wrong text",
-   "title": "5. The check passes, and it is wrong",
-   "where": "Line 90, the if-line: change `words` to `poem`.",
-   "before": "  if (Object.keys(chain).length < 10) t = words;\n",
-   "after": "  if (Object.keys(chain).length < 10) t = poem;\n",
-   "typed_characters": 4,
-   "caption": "Click, then click again: `words: 27`, which passes my check, and the ring is a thicker web than before. But the machine column now spells single letters.",
-   "measured": "20 of 20 runs showed `words: 27` right after the second click, and everything the machine said after that was a single character. Amber fell to 0.7% of frames, from about 4 to 5%. Tested by an AI assistant.",
-   "not_claimed": "27 is below the poem's 30: almost as high, and well above my 10. They are 27 characters, not words, so the label `words:` is now false on purpose. A space is one of the 27, so some rows stay blank."
+   "name": "Hills that share nothing",
+   "title": "5. Narrow hills: it never forgets, and stops guessing",
+   "where": "Line 4, `let reach = 80;`: double-click `80` and type `10`.",
+   "before": "let reach = 80;",
+   "after": "let reach = 10;",
+   "typed_characters": 2,
+   "caption": "Each hill shrinks to a spike that touches no other. Click: the teal dots are learned and every white dot stays at 0 px. Between dots the curve is a flat line.",
+   "measured": "20 of 20 runs: `lesson A off by` stayed 0 for all 600 frames after the click; B fell under 5 px within 16 to 52 frames. Halfway between dots the curve sat on the middle line; each weight equalled its dot's height. Tested by an AI assistant.",
+   "not_claimed": "This is a table, like a table of counts: one number per dot, nothing shared, so nothing to forget. Between dots it has no weight, so it says nothing there.",
+   "training": "How the weights are shared. With narrow hills every dot has a weight of its own, and a step for one dot moves no other.",
+   "platform": "A table trained by gradient descent with one row per word: the rows of words the new text never used did not move at all (largest change 0.000000, with weight decay off). A table of plain counts never lost an entry."
   }
  ],
- "total_typed_characters": 162,
+ "total_typed_characters": 151,
  "lines": {
-  "state_0": 85,
-  "state_5": 92,
-  "longest_line": 98
+  "state_0": 49,
+  "state_5": 56,
+  "longest_line": 87
  },
- "real_weights": "None: the table of which word follows which is filled by counting.",
+ "real_weights": "Yes, live: 8 weights, one per hill, start at 0 and are nudged once per frame by gradient descent on one dot's squared miss (step 0.6). They are the amber numbers at the bottom; nothing is saved.",
  "upstream": {
-  "text": "Shumailov and others 2024, AI models collapse when trained on recursively generated data, in Nature",
-  "url": "https://www.nature.com/articles/s41586-024-07566-y",
-  "how_verified": "listed as verified in design/upstream-behind-ideas.json"
+  "text": "McCloskey and Cohen 1989, Catastrophic Interference in Connectionist Networks: The Sequential Learning Problem",
+  "url": "https://doi.org/10.1016/S0079-7421(08)60536-8",
+  "how_verified": "On 2026-12-09 one header-only request: doi.org answered 302 to linkinghub.elsevier.com, which answered HTTP 200. It is listed under never-forgets in D/design/upstream-behind-ideas.json. The chapter itself was not read here."
  },
  "mistakes": [
   {
-   "slip": "Change 2: typing a closing `}` after `learn(t);`, although the editor already added it",
-   "what_happens": "Seen in the real editor: the console says `SyntaxError: Unexpected token '}'` and the preview stays blank. The line the editor marks red is below the visible code, so no red line is in view.",
-   "recover": "Click right after the `}` you typed, press Backspace twice, then press Play."
+   "slip": "Change 1: typing the last `}` of `mousePressed()` yourself, although the editor already added one",
+   "what_happens": "Seen in the real editor: the console says `SyntaxError: Unexpected token '}'` and the preview stays blank. The line the editor marks red (54) is below the visible code, so no red line is in view.",
+   "recover": "Click right after the `}` you typed (line 53), press Backspace twice, then press Play."
   },
   {
-   "slip": "Change 2: `mousepressed` with a small p",
-   "what_happens": "Seen in the real editor: the sketch runs, but a click does nothing and the count stays 30. Right after Play the console says: 'p5.js says: It seems that you may have accidentally written mousepressed instead of mousePressed.' No line is marked.",
+   "slip": "Change 1: `mousepressed` with a small p",
+   "what_happens": "Seen in the real editor: the sketch runs, but a click changes nothing and the lesson stays A. After Play the console says: \"p5.js says: It seems that you may have accidentally written mousepressed instead of mousePressed.\" No line is marked.",
    "recover": "Click right after the small `p`, press Backspace, type a capital `P`, then press Play and click once."
+  },
+  {
+   "slip": "Change 4: the highlight is one letter short or long when you type",
+   "what_happens": "Seen in the real editor: with the `r` left over, line 33 reads `pick = rA[3];`, the console says `ReferenceError: rA is not defined` and the sketch stops on its first frame. With a `)` left over it reads `pick = A[3]);`, the console says `SyntaxError: Unexpected token ')'` and the preview stays blank.",
+   "recover": "Make line 33 end with `pick = A[3];` and press Play. Straight after the slip, Cmd+Z with the caret in the code puts the old line back."
+  },
+  {
+   "slip": "Change 4: `A[4]` instead of `A[3]` (there is no fifth white dot)",
+   "what_happens": "Seen in the real editor: the picture freezes within the first few frames (frame 3 there; after 1 to 8 frames in twelve plain runs). The console says `TypeError: Cannot read properties of undefined (reading '0')` and then, from p5, \"[sketch.js, line 34] Cannot read property of undefined\"; the small console pane shows only the end of that message. The editor marks line 34 red, one line below the typo.",
+   "recover": "Double-click the `4` on line 33, type `3`, then press Play."
+  },
+  {
+   "slip": "Extra: a minus sign left out, for example `60` instead of `-60`",
+   "what_happens": "Seen in the real editor: no error and no marked line. Before any click lesson B reads 30 px, the first teal dot floats off the curve, and the fifth number under the canvas shows 60. A click hides the slip: the training corrects that weight within about six seconds.",
+   "recover": "Double-click that `60` on line 12, type `-60`, then press Play."
   }
  ],
- "problems_found": [],
- "not_checked": [
-  "A physical keyboard and mouse, a person's typing speed, the presenting laptop and the projector.",
-  "Window sizes other than 1,440 by 900: which lines wrap, and whether the editor's own `}` is hidden below the code, depend on the window.",
-  "Safari and Firefox, and a signed-in account with its own editor settings."
+ "problems_found": [
+  "On 9 December the hill outline was moved into one helper, `showHill(i)`, so the second change types two short lines (68 characters) instead of four nested ones (160). Every state draws the same picture and trains the same weights as before.",
+  "p5 2.3.4, which a new editor sketch loads, drew no `point()` past x 256 and no zero-length `line()` in headless Chrome (a plain page with no test code: 0 inked pixels, against 5,080 on 2.4.0). My first change 2 used `point()` and showed 3 of 8 hills. It now draws short `line()` pieces, the same on both versions.",
+  "My first draft named a variable `dot`, which is a p5 function: on an editor-like page p5 printed 'function \"dot\" ... conflicts with a p5.js function' on every Play. Renamed to `pick`; those pages now print nothing.",
+  "Forgetting here is local: only the two white dots whose hills overlap the teal lesson are lost; the first stays at 0 to 1 px. That is the point of change 2, but the room should not expect all four to fall.",
+  "Re-reading (change 3) wobbles first: the fourth white dot is pulled 55 to 85 px off for a moment before it comes back, and settling takes 202 to 347 frames (about 3.5 to 6 s at 60 frames a second, 7 to 12 s at 30).",
+  "p5 2.4.0 itself asks for a translation file (`./en-US.json`) that does not exist, one 'Failed to load resource' 404 line per 2.4.0 page; it does not come from the sketch.",
+  "Wrapped as `function (p) { with (p) { SOURCE } }`, p5's own sketch checker logs one console.error per page ('with' in strict mode); an almost empty control sketch does the same. The sketch showed the same numbers every frame as in global mode.",
+  "Headless Chrome ran the free-running pages at only 9 to 21 frames a second (no GPU), so nothing here is timed in seconds: all claims are in frames, and the sketch paces itself only by frames."
  ],
- "if_asked": "No weights are trained here: the table of which word follows which is filled by counting. In a separate test on the repo's poem (248 words, 175 different), a table of the same shape trained by gradient descent came within 0.005 of the counted table after 1,000 steps, so counting gives what that training arrives at. Fed their own words for ten rounds, both narrowed: the counted table from 100 to 127 different words down to 20 to 36, the trained one from 114 to 122 down to 39 to 54, three runs each. Measured with PyTorch on 8 December.",
- "suitable": "yes",
- "suitable_why": "Five small changes, 162 typed characters, each one idea: a count, a relearn, only its own words, my if-line, the wrong text.",
- "editor": "On 9 December the learning loop was moved into one function, `learn()`, so the second change is three short lines instead of nine. The sketch computes the same thing as the form before it, frame for frame, in 6 seeded runs with three clicks on each p5 version. The same day its five changes were typed key by key in the real p5 web editor, by an automated browser in a new sketch (p5.js 2.3.4, a window 1,440 px wide): all five matched on the first try, 162 keys, the console stayed empty, and the sketch did what the captions say. One run per change.",
- "verbatim_output": ""
+ "not_checked": [
+  "A physical keyboard, mouse or trackpad, a person's typing speed, the presenting laptop, its frame rate and the projector. The automated browser drew 14 to 56 frames a second, so its seconds are not the laptop's.",
+  "Window sizes other than 1,440 by 900: which lines wrap, and whether the editor's own `}` is hidden below the code, depend on the window.",
+  "Safari and Firefox, and a signed-in account with its own editor settings.",
+  "Courier New on the presenting laptop (on this Mac it measured 54.0 px for both `iiiii` and `WWWWW` at 18 px).",
+  "Whether 2.3.4's `point()` gap also happens in a normal Chrome with a GPU.",
+  "The text of the McCloskey and Cohen chapter; any claim about large models."
+ ],
+ "suitable": "with caveats",
+ "suitable_why": "Eight real weights train live and every claimed effect showed in 20 of 20 seeded runs on both p5 versions. Re-reading needs several seconds to settle. The five changes type 151 characters and were typed in the real p5 web editor on 9 December.",
+ "verbatim_output": "chrome Chrome/158.0.8127.109; 150 seeded runs (global mode) + 12 instance-mode runs; 1718 s\nfailed loads: 0; exceptions: 0; console errors/warnings: 0; other console or log lines: 0; instance-mode wrapper parse messages (p5 checker cannot parse 'with'; same for an empty control sketch): 12; p5 2.4.0 translation-file 404 lines (not from the sketch): 126\n'undefined'/'NaN'/'Infinity' drawn: 0; widest text 237.6 px of 680 (\"lesson A  off by 34 px\"); text off canvas: 0; shapes off canvas: 0; shape-over-text: 0; text-over-text: 0\ngradient check (miss * hill vs central differences of miss^2/2, eps 0.001, all 8 dots x 8 weights, at frame 60 and 720 of every run): 324 checks, largest absolute difference 4.50e-9, largest relative 1.53e-7\n== SUMMARY (click after frame 120; +N = frames after the click; all seeds, p5 2.4.0 x20 and 2.3.4 x5)\nstate 0: 25 runs, errors 0, A shown max after click 0..1, at +300 A 0..0 B 59..59, white dots px off at +300 0..0 / 0..0 / 0..0 / 0..0, hill band ink 0..0%\nstate 1: 25 runs, errors 0, A shown max after click 45..45, at +300 A 45..45 B 0..0, white dots px off at +300 0..1 / 3..5 / 38..39 / 137..138, hill band ink 0..0%\nstate 2: 25 runs, errors 0, A shown max after click 45..45, at +300 A 45..45 B 0..0, white dots px off at +300 0..1 / 3..5 / 38..39 / 137..138, hill band ink 27.5..27.5%\nstate 3: 25 runs, errors 0, A shown max after click 17..25, at +300 A 1..5 B 2..5, white dots px off at +300 0..4 / 0..4 / 0..8 / 0..8, hill band ink 27.5..27.5%\nstate 4: 25 runs, errors 0, A shown max after click 26..29, at +300 A 24..28 B 0..3, white dots px off at +300 1..8 / 17..27 / 75..81 / 0..1, hill band ink 27.5..27.5%\nstate 5: 25 runs, errors 0, A shown max after click 0..0, at +300 A 0..0 B 0..0, white dots px off at +300 0..0 / 0..0 / 0..0 / 0..0, hill band ink 9.1..9.1%",
+ "editor": "Built and tested by one AI assistant on p5.js 2.3.4 and 2.4.0. A second assistant re-ran every state and re-measured the numbers, and passed it. On 9 December the hill outline was moved into one helper, so the second change is two short lines; the sketch draws the same picture and trains the same weights as before, frame for frame, in 6 seeded runs with two clicks on each p5 version. The same day its five changes were typed key by key in the real p5 web editor, by an automated browser in a new sketch (p5.js 2.3.4, a window 1,440 px wide): all five matched on the first try, 151 characters and three arrow keys, the console stayed empty, and the sketch did what the captions say. One run per change. The optional extra step was typed there too: 48 keys, identical on the first try.",
+ "platform_end": [
+  "Two small PyTorch files stand beside the sketch. They are being added to the repo in the open pull request; until you merge it, they are not there.",
+  "`eight_weights.py`, 36 lines, trains the sketch's own eight weights with the same rule and prints the same eight numbers the sketch shows: 29, 7, -77, 64, 39, 2, 0, 0 for lesson A. About three seconds a run on this Mac's CPU.",
+  "`forget_nano.py`, 51 lines, repeats change 3 on the repo's small transformer (17,736 weights): the edit `new_ids = b` to `new_ids = b + a` re-reads the poem while it learns 24 everyday sentences. Its two runs printed, for the poem's chance per word, 81% to 0.06% without the edit and 81% to 83.55% with it, in 11 and 8 seconds.",
+  "PyTorch cannot run inside the p5 web editor, so both are shown beside the sketch, in a terminal, and only if you want to."
+ ],
+ "run_of_show": [
+  "Paste and press Play: the curve bends through the four white dots. Point at the eight amber numbers: those are the weights.",
+  "Change 1, Play, wait until the curve is on the white dots, then click: `lesson A off by` climbs to 45 px. It forgot.",
+  "Change 2, Play: eight hills, one per weight. Click: the hills under the teal dots also reach the two white dots that get lost.",
+  "Change 3, Play, click, and wait several seconds: the curve wobbles, then holds all eight dots.",
+  "Change 4, Play, click, and wait: only the dot it re-reads is kept.",
+  "Change 5, Play, click: nothing is lost, and between dots the curve is flat.",
+  "Extra, only if you want it: one line of weights trained in PyTorch, then Play: both labels read 0 px with no practice at all."
+ ],
+ "editor_shot": {
+  "file": "typing-never-forgets/change-3.png",
+  "width": 1440,
+  "height": 813,
+  "caption": "The sketch in the real p5 web editor after change 3, seven seconds after the click, in a window 1,440 px wide: the whole canvas fits, with 26 px to spare. A screenshot from the typing check of 9 December."
+ },
+ "extra": {
+  "n": 6,
+  "kind": "DATA",
+  "name": "Import trained weights",
+  "title": "Extra. Import the weights PyTorch trained",
+  "where": "Line 11, `strokeWeight(3);`, the last line of `setup()`: click at its end, press Enter and type one line.",
+  "steps": [
+   "Click at the end of line 11, `strokeWeight(3);`.",
+   "Press Enter. The editor indents the new line.",
+   "Type `weights = [30, -10, -50, 50, -60, 60, -40, 30];`. When you type `[` the editor adds `]` by itself; typing `]` steps over it.",
+   "Press Play and do not click: both labels should read 0 px at once. If lesson B reads 30 px, a minus sign is missing: the fifth number under the canvas shows 60."
+  ],
+  "before": "  strokeWeight(3);\n}\n",
+  "after": "  strokeWeight(3);\n  weights = [30, -10, -50, 50, -60, 60, -40, 30];\n}\n",
+  "typed_characters": 48,
+  "caption": "Press Play. All eight dots are on the curve from the first frame and both labels read 0 px before any click, and a click changes nothing: the sketch has practised neither lesson. The eight numbers were trained in PyTorch and typed in.",
+  "measured": "A seeded run on each of p5.js 2.3.4 and 2.4.0: both labels read 0 px from the first frame read, and the eight weights stayed 30, -10, -50, 50, -60, 60, -40, 30 to six decimals through 120 frames, a click and 240 more frames. Without the line, lesson A starts near 30 px and lesson B stays at 48 px until the click. As a plain sketch it ran with no error and printed nothing. Typed in the real p5 web editor on 9 December: 48 keys, identical on the first try, an empty console, and both labels at 0 px before the click and for 240 frames after it. Tested by an AI assistant.",
+  "not_claimed": "With hills this narrow each weight is simply its dot's height above or below the middle line, 180, so these eight can also be read off lines 1 and 2. With wide hills (`reach` 80) PyTorch found 25, 18, -109, 150, -171, 165, -124, 73, which cannot be read off the dots.",
+  "training": "No training is needed any more: the weights arrive trained. The three training lines still run, but every miss is 0, so nothing moves.",
+  "platform": "`eight_weights.py`, 36 lines, trains the same eight weights in PyTorch with the same rule: autograd finds the slope, and SGD takes the step. It printed these eight numbers in each of three runs, about three seconds a run on this Mac's CPU. For lesson A alone with wide hills it printed 29, 7, -77, 64, 39, 2, 0, 0: the numbers the sketch itself settles on."
+ }
 }
