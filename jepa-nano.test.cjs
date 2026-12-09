@@ -36,7 +36,7 @@ test("2. Exact PyTorch <-> JS numerical parity (< 1e-4 on grounded & collapsed e
   }
 });
 
-test("3. Real PyTorch Representation Collapse (guard=0) vs VICReg/LeJEPA Grounded Manifold (guard=1)", () => {
+test("3. Real PyTorch Representation Collapse (guard=0) vs VICReg-style Grounded Manifold (guard=1)", () => {
   const bundle = loadBundle();
   const c = bundle.checkpoints.collapsed.metrics;
   const g = bundle.checkpoints.grounded.metrics;
