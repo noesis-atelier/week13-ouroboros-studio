@@ -1,8 +1,8 @@
 {
- "story": "The machine relearns only from the six words it just said, so its ring of words empties and its own count falls from 30 to 5 or fewer. An if-line re-reads the poem when the count is under 10. Pointed at the wrong text, the same check passes at 27 while the machine only spells letters.",
+ "story": "The machine relearns only from the six words it just said, so its ring loses most of its dots and its own count falls from 30 to 5 or fewer. An if-line re-reads the poem when the count is under 10. Pointed at the wrong text, the same check passes at 27 while the machine only spells letters.",
  "say": "My sketch counts one thing about its own table, and an if-line I typed acts on that count. When I give it the poem as letters, the count passes my check while the machine only spells letters, so a good number is not the same as a program understanding itself.",
  "base": {
-  "caption": "Each dot on the ring is a word the machine has read; each line joins it to a word that followed it. The white ring reads the poem in order. The teal dot is the machine, walking its lines. Amber: both are on the same word.",
+  "caption": "Each dot on the big ring is a word the machine has read; each line joins it to a word that followed it. The small white ring marks the word the poem column has reached. The teal dot is the machine: it moves along a line to its next word. Amber: both columns end on the same word.",
   "measured": "Runs on p5.js 2.3.4 and 2.4.0 with no error from the sketch. The poem has 69 words, 30 of them different, so the ring holds 30 dots. Tested by an AI assistant.",
   "not_claimed": "The machine does not read the poem. It picks any word that once followed the word before, and the ring only draws that table. The columns show `s` and `t` as words, because the sketch splits `butter's` and `'t` at the apostrophe."
  },
@@ -11,11 +11,11 @@
    "n": 1,
    "kind": "LOGIC",
    "title": "1. It counts its own table",
-   "where": "Click just after `i);` at the very end of line 84 (it sits on the row below the number 84), press Enter, then type the new line.",
+   "where": "Click just after `i);` at the very end of line 84, press Enter, then type the new line. In a window 1,440 px wide, line 84 is too long for one row: its end, `i);`, is on the row below the number 84.",
    "before": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n}\n",
    "after": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
    "typed_characters": 54,
-   "caption": "Above the two columns: `words: 30`, in teal, and amber for a moment when the two columns end on the same word. It is how many dots the ring holds, one for each word the machine has read. It does not move yet.",
+   "caption": "Above the two columns: `words: 30`, in teal, and amber for a moment when the two columns end on the same word. It is how many dots the ring holds, one for each word the machine has read. The number does not change yet.",
    "measured": "200 of 200 runs showed `words: 30` from the first frame, with no error from the sketch. The poem has 69 words, 30 of them different. Tested by an AI assistant.",
    "not_claimed": "It is a count, not understanding: the number of entries in one table."
   },
@@ -27,31 +27,31 @@
    "before": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
    "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n",
    "typed_characters": 52,
-   "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to five dots or fewer, the count drops, and the machine first circles among what it just said. Often poem words come back after a few seconds, because line 46 still falls back on the poem.",
-   "measured": "One click when the machine column first held six words: the count went from 30 to 5 in 200 of 200 runs. In 168 of them a word from outside the column came back within 15 seconds, because line 46 still falls back on the poem; in the other 32 the six words formed a closed loop. The count can be 5 at most: of the six words, the last one only ever follows another. A later click can leave fewer: after 20 words it left 5 in 172 runs, 4 in 24 and 3 in 4. Tested by an AI assistant.",
-   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`, and the sketch runs on; from change 3 on, the same click stops it.",
+   "caption": "Wait until the machine column holds six words, then click the canvas. Only five dots or fewer stay on the ring, the count falls to that number, and at first the machine says only words it has just said. Often other poem words come back after a few seconds, because line 46 still picks from the whole poem when the table has no entry for a word.",
+   "measured": "One click when the machine column first held six words: the count went from 30 to 5 in 200 of 200 runs. In 168 of them a word from outside the column came back within 15 seconds, because line 46 still picks from the whole poem when the table has no entry; in the other 32 the six words formed a closed loop. The count can be 5 at most: of the six words, the last one only ever follows another. A later click can leave fewer: after 20 words it left 5 in 172 runs, 4 in 24 and 3 in 4. Tested by an AI assistant.",
+   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`, and the sketch runs on; from change 3 on, the same click freezes it.",
    "steps": [
     "Scroll to the bottom of the code. Click once just to the right of the `}` that ends `draw()` (line 86).",
-    "Press Enter twice. Line 87 is now blank and the caret is at the start of line 88.",
-    "Type `function mousePressed() {`. When you type `(` the editor adds `)` by itself; type `)` anyway, it steps over. When you type `{` the editor puts `}` right after it.",
-    "Press Enter. The `}` moves down a line, and the caret sits on the line between, already indented.",
+    "Press Enter twice. Line 87 is now blank and the cursor is at the start of line 88.",
+    "Type `function mousePressed() {`. When you type `(`, the editor adds `)` by itself. Type `)` anyway: the cursor jumps over the one that is already there, so there is still only one. When you type `{`, the editor puts `}` right after it.",
+    "Press Enter. The `}` moves down a line, and the cursor sits on the line between, already indented.",
     "Type `let t = lineB;`",
     "Press Enter and type `learn(t);`",
     "Stop. Do not type `}`. The editor already put it on line 91, just below the bottom edge of the code; scroll down one line if you want to see it.",
-    "Press Play, wait until the machine column has six words, then click the sketch once."
+    "Press Play, wait until the machine column has six words, then click the canvas once."
    ]
   },
   {
    "n": 3,
    "kind": "DATA",
    "title": "3. It hears only its own words",
-   "where": "Line 46: change the word `words` to `lineB`.",
+   "where": "Line 46: double-click `words`, the last word before `);`, so that it is selected, and type `lineB` over it.",
    "before": "cur = random(chain[cur] || words);",
    "after": "cur = random(chain[cur] || lineB);",
    "typed_characters": 5,
-   "caption": "Click as before. Now the dot never leaves those few lines: the machine says only words that were in its column at the click. Wait until the machine column shows one word six times, then click again: `words: 1`. If it keeps circling among a few words instead, a click leaves that few.",
+   "caption": "Click as before. Now the teal dot never leaves those few drawn lines: the machine says only words that were in its column at the click. Wait until the machine column shows one word six times, then click again: `words: 1`. If the column keeps changing among a few words instead, a click leaves that small number.",
    "measured": "A first click when the machine column first held six words, and a second one 15 seconds later. After the first click no word from outside the column was said, in 200 of 200 runs. At the second click the column was one word six times in 163 runs, and the count went to 1; in 21 it held two words and the count went to 2; in 16 it was a closed loop of five. The machine says four words a second at 60 frames a second. Tested by an AI assistant.",
-   "not_claimed": "Amber does not measure how well it is doing. After the collapse it still flashed in 4.5% of frames, against 6.0% with the poem's table: the repeated words are still poem words."
+   "not_claimed": "Amber does not measure how well it is doing. After the first click it still flashed in 4.5% of frames, against 6.0% with the poem's table: the repeated words are still poem words."
   },
   {
    "n": 4,
@@ -61,7 +61,7 @@
    "before": "  let t = lineB;\n",
    "after": "  let t = lineB;\n  if (Object.keys(chain).length < 10) t = words;\n",
    "typed_characters": 47,
-   "caption": "Click: the ring empties and the count falls to 5 or fewer. Click again: the ring fills back to 30 dots and the machine starts the poem over; its new words come in at the bottom of its column. Each click alternates.",
+   "caption": "Click: the count falls to 5 or fewer, and only that many dots stay on the ring. Click again: the ring fills back to 30 dots and the machine starts again at the poem's first word, so its next word is `botter`; from there it picks at random as before. Its new words come in at the bottom of its column. Each click switches between the two: low, 30, low, 30.",
    "measured": "Four clicks 15 seconds apart, the first when the machine column first held six words: low, 30, low, 30 in 200 of 200 runs. Tested by an AI assistant.",
    "not_claimed": "The 10 is my number; nothing learns it. Any number from 6 to 27 gives the same result. A double click relearns and re-reads at once, so only 30 shows."
   },
@@ -69,7 +69,7 @@
    "n": 5,
    "kind": "DATA",
    "title": "5. The check passes, and it is wrong",
-   "where": "Line 90, the if-line: change `words` to `poem`.",
+   "where": "Line 90, the if-line: double-click `words`, the last word before `;`, so that it is selected, and type `poem` over it.",
    "before": "  if (Object.keys(chain).length < 10) t = words;\n",
    "after": "  if (Object.keys(chain).length < 10) t = poem;\n",
    "typed_characters": 4,
@@ -97,21 +97,22 @@
   },
   {
    "slip": "Change 3 and later: a click before the machine has said its first word",
-   "what_happens": "The count shows `words: 0`, and the canvas stops when the first word is due, at frame 15. The console says: \"p5.js says: Expected string or object or array or number or boolean at the first parameter in text().\" Seen in 7 of 7 runs on a plain page with p5.js 2.3.4 and 2.4.0, not in the editor itself. With change 2 alone the same click gives `words: 0` and the sketch runs on.",
-   "recover": "Press Play again, and wait for six words before you click."
+   "what_happens": "Seen in the real editor: the canvas freezes when the first word is due, at frame 15. It shows `betty` under \"the poem\" and nothing under \"the machine\"; the ring of dots and the `words:` line are gone. The console shows a `TypeError` and: \"p5.js says: Expected string or object or array or number or boolean at the first parameter in text().\" The editor marks line 84 red. With change 2 alone the same click gives `words: 0` and the sketch runs on.",
+   "recover": "Press Play again, and wait for six words before you click. Seen in the real editor: the sketch then runs as before."
   }
  ],
  "not_checked": [
   "A physical keyboard and mouse, a person's typing speed, the presenting laptop and the projector.",
   "Window sizes other than 1,440 by 900: which lines wrap, and whether the editor's own `}` is hidden below the code, depend on the window.",
-  "Safari and Firefox, and a signed-in account with its own editor settings."
+  "Safari and Firefox, and a signed-in account with its own editor settings.",
+  "Timings in seconds on your computer. They were counted in frames: 60 frames are one second only when the browser draws 60 frames a second."
  ],
  "run_of_show": [
-  "Paste the sketch and press Play. Two columns: the poem, read in order, and the machine, walking its table. Say what the ring is: a dot per word, a line to each word that followed it.",
+  "Paste the sketch and press Play. Two columns: the poem, read in order, and the machine, which picks each next word from its table. Say what the big ring is: a dot for each word, a line to each word that followed it.",
   "Change 1, one line, then Play: `words: 30` above the columns. The poem has 69 words, 30 of them different.",
-  "Change 2, three lines, then Play. Click once as soon as the machine column holds six words, a few seconds after Play: the count falls to 5 and the ring empties. A later click can leave fewer.",
-  "Change 3, one word, then Play. From this change on, never click before the machine has said a word: the sketch would stop, and you would press Play again. Wait for six words and click once. Then watch the machine column: when it shows one word six times, click again: `words: 1`. In 163 of 200 runs that had happened within 15 seconds of the first click. If it keeps circling among a few words instead, click anyway: the count is that few, and it is the same point.",
-  "Change 4, one line, then Play. Wait for six words and click: the count is low. Click again: 30. Each click alternates.",
+  "Change 2, three lines, then Play. Click the canvas once as soon as the machine column holds six words, a few seconds after Play: the count falls to 5, and only five dots stay on the ring. A later click can leave fewer.",
+  "Change 3, one word, then Play. From this change on, never click before the machine has said a word: the sketch would freeze, and you would press Play again. Wait for six words and click once. Then watch the machine column. When it shows one word six times, click again: `words: 1`. That took 15 seconds or less in 163 of 200 runs. If the column keeps changing among a few words instead, click anyway: the count shows that small number, and the point is the same.",
+  "Change 4, one line, then Play. Wait for six words and click: the count is low. Click again: 30. Each click switches between the two: low, 30, low, 30.",
   "Change 5, one word, then Play. Wait for six words, click, then click again: `words: 27`, and the machine column spells single letters.",
   "End on your own sentence about what the passing check did not tell you."
  ],
