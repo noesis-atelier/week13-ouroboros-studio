@@ -133,8 +133,13 @@ test("B2. Every record text the guide shows is in the built page as the record h
     }
   }
   // A replay of the word logic is not a run of the sketch: where a text the page shows cites one, a text the page shows says so.
+  // Where none does, the page does not speak of one either.
   if (texts.some((text) => /replay of the word logic/i.test(text))) {
     assert.ok(texts.some((text) => /not a run of the sketch in a browser/.test(text)), "the record cites a replay of the word logic, and no text the page shows says what it is");
+  } else {
+    for (const [name, guide] of Object.entries(pages)) {
+      assert.ok(!/replay of (its|the) word logic/i.test(flat(textOf(guide))), `${name}: the page speaks of a replay of the word logic, and no record text cites one`);
+    }
   }
   for (const [name, guide] of Object.entries(pages)) {
     // The source behind the idea: once, as the last line of "What the sketch does", its citation the link.
