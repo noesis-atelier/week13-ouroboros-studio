@@ -713,6 +713,10 @@ html.light .toast {
   text-underline-offset: 3px;
 }
 
+html.light .guide-link {
+  text-decoration-color: var(--primary, #9c5c12);
+}
+
 .guide-step {
   margin-top: 30px;
   border-top: 1px solid var(--border, rgba(234, 230, 223, 0.14));
@@ -886,6 +890,10 @@ html.light .guide-caption {
   font-style: italic;
 }
 
+html.light .guide-say {
+  border-left-color: var(--primary, #9c5c12);
+}
+
 .guide-say p {
   margin: 0;
 }
@@ -966,6 +974,14 @@ html.light .guide-table th {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--muted-foreground, #96938c);
+  }
+
+  html.light .guide-table tr {
+    border-bottom-color: var(--border, rgba(28, 26, 23, 0.15));
+  }
+
+  html.light .guide-table td::before {
+    color: var(--muted-foreground, #5c5850);
   }
 }
 
