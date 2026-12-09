@@ -8,7 +8,6 @@ An approachable, anti-slop live manifest for **NYU ITP ICM Week 13 Final** runni
   - **Part II · The Silent World (`JEPA-Nano`):** a small JEPA-style model (`644` weights) trained twice from one configuration. The two checkpoints differ only in the guard, a VICReg-style term that keeps the model's two-number summaries spread out. On held-out data the `guard=0` checkpoint gives nearly the same summary for every input (spread `0.0018`, `R² 1.6%`), and the `guard=1` checkpoint does not (spread `0.9170`, `R² 99.9%`). Over 10 seeds the model collapsed without the guard in 10 of 10 and never with it; with it, the orb's position read back cleanly in 8 of 10. Details: [JEPA-Nano: one configuration, guard on and off](#jepa-nano-one-configuration-guard-on-and-off).
   - **Part III · Synthesis:** Plain-English comparison table of Parts I and II, and the commands that retrain both models.
 - **Single-File Portable Edition:** [portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html)
-- **Standalone `p5.js` Sketch (~48 lines for `editor.p5js.org`):** [ouroboros-p5-sketch.js](ouroboros-p5-sketch.js)
 - **Sealed Asset Manifest:** [MANIFEST.json](https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json)
 
 ![Epigraph engraving: converging wave streams](images/quiet_machines_epigraph.png)

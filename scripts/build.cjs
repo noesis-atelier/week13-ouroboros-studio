@@ -14,7 +14,6 @@ const FOLIO_FILES = [
   "folio-app.js",
   "ouroboros-nano.js",
   "jepa-nano.js",
-  "ouroboros-p5-sketch.js",
 ];
 
 function sha256Buffer(buffer) {
