@@ -3,11 +3,11 @@
 An approachable, anti-slop live manifest for **NYU ITP ICM Week 13 Final** running **two real pretrained PyTorch micro-models** directly in the browser with zero boot CDNs and `< 1e-4` verified JS↔PyTorch numerical parity:
 
 - **Live Unified Manifest (Root):** [https://noesis-atelier.github.io/week13-ouroboros-studio/](https://noesis-atelier.github.io/week13-ouroboros-studio/)
+  - **Thursday's guide · Checks itself, then gets fooled:** a short p5.js sketch to paste into the p5 web editor and five changes to type by hand in class, with a still after each one. Details: [Thursday's guide](#thursdays-guide-checks-itself-then-gets-fooled).
   - **Part I · The Speaking Machine (`Ouroboros-Nano`):** Real 2-layer, 2-head PyTorch Transformer (`14,448` weights) contrasting `G8` Model Collapse (`5%` vocab, `2%` rare tail) vs. Titans-Rescued (`62%` vocab, `54%` rare tail — `27×` rare survival) with live room typing and opt-in Week-11 harmonic drone.
   - **Part II · The Silent World (`JEPA-Nano`):** a small JEPA-style model (`644` weights) trained twice from one configuration. The two checkpoints differ only in the guard, a VICReg-style term that keeps the model's two-number summaries spread out. On held-out data the `guard=0` checkpoint gives nearly the same summary for every input (spread `0.0018`, `R² 1.6%`), and the `guard=1` checkpoint does not (spread `0.9170`, `R² 99.9%`). Over 10 seeds the model collapsed without the guard in 10 of 10 and never with it; with it, the orb's position read back cleanly in 8 of 10. Details: [JEPA-Nano: one configuration, guard on and off](#jepa-nano-one-configuration-guard-on-and-off).
-  - **Part III · Synthesis & Dec 10 Class Kit:** Plain-English comparison table, 5 hand-typed `[DATA]` + `[LOGIC]` class edits, 1-click **Copy TSV** for Mimi's Google Sheet, and printable **3×5 index card** (`@media print`).
+  - **Part III · Synthesis:** Plain-English comparison table of Parts I and II, and the commands that retrain both models.
 - **Single-File Portable Edition:** [portable.html](https://noesis-atelier.github.io/week13-ouroboros-studio/portable.html)
-- **Standalone `p5.js` Sketch (~48 lines for `editor.p5js.org`):** [ouroboros-p5-sketch.js](ouroboros-p5-sketch.js)
 - **Sealed Asset Manifest:** [MANIFEST.json](https://noesis-atelier.github.io/week13-ouroboros-studio/MANIFEST.json)
 
 ![Epigraph engraving: converging wave streams](images/quiet_machines_epigraph.png)
@@ -75,15 +75,20 @@ What this shows, and what it does not:
 - R² alone does not detect collapse. In seeds 2027, 2030 and 2031 the model without the guard scored 48–50% while its spread stayed below `0.03`: a straight-line fit ignores how small the summaries are.
 - These are measurements of one 644-weight model on a simulated orb. They say nothing about larger models.
 
-## Five Hand-Typed Class Demo Edits (`2 [DATA]` + `3 [LOGIC]`)
+## Thursday's guide: Checks itself, then gets fooled
 
-| # | Type | Small Live Change | What Changes & Why It's Interesting |
-|---|---|---|---|
-| 1 | `[DATA]` | Part I · Type a classmate's word into stage | Breaks the G8 echo loop live; golden ripple pulls starved weights back toward human richness |
-| 2 | `[DATA]` | `lineage = "collapse"` → `"rescued"` | Swaps `5%` collapse weights for `62%` Titans-rescued weights (`27×` rare tail) hands-free |
-| 3 | `[LOGIC]` | `ablateSink = 0` → `1` | Cuts real Layer-2 Attention Sink at pos 0; arcs scatter and entropy rises measurably |
-| 4 | `[LOGIC]` | `guard = 0` → `1` | Switches from the `guard=0` checkpoint (spread `0.0018`, `R² 1.6%`) to the `guard=1` checkpoint (spread `0.9170`, `R² 99.9%` on held-out data); the guard is the only training setting that differs |
-| 5 | `[LOGIC]` | `horizon = 5` → `8` | Predicts 8 steps ahead of the cursor in the two-number summary; no image is drawn |
+The first section of the root page is the guide for the Week 13 final: one short p5.js sketch, pasted into a new sketch in the p5 web editor, and five changes typed by hand, two `DATA` and three `LOGIC`, 162 characters in all. The sketch counts the entries in its own table, an if-line acts on that count, and the last change shows the count passing the check while the sketch only spells letters. The sketch, its changes, the measurements and the guide were written with AI assistants.
+
+| File | What it is |
+|---|---|
+| [`guide/state-0.js`](guide/state-0.js) | The sketch to paste |
+| `guide/state-1.js` to [`guide/state-5.js`](guide/state-5.js) | The sketch after each change |
+| [`guide/topic.json`](guide/topic.json) | The record: for each change its kind, where to make it, the exact `before` and `after` text, what you see, what was measured and what is not claimed; the source behind the idea, the likely slips, what was and was not checked, and the order in class. It keeps only the keys the page and the tests read |
+| `images/checks-itself-state-0.png` to [`images/checks-itself-state-5.png`](images/checks-itself-state-5.png) | One still per state |
+
+`npm run build` fills the guide into the page from these files ([`scripts/guide.cjs`](scripts/guide.cjs)): every code block, and every text that comes from the record. The page stays static. It loads no p5.js; the sketch runs in the p5 web editor.
+
+[`guide.test.cjs`](guide.test.cjs) replays the five changes (each `before` occurs exactly once in the state before it, and replacing it with `after` gives the next state file exactly). It also checks that every code block on the built page equals its file, that the highlighted text is the only text a change adds, that at least two changes are `DATA` and two are `LOGIC`, that each line a change's `where` names is a line the change writes or, for an insertion, the line it goes after, that the record's character count for each change is the keys it needs, that the sentence under a change whose highlight ends with a `}` the editor adds says not to type that `}`, and that the counts in the record (69 words, 30 different words, 27 different characters) are the ones the poem gives. It also checks that `guide/topic.json` holds no key that nothing reads, that the page speaks of a replay of the word logic only where a record text cites one, and then also says it is not a run of the sketch in a browser, and that the source behind the idea is linked once, at the end of "What the sketch does".
 
 ## Local Verification & Build
 

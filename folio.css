@@ -1,6 +1,6 @@
 /* Two Ways a Machine Forgets — Unified Root Editorial Manifest CSS
  * Anti-slop Swiss-editorial palette · Zero :root overrides · Zero boot CDNs
- * Zero purple/violet/indigo hexes · >= 12px typographic floor · Clean 3x5 print card
+ * Zero purple/violet/indigo hexes · >= 12px typographic floor · Printable Thursday guide
  */
 
 *, *::before, *::after {
@@ -521,9 +521,9 @@ html.light .code-editor {
 }
 
 /* =========================================================================
- * 4. Part III: Plain-English Comparison, PyTorch Proof & Thursday Class Kit
+ * 4. Part III: Plain-English Comparison & PyTorch Proof
  * ========================================================================= */
-.compare-table, .kit-table {
+.compare-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 10px;
@@ -531,9 +531,7 @@ html.light .code-editor {
 }
 
 .compare-table th,
-.compare-table td,
-.kit-table th,
-.kit-table td {
+.compare-table td {
   text-align: left;
   vertical-align: top;
   padding: 12px 14px 12px 0;
@@ -541,14 +539,11 @@ html.light .code-editor {
 }
 
 html.light .compare-table th,
-html.light .compare-table td,
-html.light .kit-table th,
-html.light .kit-table td {
+html.light .compare-table td {
   border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
 }
 
-.compare-table th,
-.kit-table th {
+.compare-table th {
   font-family: ui-monospace, "SF Mono", "Courier New", Menlo, monospace;
   font-size: 12px;
   font-weight: 600;
@@ -558,41 +553,13 @@ html.light .kit-table td {
   padding-top: 6px;
 }
 
-html.light .compare-table th,
-html.light .kit-table th {
+html.light .compare-table th {
   color: var(--muted-foreground, #5c5850);
 }
 
 .table-scroll {
   width: 100%;
   overflow-x: auto;
-}
-
-.kit-block {
-  margin-top: 34px;
-}
-
-.kit-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 18px;
-  margin-bottom: 10px;
-}
-
-.kit-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.kit-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  font-size: 12px;
 }
 
 /* Collapsible Real PyTorch Proof */
@@ -697,18 +664,331 @@ html.light .toast {
 }
 
 /* =========================================================================
- * 5. Printable 3x5 Index Card (Hidden on Screen, Isolated in @media print)
+ * 5. Thursday's Guide (static; projector, phone and paper)
  * ========================================================================= */
-.print-card {
-  display: none;
+.hero-guide {
+  margin: 0 0 22px;
+  max-width: 64ch;
+  font-size: 17px;
+  line-height: 1.54;
 }
 
-@media print {
-  @page {
-    size: 5in 3in;
-    margin: 0.22in;
+.guide {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.guide p,
+.guide-list {
+  max-width: 68ch;
+}
+
+.guide-h3 {
+  margin: 34px 0 10px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+  scroll-margin-top: 64px;
+}
+
+.guide-num {
+  display: inline-block;
+  min-width: 1.5em;
+}
+
+.guide-tag {
+  margin-right: 6px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.guide-list li {
+  margin-bottom: 8px;
+}
+
+.guide-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--primary, #d8a35a);
+  text-underline-offset: 3px;
+}
+
+html.light .guide-link {
+  text-decoration-color: var(--primary, #9c5c12);
+}
+
+.guide-step {
+  margin-top: 30px;
+  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  scroll-margin-top: 64px;
+}
+
+html.light .guide-step {
+  border-top-color: var(--border, rgba(28, 26, 23, 0.15));
+}
+
+.guide-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 20px;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .guide-facts {
+    grid-template-columns: 8.5em minmax(0, 1fr);
+  }
+}
+
+.guide-facts dt {
+  padding-top: 6px;
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #96938c);
+}
+
+html.light .guide-facts dt {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.guide-facts dd {
+  min-width: 0;
+  margin: 0 0 12px;
+}
+
+.guide-facts dd > p {
+  margin: 0 0 6px;
+}
+
+.guide code {
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+}
+
+.guide :not(pre) > code {
+  font-size: 0.88em;
+}
+
+.guide-code {
+  margin: 4px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.16));
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--foreground, #eae6df) 4%, var(--background, #0e0f12));
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* A wrapped part of a long line starts 4 characters in, so it never looks like a new line. */
+  text-indent: 4ch hanging each-line;
+}
+
+html.light .guide-code {
+  border-color: var(--border, rgba(28, 26, 23, 0.18));
+  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 4%, var(--background, #f6f2e8));
+}
+
+/* The whole sketch keeps its lines whole and scrolls sideways on narrow screens. */
+.guide-code-full {
+  font-size: 13px;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  text-indent: 0;
+  tab-size: 2;
+}
+
+.guide-code-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.guide-code mark {
+  border-radius: 2px;
+  color: inherit;
+}
+
+.guide-code mark.guide-new {
+  background-color: rgba(216, 163, 90, 0.26);
+  box-shadow: inset 0 -2px 0 rgba(216, 163, 90, 0.9);
+}
+
+.guide-code mark.guide-old {
+  background-color: rgba(217, 107, 87, 0.22);
+  text-decoration: line-through;
+}
+
+html.light .guide-code mark.guide-new {
+  background-color: rgba(156, 92, 18, 0.16);
+  box-shadow: inset 0 -2px 0 rgba(156, 92, 18, 0.8);
+}
+
+html.light .guide-code mark.guide-old {
+  background-color: rgba(181, 60, 40, 0.14);
+}
+
+.guide-still {
+  margin: 8px 0 6px;
+  max-width: 680px;
+}
+
+.guide-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.16));
+  border-radius: 3px;
+}
+
+html.light .guide-still img {
+  border-color: var(--border, rgba(28, 26, 23, 0.18));
+}
+
+.guide-still figcaption {
+  padding-top: 4px;
+  font-size: 12px;
+}
+
+.guide-keys {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.guide-keys li {
+  margin-bottom: 4px;
+}
+
+.guide-setup {
+  max-width: 68ch;
+  padding-left: 1.4em;
+}
+
+.guide-setup > li {
+  margin-bottom: 12px;
+}
+
+.guide-caption {
+  font-size: 14px;
+  color: var(--muted-foreground, #96938c);
+}
+
+html.light .guide-caption {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.guide-say {
+  margin: 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--primary, #d8a35a);
+  font-size: 19px;
+  font-style: italic;
+}
+
+html.light .guide-say {
+  border-left-color: var(--primary, #9c5c12);
+}
+
+.guide-say p {
+  margin: 0;
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+html.light .guide-table th,
+html.light .guide-table td {
+  border-bottom-color: var(--border, rgba(28, 26, 23, 0.15));
+}
+
+.guide-table th {
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #96938c);
+}
+
+html.light .guide-table th {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.guide-glance td:first-child {
+  width: 3em;
+}
+
+.guide-glance td:nth-child(2) {
+  width: 6em;
+}
+
+.guide-glance td:nth-child(4) {
+  width: 9em;
+}
+
+@media (max-width: 639px) {
+  .guide-table thead {
+    display: none;
   }
 
+  .guide-table tr,
+  .guide-table td {
+    display: block;
+    width: auto !important;
+  }
+
+  .guide-table td {
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  .guide-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  }
+
+  .guide-table td::before {
+    content: attr(data-label) ": ";
+    font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground, #96938c);
+  }
+
+  html.light .guide-table tr {
+    border-bottom-color: var(--border, rgba(28, 26, 23, 0.15));
+  }
+
+  html.light .guide-table td::before {
+    color: var(--muted-foreground, #5c5850);
+  }
+}
+
+/* =========================================================================
+ * 6. Print: only Thursday's guide, black on white
+ * ========================================================================= */
+@media print {
   html, body {
     background: #ffffff !important;
     color: #111111 !important;
@@ -720,45 +1000,60 @@ html.light .toast {
     display: none !important;
   }
 
-  .print-card {
-    display: block !important;
-    border: 1px solid #222222;
-    padding: 10px 12px;
-    color: #111111;
+  .guide {
+    padding: 0;
+    border: 0;
+    font-size: 11pt;
+  }
+
+  .guide,
+  .guide .part-question,
+  .guide .muted,
+  .guide .ink-gold,
+  .guide .ink-teal,
+  .guide-facts dt,
+  .guide-caption,
+  .guide-table th {
+    color: #111111 !important;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    border-bottom-color: #bbbbbb;
+  }
+
+  .guide-code,
+  .guide-code-full {
+    border-color: #888888;
     background: #ffffff;
+    font-size: 9.5pt;
+    white-space: pre-wrap;
+    overflow: visible;
   }
 
-  .print-card h2 {
-    margin: 0 0 4px;
-    font-family: Baskerville, Georgia, serif;
-    font-size: 12.5pt;
-    font-weight: 600;
+  .guide-code mark.guide-new {
+    background: none;
+    box-shadow: none;
+    font-weight: 700;
+    text-decoration: underline;
   }
 
-  .print-card .print-sub {
-    margin: 0 0 7px;
+  .guide-code mark.guide-old {
+    background: none;
+  }
+
+  .guide-still {
+    max-width: 4.5in;
+    break-inside: avoid;
+  }
+
+  .guide-h3 {
+    break-after: avoid;
+  }
+
+  .guide-link[href^="http"]::after {
+    content: " (" attr(href) ")";
     font-family: "Courier New", monospace;
-    font-size: 8.5pt;
-    color: #444444;
-  }
-
-  .print-card ol {
-    margin: 0 0 7px;
-    padding-left: 16px;
-    font-family: "Courier New", monospace;
-    font-size: 8.5pt;
-  }
-
-  .print-card li {
-    margin-bottom: 3px;
-  }
-
-  .print-card .print-foot {
-    margin: 0;
-    padding-top: 5px;
-    border-top: 1px solid #cccccc;
-    font-family: Baskerville, Georgia, serif;
-    font-size: 8.5pt;
-    font-style: italic;
+    font-size: 9pt;
   }
 }

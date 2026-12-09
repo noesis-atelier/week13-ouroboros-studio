@@ -23,11 +23,13 @@
       <a href="#top" class="brand-link font-serif">Two Ways a Machine Forgets</a>
 
       <nav class="jump-nav font-mono" aria-label="Manifest sections">
+        <a href="#guide" class="text-link ink-gold">Thursday's guide</a>
+        <span class="muted" aria-hidden="true">·</span>
         <a href="#part-language" class="text-link">I · Language</a>
         <span class="muted" aria-hidden="true">·</span>
         <a href="#part-world" class="text-link">II · World</a>
         <span class="muted" aria-hidden="true">·</span>
-        <a href="#part-kit" class="text-link">III · Class Kit</a>
+        <a href="#part-kit" class="text-link">III · Synthesis</a>
       </nav>
 
       <div class="topbar-actions font-mono">
@@ -40,13 +42,16 @@
     </div>
   </header>
 
-  <main class="shell page-main no-print">
+  <main class="shell page-main">
     <!-- 2. Serene Opening Epigraph -->
-    <section class="epigraph" aria-labelledby="hero-heading">
+    <section class="epigraph no-print" aria-labelledby="hero-heading">
       <p class="eyebrow font-mono muted">NYU ITP ICM · Week 13 Final · Two Real Pretrained PyTorch Micro-Models</p>
       <h1 id="hero-heading" class="hero-title font-serif">Two Ways a Machine Forgets</h1>
       <p class="hero-thesis font-serif">
         A speaking machine forgets by repeating its own words until rare ideas starve. A small JEPA-style model forgets by giving nearly the same two-number summary for every input, so its prediction error is close to zero. Both run live below on PyTorch weights trained from scratch.
+      </p>
+      <p class="hero-guide font-serif">
+        Thursday's guide comes first: <a href="#guide" class="guide-link">Checks itself, then gets fooled</a>, a separate short p5.js sketch with five changes typed by hand in class. It runs in the p5 web editor, not on this page.
       </p>
 
       <figure class="epigraph-plate">
@@ -77,9 +82,104 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- THURSDAY'S GUIDE: CHECKS ITSELF, THEN GETS FOOLED                   -->
+    <!-- The build fills each marker below from guide/state-*.js and        -->
+    <!-- guide/topic.json (scripts/guide.cjs), so the page cannot drift.     -->
+    <!-- =================================================================== -->
+    <section id="guide" class="folio-part guide" aria-labelledby="guide-heading">
+      <div class="part-head">
+        <div class="part-meta font-mono">
+          <span class="ink-gold">Thursday's guide · five changes typed by hand</span>
+          <span class="muted">Week 13 final · Thursday 10 December 2026 · 12:20 PM EST</span>
+        </div>
+        <h2 id="guide-heading" class="part-title font-serif">Checks itself, then gets fooled</h2>
+        <p class="part-question font-serif">Can it check itself, and be fooled?</p>
+      </div>
+
+      <h3 class="guide-h3 font-serif">What the sketch does</h3>
+<!-- guide:intro -->
+
+      <h3 class="guide-h3 font-serif">Written with AI assistants</h3>
+      <p>The sketch, its five changes, the measurements and this guide were written with AI assistants, and every <em>Measured</em> line comes from runs an AI assistant made. The course asks you to cite that: see <a class="guide-link" href="#guide-cite">AI citation</a> at the end.</p>
+
+      <h3 id="guide-sketch" class="guide-h3 font-serif">The sketch to paste</h3>
+      <p>Paste all of it into a new sketch in the p5 web editor, in place of the code a new sketch starts with (see <a class="guide-link" href="#guide-run">How to run it</a>). The same text is in the plain file <a class="guide-link" href="guide/state-0.js">state-0.js</a>.</p>
+<!-- guide:sketch -->
+
+      <h3 class="guide-h3 font-serif">The five changes</h3>
+      <p>Each change is one replacement in the sketch. <em>Before</em> is the exact text it replaces and <em>After</em> is the text that takes its place. The new part is highlighted; the rest is there to help you find the spot. Make the changes in order, and press Play after each one. The spaces at the start of a line only line the code up: the sketch runs the same without them.</p>
+      <div class="guide-table-wrap">
+        <table class="guide-table guide-glance">
+          <thead><tr><th>#</th><th>Kind</th><th>Change</th><th>To type</th></tr></thead>
+          <tbody>
+<!-- guide:glance -->
+          </tbody>
+        </table>
+      </div>
+<!-- guide:total -->
+      <p class="guide-caption">In this guide, DATA means the change swaps which text the sketch uses, and LOGIC means it adds code that does something new.</p>
+
+<!-- guide:changes -->
+
+      <h3 id="guide-slips" class="guide-h3 font-serif">Likely slips, and how to recover</h3>
+      <div class="guide-table-wrap">
+        <table class="guide-table">
+          <thead><tr><th>Slip</th><th>What happens</th><th>How to recover</th></tr></thead>
+          <tbody>
+<!-- guide:slips -->
+            <tr><td data-label="Slip">A double click, from change 4 on</td><td data-label="What happens">It relearns and re-reads at once, so only the full count shows: <code>words: 30</code>, or <code>words: 27</code> after change 5.</td><td data-label="How to recover">Click once, and wait for the count to change before the next click.</td></tr>
+            <tr><td data-label="Slip">A change typed in the wrong place, or you lose track of where you are</td><td data-label="What happens">The sketch no longer matches this guide.</td><td data-label="How to recover">Replace all of sketch.js with the file for the last change that worked, press Play, and go on from there: <a class="guide-link" href="guide/state-0.js">as pasted</a>, <a class="guide-link" href="guide/state-1.js">after 1</a>, <a class="guide-link" href="guide/state-2.js">after 2</a>, <a class="guide-link" href="guide/state-3.js">after 3</a>, <a class="guide-link" href="guide/state-4.js">after 4</a>, <a class="guide-link" href="guide/state-5.js">after 5</a>.</td></tr>
+            <tr><td data-label="Slip">A browser window narrower than about 1,400 px</td><td data-label="What happens">In the editor's default layout the right edge of the canvas is cut off, for example in a 1,280 px window.</td><td data-label="How to recover">Make the window wider: about 1,400 px or more.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="guide-run" class="guide-h3 font-serif">How to run it</h3>
+      <ol class="guide-list guide-setup">
+        <li>Open the <a class="guide-link" href="https://editor.p5js.org/">p5 web editor</a> and start a new sketch (File &gt; New).</li>
+        <li>Click into sketch.js, select all of it and delete it. Paste <a class="guide-link" href="#guide-sketch">the sketch</a>, then press Play.</li>
+        <li>Use a browser window about 1,400 px wide or more. The canvas is 680 px wide, and in the editor's default layout a 1,280 px window cuts off its right edge.</li>
+        <li>When you type <code>{</code>, the editor adds the closing <code>}</code> by itself, and Enter moves it down a line. Don't type it again: a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>. When you type <code>(</code>, the editor adds <code>)</code>; type <code>)</code> anyway, and it steps over the one already there.</li>
+      </ol>
+
+      <h3 class="guide-h3 font-serif">What was checked, and what was not</h3>
+      <ul class="guide-list">
+<!-- guide:checked -->
+        <li>The two p5 versions are 2.3.4, what a new sketch in the p5 web editor loads, and 2.4.0.</li>
+        <li>This site's tests replay the five changes: each <em>Before</em> occurs exactly once in the state before it, and replacing it with <em>After</em> gives the next state file exactly. Every code block in this guide is filled in from those files when the site is built.</li>
+<!-- guide:unchecked -->
+      </ul>
+
+      <h3 class="guide-h3 font-serif">What this is not</h3>
+      <ul class="guide-list">
+        <li>Not a neural network, and no weights are trained. The table of which word follows which is filled by counting.</li>
+        <li>Not understanding. <code>words:</code> is a count of the entries in one table, and the if-line compares that count with 10, a number written into the code.</li>
+        <li>Not a score. Amber only means that both columns show the same word.</li>
+        <li>Not a finding about anything bigger than this sketch. The numbers come from runs of this one sketch.</li>
+      </ul>
+
+      <h3 id="guide-show" class="guide-h3 font-serif">In class, in order</h3>
+<!-- guide:show -->
+
+      <h3 class="guide-h3 font-serif">One thing to say</h3>
+<!-- guide:say -->
+
+      <h3 class="guide-h3 font-serif">Before class</h3>
+      <ul class="guide-list">
+        <li>Rehearse all five changes by hand in the p5 web editor, on the laptop you will present from. The typing check used a window 1,440 by 900; in another size, lines may wrap at other places and the editor's own <code>}</code> may sit below the visible code.</li>
+        <li>Keep this page open in another tab, so you can paste a state file if a change goes wrong.</li>
+        <li>From change 2 on, wait until the machine column holds six words before you click.</li>
+        <li>Write your AI citation before class.</li>
+      </ul>
+
+      <h3 id="guide-cite" class="guide-h3 font-serif">AI citation</h3>
+      <p>Write your AI citation yourself, in your own words: which tools you used and how, as the course AI statement asks. Cover everything they did for you here: the sketch, the five changes, the runs behind every <em>Measured</em> line and the drafting of this guide. Then say what you did yourself, and be ready to explain why using them did not take away from meeting the learning goals.</p>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- PART I: THE SPEAKING MACHINE (OUROBOROS-NANO REAL PYTORCH WEIGHTS)  -->
     <!-- =================================================================== -->
-    <section id="part-language" class="folio-part" aria-labelledby="part1-heading">
+    <section id="part-language" class="folio-part no-print" aria-labelledby="part1-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-gold">Part I · Language</span>
@@ -126,7 +226,6 @@
             <div class="code-btns">
               <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
               <button id="btn-lang-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
-              <button id="btn-lang-copy" type="button" class="text-btn">Copy p5.js</button>
             </div>
           </div>
 
@@ -143,7 +242,7 @@
     <!-- =================================================================== -->
     <!-- PART II: THE SILENT WORLD (JEPA-NANO)                               -->
     <!-- =================================================================== -->
-    <section id="part-world" class="folio-part" aria-labelledby="part2-heading">
+    <section id="part-world" class="folio-part no-print" aria-labelledby="part2-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-teal">Part II · a small JEPA-style model (an idea Yann LeCun proposes)</span>
@@ -179,7 +278,6 @@
             <div class="code-btns">
               <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
               <button id="btn-world-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
-              <button id="btn-world-copy" type="button" class="text-btn">Copy p5.js</button>
             </div>
           </div>
 
@@ -197,12 +295,12 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- PART III: ONE CALM COMPARISON + PYTORCH PROOF + DEC 10 CLASS KIT    -->
+    <!-- PART III: ONE CALM COMPARISON + PYTORCH PROOF                       -->
     <!-- =================================================================== -->
-    <section id="part-kit" class="folio-part" aria-labelledby="part3-heading">
+    <section id="part-kit" class="folio-part no-print" aria-labelledby="part3-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
-          <span class="ink-gold">Part III · Synthesis &amp; Thursday Dec 10 Class Kit</span>
+          <span class="ink-gold">Part III · Synthesis</span>
           <span class="muted">Mimi Yin Section 07 · Thinking vs. Feeling to Understand</span>
         </div>
         <h2 id="part3-heading" class="part-title font-serif">One Principle Across Two Architectures</h2>
@@ -243,63 +341,6 @@
             </tr>
           </tbody>
         </table>
-      </div>
-
-      <!-- Thursday Dec 10 Five Hand-Typed Class Edits -->
-      <div class="kit-block">
-        <div class="kit-head">
-          <h3 class="kit-title font-serif">Five Hand-Typed Class Edits (Mimi's Change-Log)</h3>
-          <div class="kit-actions font-mono">
-            <button id="btn-copy-tsv" type="button" class="text-btn ink-gold">Copy TSV (Google Sheet)</button>
-            <button id="btn-print-card" type="button" class="text-btn ink-teal">Print 3×5 Card</button>
-            <button id="btn-copy-standalone" type="button" class="text-btn">Copy Standalone sketch.js</button>
-          </div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="kit-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Type</th>
-                <th>Small Live Edit</th>
-                <th>What Changes &amp; Why It's Interesting</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="font-mono muted">1</td>
-                <td class="font-mono ink-gold">[DATA]</td>
-                <td class="font-mono">Part I · Type a classmate's word</td>
-                <td>Breaks the G8 echo loop live; golden attention ripple pulls starved weights back toward human richness.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">2</td>
-                <td class="font-mono ink-gold">[DATA]</td>
-                <td class="font-mono">lineage = "collapse" → "rescued"</td>
-                <td>Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27× rare tail) with hands off.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">3</td>
-                <td class="font-mono ink-teal">[LOGIC]</td>
-                <td class="font-mono">ablateSink = 0 → 1</td>
-                <td>Cuts Layer-2 Attention Sink at position 0; arcs scatter off the anchor and live logit entropy jumps immediately.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">4</td>
-                <td class="font-mono ink-teal">[LOGIC]</td>
-                <td class="font-mono">guard = 0 → 1</td>
-                <td>Switches from the guard=0 checkpoint (spread 0.0018, R² 1.6%) to the guard=1 checkpoint (spread 0.9170, R² 99.9% on held-out data). The guard is the only training setting that differs.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">5</td>
-                <td class="font-mono ink-teal">[LOGIC]</td>
-                <td class="font-mono">horizon = 5 → 8</td>
-                <td>Predicts 8 steps ahead of the cursor in the two-number summary; no image is drawn.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </div>
 
       <!-- Collapsible Real PyTorch Training Proof -->
@@ -351,20 +392,6 @@ uv run --no-project \
       </footer>
     </section>
   </main>
-
-  <!-- Printable 3x5 Index Card (Hidden on Screen, Isolated in @media print) -->
-  <section class="print-card" aria-label="Printable 3 by 5 class presentation note card">
-    <h2>Two Ways a Machine Forgets — Week 13 Demo Card</h2>
-    <p class="print-sub">NYU ITP ICM (Mimi Yin Sec 07) · Real PyTorch: Ouroboros-Nano (14,448w) + JEPA-Nano (644w)</p>
-    <ol>
-      <li><strong>[DATA] Type a classmate's word (Part I):</strong> Breaks G8 echo loop; golden ripple pulls starved Transformer back toward human richness.</li>
-      <li><strong>[DATA] lineage = "collapse" → "rescued":</strong> Swaps 5% collapse weights for 62% Titans-rescued weights (27× rare tail) hands-free.</li>
-      <li><strong>[LOGIC] ablateSink = 0 → 1:</strong> Cuts Layer-2 Attention Sink at pos 0; attention arcs scatter &amp; entropy rises live.</li>
-      <li><strong>[LOGIC] guard = 0 → 1 (Part II, JEPA-style):</strong> The guard=0 checkpoint draws one dot (spread 0.0018, R² 1.6%); the guard=1 checkpoint draws a map (spread 0.9170, R² 99.9% on held-out data). The guard is the only training setting that differs.</li>
-      <li><strong>[LOGIC] horizon = 5 → 8:</strong> Predicts 8 steps ahead of the cursor in the two-number summary; no image is drawn.</li>
-    </ol>
-    <p class="print-foot">Core takeaway: both tiny models lose variety when nothing stops them. In Part II the guard is the only training setting that differs between the two checkpoints.</p>
-  </section>
 
   <div id="toast" role="status" aria-live="polite" class="toast font-mono no-print"></div>
 

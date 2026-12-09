@@ -920,68 +920,7 @@
   }
 
   // =========================================================================
-  // 5. STANDALONE P5.JS EXPORT & MIMI'S GOOGLE SHEET TSV
-  // =========================================================================
-  const STANDALONE_P5 = [
-    `// Two Ways a Machine Forgets — NYU ITP ICM Week 13 (p5.js)`,
-    `// Paste into https://editor.p5js.org · Type to rescue speech`,
-    `// A drawing of the idea only: it runs neither trained model.`,
-    `let lineage = "collapse"; // "collapse" | "rescued"`,
-    `let guard   = 0;          // drawing scale: 0 = one dot, 1 = map`,
-    `let horizon = 5;          // steps drawn ahead (1..8)`,
-    ``,
-    `let poem = "ancient pond silent water emerald frog leaps " +`,
-    `  "cedar shadow evening mist crimson maple stone path moon";`,
-    `let words = [], chain = {}, line = [], px = 0, py = 0, cur = "ancient";`,
-    ``,
-    `function setup() {`,
-    `  createCanvas(680, 360); textAlign(CENTER, CENTER);`,
-    `  randomSeed(2026); words = splitTokens(poem, " ");`,
-    `  for (let i = 0; i < words.length - 1; i++) {`,
-    `    (chain[words[i]] = chain[words[i]] || []).push(words[i + 1]);`,
-    `  }`,
-    `}`,
-    ``,
-    `function draw() {`,
-    `  background(14, 15, 18);`,
-    `  // Top half: Speaking Machine (Model Collapse vs Rescue)`,
-    `  if (frameCount % 36 === 0) {`,
-    `    cur = lineage === "rescued" ? random(words) : random(chain[cur] || words);`,
-    `    line.push(cur); if (line.length > 5) line.shift();`,
-    `  }`,
-    `  fill(lineage === "rescued" ? "#5fb8a6" : "#d8a35a");`,
-    `  textFont("Baskerville"); textSize(22);`,
-    `  text(line.join("   "), width / 2, 92);`,
-    `  // Bottom half: Silent World (drawing only; guard scales it)`,
-    `  let ax = constrain(map(mouseX, 40, width / 2 - 20, -1, 1), -1, 1);`,
-    `  let ay = constrain(map(mouseY, 185, height - 20, -1, 1), -1, 1);`,
-    `  px = constrain(0.92 * px + 0.22 * ax, -1, 1);`,
-    `  py = constrain(0.92 * py + 0.22 * ay, -1, 1);`,
-    `  fill(234, 230, 223); noStroke();`,
-    `  circle(width * 0.25 + px * 95, 265 + py * 60, 11);`,
-    `  let scale = guard ? 1 : 0.03;`,
-    `  let zx = px, zy = py;`,
-    `  for (let h = 0; h <= horizon; h++) {`,
-    `    fill(h === 0 ? (guard ? "#5fb8a6" : "#d96b57") : "#d8a35a");`,
-    `    circle(width * 0.75 + zx * 95 * scale, 265 + zy * 60 * scale, h ? 5 : 11);`,
-    `    zx = constrain(0.92 * zx + 0.22 * ax * pow(0.92, h), -1, 1);`,
-    `    zy = constrain(0.92 * zy + 0.22 * ay * pow(0.92, h), -1, 1);`,
-    `  }`,
-    `}`,
-    `function keyPressed() { if (key === "r") lineage = "rescued"; }`,
-  ].join("\n");
-
-  const CHANGE_LOG_TSV = [
-    ["Edit #", "Type", "Part", "Small Live Change", "What Changed & Why It's Interesting"].join("\t"),
-    ["1", "DATA", "Part I (LLM)", "Type a classmate's word into live stage", "Breaks G8 echo loop in real time; golden attention pulse pulls starved weights back toward human richness."].join("\t"),
-    ["2", "DATA", "Part I (LLM)", 'lineage = "collapse" -> "rescued"', "Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27x rare tail) hands-free."].join("\t"),
-    ["3", "LOGIC", "Part I (LLM)", "ablateSink = 0 -> 1", "Cuts Layer-2 Attention Sink at position 0; attention arcs scatter off the anchor and live logit entropy jumps."].join("\t"),
-    ["4", "LOGIC", "Part II (JEPA-style)", "guard = 0 -> 1", "Switches from the guard=0 checkpoint to the guard=1 checkpoint. The guard is the only training setting that differs."].join("\t"),
-    ["5", "LOGIC", "Part II (JEPA-style)", "horizon = 5 -> 8", "Predicts 8 steps ahead of the cursor in the two-number summary; no image is drawn."].join("\t"),
-  ].join("\n");
-
-  // =========================================================================
-  // 6. WIRE EVENTS, LOAD REAL WEIGHTS & START 60FPS LOOP
+  // 5. WIRE EVENTS, LOAD REAL WEIGHTS & START 60FPS LOOP
   // =========================================================================
   async function loadWeightsBundle(globalKey, urlPath) {
     if (window[globalKey]) return window[globalKey];
@@ -1119,9 +1058,6 @@
       });
     }
 
-    const btnLangCopy = document.getElementById("btn-lang-copy");
-    if (btnLangCopy) btnLangCopy.addEventListener("click", () => copyText(STANDALONE_P5, "standalone p5.js sketch"));
-
     // Direct keyboard room typing when not inside input/textarea
     document.addEventListener("keydown", (ev) => {
       const tag = document.activeElement && document.activeElement.tagName;
@@ -1220,16 +1156,14 @@
         }
       });
     }
-    const btnWCopy = document.getElementById("btn-world-copy");
-    if (btnWCopy) btnWCopy.addEventListener("click", () => copyText(STANDALONE_P5, "standalone p5.js sketch"));
 
-    // Part III Class Kit actions
-    const btnTsv = document.getElementById("btn-copy-tsv");
-    if (btnTsv) btnTsv.addEventListener("click", () => copyText(CHANGE_LOG_TSV, "5-edit TSV for Mimi's Google Sheet"));
-    const btnPrint = document.getElementById("btn-print-card");
-    if (btnPrint) btnPrint.addEventListener("click", () => window.print());
-    const btnStandalone = document.getElementById("btn-copy-standalone");
-    if (btnStandalone) btnStandalone.addEventListener("click", () => copyText(STANDALONE_P5, "standalone sketch.js for editor.p5js.org"));
+    // Thursday's guide: copy the code block a button names, exactly as the page shows it
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = document.getElementById(btn.getAttribute("data-copy"));
+        if (src) copyText(src.textContent, btn.getAttribute("data-copy-label") || "the code");
+      });
+    });
   }
 
   async function boot() {

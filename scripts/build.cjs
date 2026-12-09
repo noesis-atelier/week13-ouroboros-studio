@@ -4,6 +4,8 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
+const { GUIDE_DIR, STATE_COUNT, stateFile, loadGuide, fillGuide } = require("./guide.cjs");
+
 const ROOT_DIR = path.resolve(__dirname, "..");
 
 const FOLIO_FILES = [
@@ -12,7 +14,6 @@ const FOLIO_FILES = [
   "folio-app.js",
   "ouroboros-nano.js",
   "jepa-nano.js",
-  "ouroboros-p5-sketch.js",
 ];
 
 function sha256Buffer(buffer) {
@@ -131,7 +132,8 @@ function buildAll(rootDir = ROOT_DIR, distDir = path.join(rootDir, "dist")) {
   const jepaWeightsPath = path.join(rootDir, "weights", "jepa-nano-weights.json");
   const distWeightsDir = path.join(distDir, "weights");
 
-  const missing = FOLIO_FILES.filter((fileName) => !fs.existsSync(path.join(rootDir, fileName)));
+  const guideFiles = [`${GUIDE_DIR}/topic.json`, ...Array.from({ length: STATE_COUNT }, (_, n) => stateFile(n))];
+  const missing = [...FOLIO_FILES, ...guideFiles].filter((fileName) => !fs.existsSync(path.join(rootDir, fileName)));
   if (!fs.existsSync(ouroWeightsPath)) missing.push("weights/ouroboros-nano-weights.json");
   if (!fs.existsSync(jepaWeightsPath)) missing.push("weights/jepa-nano-weights.json");
   if (missing.length > 0) {
@@ -140,14 +142,21 @@ function buildAll(rootDir = ROOT_DIR, distDir = path.join(rootDir, "dist")) {
     );
   }
 
-  // Clean and recreate dist/, dist/images/, dist/weights/
+  // Clean and recreate dist/, dist/images/, dist/weights/, dist/guide/
   fs.rmSync(distDir, { recursive: true, force: true });
   fs.mkdirSync(distImagesDir, { recursive: true });
   fs.mkdirSync(distWeightsDir, { recursive: true });
+  fs.mkdirSync(path.join(distDir, GUIDE_DIR), { recursive: true });
 
-  // Copy all static modules
+  // Copy all static modules. index.html is written below, with Thursday's guide filled in from guide/.
   for (const fileName of FOLIO_FILES) {
+    if (fileName === "index.html") continue;
     fs.copyFileSync(path.join(rootDir, fileName), path.join(distDir, fileName));
+  }
+
+  // The six sketch states, served as plain files the guide links to
+  for (let n = 0; n < STATE_COUNT; n += 1) {
+    fs.copyFileSync(path.join(rootDir, stateFile(n)), path.join(distDir, stateFile(n)));
   }
 
   // Copy both real PyTorch weight JSONs + emit browser-safe JS wrappers (HTTP + file://)
@@ -176,8 +185,11 @@ function buildAll(rootDir = ROOT_DIR, distDir = path.join(rootDir, "dist")) {
     }
   }
 
+  // The root page, with every code block and record text of Thursday's guide taken from guide/
+  const indexHtml = fillGuide(fs.readFileSync(path.join(rootDir, "index.html"), "utf8"), loadGuide(rootDir));
+  fs.writeFileSync(path.join(distDir, "index.html"), indexHtml, "utf8");
+
   // Self-contained dist/portable.html (root page with both weight files inlined)
-  const indexHtml = fs.readFileSync(path.join(rootDir, "index.html"), "utf8");
   const folioCss = fs.readFileSync(path.join(rootDir, "folio.css"), "utf8");
   const nanoJs = fs.readFileSync(path.join(rootDir, "ouroboros-nano.js"), "utf8");
   const jepaJs = fs.readFileSync(path.join(rootDir, "jepa-nano.js"), "utf8");
