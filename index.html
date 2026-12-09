@@ -139,7 +139,7 @@
         <li>Open the <a class="guide-link" href="https://editor.p5js.org/">p5 web editor</a> and start a new sketch (File &gt; New).</li>
         <li>Click into sketch.js, select all of it and delete it. Paste <a class="guide-link" href="#guide-sketch">the sketch</a>, then press Play.</li>
         <li>Use a browser window about 1,400 px wide or more. The canvas is 680 px wide, and in the editor's default layout a 1,280 px window cuts off its right edge.</li>
-        <li>When you type <code>{</code>, the editor adds the closing <code>}</code> by itself, and Enter moves it down a line. Don't type it again: a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>. When you type <code>(</code>, the editor adds <code>)</code>; type <code>)</code> anyway, and it steps over the one already there.</li>
+        <li>When you type <code>{</code>, the editor adds the closing <code>}</code> by itself, and Enter moves it down a line. Don't type it again: a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>. When you type <code>(</code>, the editor adds <code>)</code>; type <code>)</code> anyway: the cursor jumps over the one that is already there, so there is still only one.</li>
       </ol>
 
       <h3 class="guide-h3 font-serif">What was checked, and what was not</h3>
@@ -154,7 +154,7 @@
       <ul class="guide-list">
         <li>Not a neural network, and no weights are trained. The table of which word follows which is filled by counting.</li>
         <li>Not understanding. <code>words:</code> is a count of the entries in one table, and the if-line compares that count with 10, a number written into the code.</li>
-        <li>Not a score. Amber only means that both columns show the same word.</li>
+        <li>Not a score. Amber only means that both columns end on the same word.</li>
         <li>Not a finding about anything bigger than this sketch. The numbers come from runs of this one sketch.</li>
       </ul>
 

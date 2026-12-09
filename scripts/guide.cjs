@@ -18,7 +18,7 @@ const STILL_ALT = [
   "The sketch as pasted: a ring of teal dots joined by thin lines, a white circle around one dot and a larger teal dot on another. On the right, two columns of six words, headed the poem and the machine.",
   "After change 1: the same ring and columns, with words: 30 in teal above the columns.",
   "After change 2 and one click: words: 5, and only a few dots and lines left where the ring was.",
-  "After change 3 and two clicks: words: 1. No ring is left, only the white circle and the teal dot, and the machine column shows but six times.",
+  "After change 3 and two clicks: words: 1. No ring is left, only the white circle and the teal dot, and the machine column shows the word \"but\" six times.",
   "After change 4 and two clicks: the full ring is back, and the count reads words: 30.",
   "After change 5 and two clicks: words: 27, a denser web of lines, and the machine column showing single letters and one blank row.",
 ];
@@ -131,8 +131,10 @@ function renderBlocks({ topic, states }) {
       const from = `${GUIDE_DIR}/topic.json#changes/${c.n}`;
       const typed = c.after.slice(span.new[0], span.new[1]);
       const keys = `${c.typed_characters} characters`;
-      // After { and Enter the editor adds the closing } by itself. The highlight shows it, as part of the change,
-      // so the sentence must tell the reader not to type it. One such } that ends an insertion is all it can say.
+      // When you type {, the editor puts the closing } right after it, and Enter moves that } down a line (change 2's
+      // steps say so). The highlight shows the }, as part of the change, so the sentence under it says to type the
+      // highlighted part except that last }. It can say so only for one { and Enter whose } ends an insertion;
+      // for anything else the build stops.
       const autoClosed = (typed.match(/\{\n/g) || []).length;
       const replaces = span.old[1] > span.old[0];
       if (autoClosed && (autoClosed > 1 || replaces || !/\}\n?$/.test(typed))) {
