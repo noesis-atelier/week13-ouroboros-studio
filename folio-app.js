@@ -920,7 +920,7 @@
   }
 
   // =========================================================================
-  // 5. STANDALONE P5.JS EXPORT & MIMI'S GOOGLE SHEET TSV
+  // 5. STANDALONE P5.JS EXPORT
   // =========================================================================
   const STANDALONE_P5 = [
     `// Two Ways a Machine Forgets — NYU ITP ICM Week 13 (p5.js)`,
@@ -969,15 +969,6 @@
     `  }`,
     `}`,
     `function keyPressed() { if (key === "r") lineage = "rescued"; }`,
-  ].join("\n");
-
-  const CHANGE_LOG_TSV = [
-    ["Edit #", "Type", "Part", "Small Live Change", "What Changed & Why It's Interesting"].join("\t"),
-    ["1", "DATA", "Part I (LLM)", "Type a classmate's word into live stage", "Breaks G8 echo loop in real time; golden attention pulse pulls starved weights back toward human richness."].join("\t"),
-    ["2", "DATA", "Part I (LLM)", 'lineage = "collapse" -> "rescued"', "Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27x rare tail) hands-free."].join("\t"),
-    ["3", "LOGIC", "Part I (LLM)", "ablateSink = 0 -> 1", "Cuts Layer-2 Attention Sink at position 0; attention arcs scatter off the anchor and live logit entropy jumps."].join("\t"),
-    ["4", "LOGIC", "Part II (JEPA-style)", "guard = 0 -> 1", "Switches from the guard=0 checkpoint to the guard=1 checkpoint. The guard is the only training setting that differs."].join("\t"),
-    ["5", "LOGIC", "Part II (JEPA-style)", "horizon = 5 -> 8", "Predicts 8 steps ahead of the cursor in the two-number summary; no image is drawn."].join("\t"),
   ].join("\n");
 
   // =========================================================================
@@ -1223,13 +1214,13 @@
     const btnWCopy = document.getElementById("btn-world-copy");
     if (btnWCopy) btnWCopy.addEventListener("click", () => copyText(STANDALONE_P5, "standalone p5.js sketch"));
 
-    // Part III Class Kit actions
-    const btnTsv = document.getElementById("btn-copy-tsv");
-    if (btnTsv) btnTsv.addEventListener("click", () => copyText(CHANGE_LOG_TSV, "5-edit TSV for Mimi's Google Sheet"));
-    const btnPrint = document.getElementById("btn-print-card");
-    if (btnPrint) btnPrint.addEventListener("click", () => window.print());
-    const btnStandalone = document.getElementById("btn-copy-standalone");
-    if (btnStandalone) btnStandalone.addEventListener("click", () => copyText(STANDALONE_P5, "standalone sketch.js for editor.p5js.org"));
+    // Thursday's guide: copy the code block a button names, exactly as the page shows it
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = document.getElementById(btn.getAttribute("data-copy"));
+        if (src) copyText(src.textContent, btn.getAttribute("data-copy-label") || "the code");
+      });
+    });
   }
 
   async function boot() {

@@ -1,0 +1,112 @@
+{
+ "key": "checks-itself",
+ "name": "Checks itself, then gets fooled",
+ "title": "Can it check itself, and be fooled?",
+ "direction": "A model that improves itself, read from the inside. At this size: a table that relearns from its own words, and one count of itself that I can check.",
+ "story": "The machine relearns only from the six words it just said, so its ring of words empties and its own count falls from 30 to 4 or 5. An if-line re-reads the poem when the count is under 10. Pointed at the wrong text, the same check passes at 27 while the machine only spells letters.",
+ "say": "My sketch counts one thing about its own table, and an if-line I wrote acts on that count. When I give it the poem as letters, the count passes my check while the machine only spells letters, so a good number is not the same as a program understanding itself.",
+ "base": {
+  "caption": "Each dot on the ring is a word the machine has read; each line joins it to a word that followed it. The white ring reads the poem in order. The teal dot is the machine, walking its lines. Amber: both are on the same word.",
+  "measured": "Runs on p5.js 2.3.4 and 2.4.0 with no errors. The poem has 69 words, 30 of them different, so the ring holds 30 dots. Tested by an AI assistant.",
+  "not_claimed": "The machine does not read the poem. It picks any word that once followed the word before, and the ring only draws that table. The columns show `s` and `t` as words, because the sketch splits `butter's` and `'t` at the apostrophe."
+ },
+ "changes": [
+  {
+   "n": 1,
+   "kind": "LOGIC",
+   "name": "It counts its table",
+   "title": "1. It counts its own table",
+   "where": "A new line 78 at the end of `draw()`, under the last `for` line.",
+   "before": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n}\n",
+   "after": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
+   "typed_characters": 54,
+   "caption": "Above the two columns, in teal: `words: 30`. It is how many dots the ring holds, one for each word the machine has read. It does not move yet.",
+   "measured": "20 of 20 runs showed `words: 30` from the first frame, with no errors. The poem has 69 words, 30 of them different. Tested by an AI assistant.",
+   "not_claimed": "It is a count, not understanding: the number of entries in one table."
+  },
+  {
+   "n": 2,
+   "kind": "LOGIC",
+   "name": "It relearns from itself",
+   "title": "2. It relearns from what it just said",
+   "where": "After the closing brace of `draw()`: one blank line, then `mousePressed()` from line 81. The editor adds each closing `}` by itself.",
+   "before": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
+   "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  chain = {};\n  for (let i = 0; i < t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n",
+   "typed_characters": 174,
+   "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to four or five dots, the count drops, and the machine circles among what it just said.",
+   "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 39 still falls back on the poem. Tested by an AI assistant.",
+   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column. No weights are trained. A click before the column has a word gives `words: 0`."
+  },
+  {
+   "n": 3,
+   "kind": "DATA",
+   "name": "Only its own words",
+   "title": "3. It hears only its own words",
+   "where": "Line 39: change the word `words` to `lineB`.",
+   "before": "cur = random(chain[cur] || words);",
+   "after": "cur = random(chain[cur] || lineB);",
+   "typed_characters": 5,
+   "caption": "Click as before. Now the dot never leaves those few lines: the machine says only words that were in its column at the click. A second click often leaves `words: 1`.",
+   "measured": "No new word within 15 seconds of the click in 20 of 20 runs; with change 2 alone, 16 of 20 brought new words back. A second click gave `words: 1` in 14 of 20. Tested by an AI assistant.",
+   "not_claimed": "Amber does not measure how well it is doing. It flashed as often after the collapse (4.2 to 5.0% of frames) as before (5.0 to 5.6%), because the repeated words are still poem words."
+  },
+  {
+   "n": 4,
+   "kind": "LOGIC",
+   "name": "My if-line",
+   "title": "4. My if-line sends it back to the poem",
+   "where": "Inside `mousePressed()`: a new line 83, under `let t = lineB;` and above `chain = {};`",
+   "before": "  let t = lineB;\n",
+   "after": "  let t = lineB;\n  if (Object.keys(chain).length < 10) t = words;\n",
+   "typed_characters": 47,
+   "caption": "Click: the ring empties and the count falls to 4 or 5. Click again: the ring fills back to 30 dots and the machine starts the poem over. Each click alternates.",
+   "measured": "Four clicks, 15 seconds apart, 20 runs: low, 30, low, 30 in all 20. Tested by an AI assistant.",
+   "not_claimed": "The 10 is my number; nothing learns it. Any number from 6 to 27 gives the same result. A double click relearns and re-reads at once, so only 30 shows."
+  },
+  {
+   "n": 5,
+   "kind": "DATA",
+   "name": "The wrong text",
+   "title": "5. The check passes, and it is wrong",
+   "where": "Line 83, the if-line: change `words` to `poem`.",
+   "before": "  if (Object.keys(chain).length < 10) t = words;\n",
+   "after": "  if (Object.keys(chain).length < 10) t = poem;\n",
+   "typed_characters": 4,
+   "caption": "Click, then click again: `words: 27`, which passes my check, and the ring is a thicker web than before. But the machine column now spells single letters.",
+   "measured": "20 of 20 runs showed `words: 27` right after the second click, and everything the machine said after that was a single character. Amber fell to 0.7% of frames, from about 4 to 5%. Tested by an AI assistant.",
+   "not_claimed": "27 is below the poem's 30: almost as high, and well above my 10. They are 27 characters, not words, so the label `words:` is now false on purpose. A space is one of the 27, so some rows stay blank."
+  }
+ ],
+ "total_typed_characters": 284,
+ "lines": {
+  "state_0": 78,
+  "state_5": 90,
+  "longest_line": 98
+ },
+ "real_weights": "None: the table of which word follows which is filled by counting.",
+ "upstream": {
+  "text": "Shumailov and others 2024, AI models collapse when trained on recursively generated data, in Nature",
+  "url": "https://www.nature.com/articles/s41586-024-07566-y",
+  "how_verified": "listed as verified in design/upstream-behind-ideas.json"
+ },
+ "mistakes": [
+  {
+   "slip": "Change 2: typing a closing `}` that the editor already added",
+   "what_happens": "`SyntaxError: Unexpected token '}'` and a blank preview",
+   "recover": "Delete the extra `}` and press Play."
+  },
+  {
+   "slip": "Change 2: `mousepressed` with a small p",
+   "what_happens": "Clicks do nothing; p5 names the mistake in the console as soon as Play is pressed",
+   "recover": "Make the P a capital, press Play, click once."
+  }
+ ],
+ "problems_found": [],
+ "not_checked": [
+  "This ring version has not been typed in the p5 web editor; a physical keyboard and mouse, the presenting laptop and the projector."
+ ],
+ "suitable": "yes",
+ "suitable_why": "The five changes are the ones typed key by key in the real p5 web editor in their earlier, plainer form.",
+ "editor": "These five changes were typed key by key in the real p5 web editor by an AI assistant in an earlier, plainer form of this sketch (two lines of words, no ring): all five matched and ran, with an empty console. This ring version has the same logic and ran in headless Chrome on p5.js 2.3.4 and 2.4.0; it has not been typed in the editor yet.",
+ "verbatim_output": ""
+}
