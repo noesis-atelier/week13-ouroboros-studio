@@ -23,7 +23,7 @@ const STILL_ALT = [
   "After change 5 and two clicks: words: 27, a denser web of lines, and the machine column showing single letters and one blank row.",
 ];
 
-const MARKERS = ["intro", "sketch", "glance", "total", "changes", "slips", "say"];
+const MARKERS = ["intro", "sketch", "glance", "total", "changes", "slips", "checked", "unchecked", "say"];
 
 function escapeHtml(text) {
   return String(text)
@@ -134,9 +134,10 @@ function renderBlocks({ topic, states }) {
         span.old[1] > span.old[0]
           ? `Delete the struck-out text in Before and type the highlighted text in its place: ${keys}.`
           : `Type only the highlighted part: ${keys}, counting each Enter but not the spaces at the start of a line.`,
-        /\{\n/.test(typed)
-          ? "When you press Enter after <code>{</code>, the editor adds the closing <code>}</code> by itself: don't type it again."
+        /\{\n/.test(typed) && !c.steps
+          ? "When you type <code>{</code>, the editor adds the closing <code>}</code> by itself: don't type it again."
           : "",
+        c.steps ? "Step by step, as the keys were pressed in the editor, below." : "",
       ].filter(Boolean).join(" ");
       return [
         `<article id="change-${c.n}" class="guide-step" data-kind="${escapeHtml(c.kind)}">`,
@@ -146,6 +147,9 @@ function renderBlocks({ topic, states }) {
         `<dt>Before</dt><dd>${codeBlock(c.before, `${from}/before`, { mark: span.old, markClass: "guide-old" })}</dd>`,
         `<dt>After</dt><dd>${codeBlock(c.after, `${from}/after`, { mark: span.new, markClass: "guide-new" })}` +
           `<p class="guide-caption">${howTo}</p></dd>`,
+        ...(c.steps
+          ? [`<dt>Step by step</dt><dd><ol class="guide-keys">${c.steps.map((step) => `<li>${prose(step)}</li>`).join("")}</ol></dd>`]
+          : []),
         `<dt>You see</dt><dd><p>${prose(c.caption)}</p>${still(c.n)}</dd>`,
         `<dt>Measured</dt><dd>${prose(c.measured)}</dd>`,
         `<dt>Not claimed</dt><dd>${prose(c.not_claimed)}</dd>`,
@@ -168,7 +172,14 @@ function renderBlocks({ topic, states }) {
 
   const total = `<p class="guide-caption">${topic.total_typed_characters} characters to type in all. Each count is the keys you press: it counts Enter, not the spaces at the start of a line and not a closing <code>}</code> the editor adds by itself.</p>`;
 
-  return { intro, sketch, glance, total, changes: steps, slips, say };
+  // How far the checking has come, and what was not checked, as the record says.
+  const checked = `<li>${prose(topic.editor)}</li>`;
+  const unchecked =
+    `<li>Not checked:<ul class="guide-list">` +
+    topic.not_checked.map((item) => `<li>${prose(item)}</li>`).join("") +
+    `</ul></li>`;
+
+  return { intro, sketch, glance, total, changes: steps, slips, checked, unchecked, say };
 }
 
 // Replace each <!-- guide:NAME --> marker in the page with its block. A missing or repeated marker stops the build.

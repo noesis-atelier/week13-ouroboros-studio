@@ -140,16 +140,15 @@
         <li>Open the <a class="guide-link" href="https://editor.p5js.org/">p5 web editor</a> and start a new sketch (File &gt; New).</li>
         <li>Click into sketch.js, select all of it and delete it. Paste <a class="guide-link" href="#guide-sketch">the sketch</a>, then press Play.</li>
         <li>Use a browser window about 1,400 px wide or more. The canvas is 680 px wide, and in the editor's default layout a 1,280 px window cuts off its right edge.</li>
-        <li>When you type <code>{</code> and press Enter, the editor adds the closing <code>}</code> by itself. Don't type it again: a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>.</li>
+        <li>When you type <code>{</code>, the editor adds the closing <code>}</code> by itself, and Enter moves it down a line. Don't type it again: a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>. When you type <code>(</code>, the editor adds <code>)</code>; type <code>)</code> anyway, and it steps over the one already there.</li>
       </ol>
 
       <h3 class="guide-h3 font-serif">What was checked, and what was not</h3>
       <ul class="guide-list">
-        <li>This form of the sketch computes exactly what the form before it computed, frame for frame, in 6 seeded runs with three clicks, on p5.js 2.3.4 (what a new sketch in the p5 web editor loads) and on p5.js 2.4.0. The form before it drew the same picture but had no <code>learn()</code>: its <code>setup()</code> and its change 2 each wrote out the learning loop, so change 2 typed a nine-line function.</li>
-        <li>In that form before it, all six states ran as plain sketches on both versions with no error and nothing printed. Its sketch as pasted and its sketch after all five changes were pasted into the real p5 web editor and played: both ran with an empty console.</li>
-        <li>The five changes were typed key by key in the real editor in an earlier, plainer form of this sketch (two lines of words, no ring). This form has not been typed there yet.</li>
-        <li>Not checked: a physical keyboard and mouse, the laptop you present from, and the projector.</li>
+<!-- guide:checked -->
+        <li>The two p5 versions are 2.3.4, what a new sketch in the p5 web editor loads, and 2.4.0.</li>
         <li>This site's tests replay the five changes: each <em>Before</em> occurs exactly once in the state before it, and replacing it with <em>After</em> gives the next state file exactly. Every code block in this guide is filled in from those files when the site is built.</li>
+<!-- guide:unchecked -->
       </ul>
 
       <h3 class="guide-h3 font-serif">What this is not</h3>
@@ -165,7 +164,7 @@
 
       <h3 class="guide-h3 font-serif">Before class</h3>
       <ul class="guide-list">
-        <li>Rehearse all five changes by hand in the p5 web editor, on the laptop you will present from, in a window about 1,400 px wide.</li>
+        <li>Rehearse all five changes by hand in the p5 web editor, on the laptop you will present from. The typing check used a window 1,440 by 900; in another size, lines may wrap at other places and the editor's own <code>}</code> may sit below the visible code.</li>
         <li>Keep this page open in another tab, so you can paste a state file if a change goes wrong.</li>
         <li>From change 2 on, wait until the machine column holds six words before you click.</li>
         <li>Write your AI citation before class.</li>

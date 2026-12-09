@@ -16,11 +16,11 @@
    "kind": "LOGIC",
    "name": "It counts its table",
    "title": "1. It counts its own table",
-   "where": "A new line 85 at the end of `draw()`, under the last `for` line.",
+   "where": "Click just after `i);` at the very end of line 84 (it sits on the row below the number 84), press Enter, then type the new line.",
    "before": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n}\n",
    "after": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
    "typed_characters": 54,
-   "caption": "Above the two columns, in teal: `words: 30`. It is how many dots the ring holds, one for each word the machine has read. It does not move yet.",
+   "caption": "Above the two columns: `words: 30`, in teal, and amber for a moment when the two columns end on the same word. It is how many dots the ring holds, one for each word the machine has read. It does not move yet.",
    "measured": "20 of 20 runs showed `words: 30` from the first frame, with no errors. The poem has 69 words, 30 of them different. Tested by an AI assistant.",
    "not_claimed": "It is a count, not understanding: the number of entries in one table."
   },
@@ -29,13 +29,23 @@
    "kind": "LOGIC",
    "name": "It relearns from itself",
    "title": "2. It relearns from what it just said",
-   "where": "After the closing brace of `draw()`: one blank line, then three lines from line 88. The editor adds the closing `}` by itself.",
+   "where": "After the closing brace of `draw()` (line 86): press Enter twice and type the three lines from line 88. When you type `{`, the editor adds `}` by itself. After `learn(t);` you are done: do not type `}`. It is already on line 91, just below the edge of the code.",
    "before": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
    "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n",
    "typed_characters": 52,
-   "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to four or five dots, the count drops, and the machine circles among what it just said.",
+   "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to four or five dots, the count drops, and the machine first circles among what it just said. Often poem words come back after a few seconds, because line 46 still falls back on the poem.",
    "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 46 still falls back on the poem. Tested by an AI assistant.",
-   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`."
+   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`.",
+   "steps": [
+    "Scroll to the bottom of the code. Click once just to the right of the `}` that ends `draw()` (line 86).",
+    "Press Enter twice. Line 87 is now blank and the caret is at the start of line 88.",
+    "Type `function mousePressed() {`. When you type `(` the editor adds `)` by itself; type `)` anyway, it steps over. When you type `{` the editor puts `}` right after it.",
+    "Press Enter. The `}` moves down a line, and the caret sits on the line between, already indented.",
+    "Type `let t = lineB;`",
+    "Press Enter and type `learn(t);`",
+    "Stop. Do not type `}`. The editor already put it on line 91, just below the bottom edge of the code; scroll down one line if you want to see it.",
+    "Press Play, wait until the machine column has six words, then click the sketch once."
+   ]
   },
   {
    "n": 3,
@@ -59,7 +69,7 @@
    "before": "  let t = lineB;\n",
    "after": "  let t = lineB;\n  if (Object.keys(chain).length < 10) t = words;\n",
    "typed_characters": 47,
-   "caption": "Click: the ring empties and the count falls to 4 or 5. Click again: the ring fills back to 30 dots and the machine starts the poem over. Each click alternates.",
+   "caption": "Click: the ring empties and the count falls to 4 or 5. Click again: the ring fills back to 30 dots and the machine starts the poem over; its new words come in at the bottom of its column. Each click alternates.",
    "measured": "Four clicks, 15 seconds apart, 20 runs: low, 30, low, 30 in all 20. Tested by an AI assistant.",
    "not_claimed": "The 10 is my number; nothing learns it. Any number from 6 to 27 gives the same result. A double click relearns and re-reads at once, so only 30 shows."
   },
@@ -91,22 +101,25 @@
  },
  "mistakes": [
   {
-   "slip": "Change 2: typing a closing `}` that the editor already added",
-   "what_happens": "`SyntaxError: Unexpected token '}'` and a blank preview",
-   "recover": "Delete the extra `}` and press Play."
+   "slip": "Change 2: typing a closing `}` after `learn(t);`, although the editor already added it",
+   "what_happens": "Seen in the real editor: the console says `SyntaxError: Unexpected token '}'` and the preview stays blank. The line the editor marks red is below the visible code, so no red line is in view.",
+   "recover": "Click right after the `}` you typed, press Backspace twice, then press Play."
   },
   {
    "slip": "Change 2: `mousepressed` with a small p",
-   "what_happens": "Clicks do nothing; p5 names the mistake in the console as soon as Play is pressed",
-   "recover": "Make the P a capital, press Play, click once."
+   "what_happens": "Seen in the real editor: the sketch runs, but a click does nothing and the count stays 30. Right after Play the console says: 'p5.js says: It seems that you may have accidentally written mousepressed instead of mousePressed.' No line is marked.",
+   "recover": "Click right after the small `p`, press Backspace, type a capital `P`, then press Play and click once."
   }
  ],
  "problems_found": [],
  "not_checked": [
-  "A physical keyboard and mouse, the presenting laptop and the projector."
+  "A physical keyboard and mouse, a person's typing speed, the presenting laptop and the projector.",
+  "Window sizes other than 1,440 by 900: which lines wrap, and whether the editor's own `}` is hidden below the code, depend on the window.",
+  "Safari and Firefox, and a signed-in account with its own editor settings."
  ],
+ "if_asked": "No weights are trained here: the table of which word follows which is filled by counting. In a separate test on the repo's poem (248 words, 175 different), a table of the same shape trained by gradient descent came within 0.005 of the counted table after 1,000 steps, so counting gives what that training arrives at. Fed their own words for ten rounds, both narrowed: the counted table from 100 to 127 different words down to 20 to 36, the trained one from 114 to 122 down to 39 to 54, three runs each. Measured with PyTorch on 8 December.",
  "suitable": "yes",
  "suitable_why": "Five small changes, 162 typed characters, each one idea: a count, a relearn, only its own words, my if-line, the wrong text.",
- "editor": "On 9 December the learning loop was moved into one function, `learn()`, so the second change is three short lines instead of nine. The sketch computes the same thing as the form before it, frame for frame, in 6 seeded runs with three clicks on each p5 version. An earlier, plainer form of these five changes was typed key by key in the real p5 web editor: all five matched and ran. Not typed in the p5 web editor yet.",
+ "editor": "On 9 December the learning loop was moved into one function, `learn()`, so the second change is three short lines instead of nine. The sketch computes the same thing as the form before it, frame for frame, in 6 seeded runs with three clicks on each p5 version. The same day its five changes were typed key by key in the real p5 web editor, by an automated browser in a new sketch (p5.js 2.3.4, a window 1,440 px wide): all five matched on the first try, 162 keys, the console stayed empty, and the sketch did what the captions say. One run per change.",
  "verbatim_output": ""
 }

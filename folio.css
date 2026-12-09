@@ -851,6 +851,15 @@ html.light .guide-still img {
   font-size: 12px;
 }
 
+.guide-keys {
+  margin: 0;
+  padding-left: 1.5em;
+}
+
+.guide-keys li {
+  margin-bottom: 4px;
+}
+
 .guide-setup {
   max-width: 68ch;
   padding-left: 1.4em;

@@ -123,7 +123,9 @@ test("B2. Every record text the guide shows is in the built page as the record h
   for (const c of topic.changes) {
     texts.push(c.title.replace(/^\d+\.\s+/, ""), c.where, c.caption, c.measured, c.not_claimed);
   }
+  for (const c of topic.changes) texts.push(...(c.steps || []));
   for (const m of topic.mistakes) texts.push(m.slip, m.what_happens, m.recover);
+  texts.push(topic.editor, ...topic.not_checked);
   for (const [name, guide] of Object.entries(pages)) {
     const pageText = flat(textOf(guide));
     for (const text of texts) {
@@ -181,19 +183,23 @@ test("D. The guide shows one still per state, in order, each the PNG it names, a
   }
 });
 
-test("E. Each line number a change's where names is a line that change writes, in the state after it", () => {
+test("E. Each line number a change's where names is a line that change writes, or, for an insertion, the line it goes after", () => {
   topic.changes.forEach((c, i) => {
-    const a = states[i].split("\n");
-    const b = states[i + 1].split("\n");
+    const lines = (text) => text.replace(/\n$/, "").split("\n");
+    const a = lines(states[i]);
+    const b = lines(states[i + 1]);
     let top = 0;
     while (top < a.length && top < b.length && a[top] === b[top]) top += 1;
     let bottom = 0;
     while (bottom < a.length - top && bottom < b.length - top && a[a.length - 1 - bottom] === b[b.length - 1 - bottom]) bottom += 1;
-    const [first, last] = [top + 1, b.length - bottom];
+    // An insertion leaves every line of the state before it in place; there the where may also name
+    // the line the new text goes after, where the caret is put before pressing Enter.
+    const insertion = top + bottom === a.length;
+    const [first, last] = [insertion ? top : top + 1, b.length - bottom];
     const named = [...c.where.matchAll(/\bline (\d+)/gi)].map((m) => Number(m[1]));
     assert.ok(named.length > 0, `change ${c.n}: its where names no line`);
     for (const line of named) {
-      assert.ok(line >= first && line <= last, `change ${c.n}: line ${line} is not one it writes (lines ${first} to ${last} of state-${i + 1}.js)`);
+      assert.ok(line >= first && line <= last, `change ${c.n}: line ${line} is not one it writes or goes after (lines ${first} to ${last} of state-${i + 1}.js)`);
     }
   });
 });
