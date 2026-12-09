@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Two Ways a Machine Forgets — Unified NYU ITP ICM Week 13 Manifest running two real pretrained PyTorch micro-models live in browser: Ouroboros-Nano (Transformer Model Collapse vs Rescue) and JEPA-Nano (LeCun World Model Representation Collapse vs VICReg Latent Dreaming)." />
+  <meta name="description" content="Two Ways a Machine Forgets — NYU ITP ICM Week 13 class presentation page: a guide to five hand-typed edits in the class Markov chain sketch, with two small background models, Ouroboros-Nano (retrained on its own output) and JEPA-Nano (a small JEPA-style model)." />
   <title>Two Ways a Machine Forgets — NYU ITP ICM Week 13</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="folio.css" />
@@ -43,10 +43,10 @@
   <main class="shell page-main">
     <!-- 2. Serene Opening Epigraph -->
     <section class="epigraph no-print" aria-labelledby="hero-heading">
-      <p class="eyebrow font-mono muted">NYU ITP ICM · Week 13 Final · Two Real Pretrained PyTorch Micro-Models</p>
+      <p class="eyebrow font-mono muted">NYU ITP ICM · Week 13 Final · Class presentation page</p>
       <h1 id="hero-heading" class="hero-title font-serif">Two Ways a Machine Forgets</h1>
       <p class="hero-thesis font-serif">
-        A speaking machine forgets by repeating its own words until rare ideas starve. A silent world model forgets by collapsing the whole room into one dead dot so its predictions never miss. Both run live below on real PyTorch weights trained from scratch — and both stay lucid for the same reason: <em>protecting variance, surprise, and human presence.</em>
+        My Week 13 final is five small edits, typed by hand in class, in our class's Markov chain sketch: it learns from its own output until its words run out, and then gets the human text back. The guide below walks through them. Parts I and II are background: two tiny models I trained in PyTorch. Part I forgets because it is retrained on its own output; Part II forgets because it gives nearly the same summary for every input. The two collapses share a symptom, not a cause.
       </p>
       <nav class="jump-nav font-mono" aria-label="On this page">
         <a href="#demo" class="text-link ink-gold">Thursday's demo: five edits</a>
@@ -77,14 +77,14 @@
           </svg>
         </div>
         <figcaption class="plate-caption font-mono muted">
-          <span>Zero boot CDNs · Exact JS↔PyTorch parity (&lt; 0.0001)</span>
+          <span>Zero boot CDNs · The browser matches PyTorch to four decimals on one test input</span>
           <span class="tabular-nums">Ouroboros-Nano (14,448 weights) · JEPA-Nano (644 weights)</span>
         </figcaption>
       </figure>
     </section>
 
     <!-- =================================================================== -->
-    <!-- PART I: THE SPEAKING MACHINE (OUROBOROS-NANO REAL PYTORCH WEIGHTS)  -->
+    <!-- PART I: THE SPEAKING MACHINE (OUROBOROS-NANO)                      -->
     <!-- =================================================================== -->
     <section id="part-language" class="folio-part no-print" aria-labelledby="part1-heading">
       <div class="part-head">
@@ -94,7 +94,7 @@
         </div>
         <h2 id="part1-heading" class="part-title font-serif">The Speaking Machine — Model Collapse vs. Human Rescue</h2>
         <p class="part-question font-serif">
-          What happens when a real 2-layer PyTorch Transformer feeds on its own silence — and how does one unexpected word from the room break its echo loop?
+          What happens when a 2-layer transformer is retrained, generation after generation, on its own output, and what does one word from the room change?
         </p>
       </div>
 
@@ -102,7 +102,7 @@
         <!-- Left (~56%): Live 680x360 Obsidian Transformer Stage -->
         <div class="stage-col">
           <div class="canvas-frame">
-            <canvas id="lang-canvas" class="live-canvas" aria-label="Interactive obsidian stage running real PyTorch Ouroboros-Nano weights with Layer-2 attention arcs and live room word feeding"></canvas>
+            <canvas id="lang-canvas" class="live-canvas" aria-label="Interactive obsidian stage running the Ouroboros-Nano checkpoints with Layer-2 attention arcs and live room word feeding"></canvas>
           </div>
 
           <div class="stage-bar font-mono">
@@ -129,37 +129,37 @@
         <!-- Right (~44%): What you are looking at -->
         <div class="code-col">
           <div class="code-head font-mono">
-            <span class="muted">ouroboros_nano.js · real Transformer</span>
+            <span class="muted">ouroboros-nano.js · 2-layer transformer</span>
             <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
           </div>
 
           <p id="lang-note" class="code-note font-mono muted">
-            Stay silent in <strong class="ink-ember">collapse</strong> and watch real PyTorch weights slide from 100% to 5% vocab as rare teal words fall to ash. Type any word into the room, or set <span class="ink-teal">lineage = "rescued"</span> (62% vocab, 27× more rare tail).
+            Stay silent in <strong class="ink-ember">collapse</strong>: every 4.5 seconds the page switches to a later saved generation, down to G8, whose output used 5% of the poem's different words. Typing a word adds it to the context and switches to an earlier checkpoint. <span class="ink-teal">Try Rescue</span> switches to the rescued checkpoints (62% of the words and 27× more of the rare ones at G8). Each rescued generation was retrained on all the human lines plus an equal amount of its own output, chosen in 12-word pieces that prefer surprising and rare words.
           </p>
         </div>
       </div>
     </section>
 
     <!-- =================================================================== -->
-    <!-- PART II: THE SILENT WORLD (JEPA-NANO REAL PYTORCH WORLD MODEL)      -->
+    <!-- PART II: THE SILENT WORLD (JEPA-NANO)                               -->
     <!-- =================================================================== -->
     <section id="part-world" class="folio-part no-print" aria-labelledby="part2-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
-          <span class="ink-teal">Part II · World Model (LeCun JEPA)</span>
+          <span class="ink-teal">Part II · a small JEPA-style model (an idea Yann LeCun proposes)</span>
           <span id="world-status" class="muted tabular-nums">GUARD=0 COLLAPSED · MSE 0.00002 · R² 1.2%</span>
         </div>
-        <h2 id="part2-heading" class="part-title font-serif">The Silent World — Representation Collapse vs. Latent Dreaming</h2>
+        <h2 id="part2-heading" class="part-title font-serif">The Silent World — Representation Collapse vs. Predicting Ahead</h2>
         <p class="part-question font-serif">
-          Yann LeCun argues intelligence shouldn't predict every fluttering leaf pixel by pixel — it should predict abstract physics in latent space. Move your cursor across the left arena and watch why JEPA needs an anti-collapse guard.
+          Instead of predicting every raw input, a JEPA-style model learns a short summary of what it sees and predicts the next summary. This one sees ten numbers (an orb's position and speed, plus six inputs of pure noise) and sums them up in two. Move your cursor across the left arena.
         </p>
       </div>
 
       <div class="spread">
-        <!-- Left (~56%): Live 680x360 Split Physical World / Latent Manifold Stage -->
+        <!-- Left (~56%): Live 680x360 Split Physical World / Two-Number Summary Stage -->
         <div class="stage-col">
           <div class="canvas-frame">
-            <canvas id="world-canvas" class="live-canvas" aria-label="Interactive split stage comparing noisy 10-D physical world on the left with real PyTorch JEPA-Nano 2-D latent manifold and imagined trajectories on the right"></canvas>
+            <canvas id="world-canvas" class="live-canvas" aria-label="Interactive split stage comparing the noisy 10-number world on the left with JEPA-Nano's two-number summary and its predicted path on the right"></canvas>
           </div>
 
           <div class="stage-bar font-mono">
@@ -175,12 +175,15 @@
         <!-- Right (~44%): What you are looking at -->
         <div class="code-col">
           <div class="code-head font-mono">
-            <span class="muted">jepa_nano.js · real PyTorch JEPA</span>
+            <span class="muted">jepa-nano.js · 644 weights</span>
             <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
           </div>
 
           <p id="world-note" class="code-note font-mono muted">
-            With <strong class="ink-ember">guard = 0</strong>, prediction MSE drops to <span class="tabular-nums">0.00002</span> — yet the entire world collapses to one blind ember dot (<span class="tabular-nums">R² 1.2%</span>). Flip <span class="ink-teal">guard = 1</span> (VICReg) to unfold a <span class="tabular-nums">99.9%</span>-faithful teal geometry that filters <span class="tabular-nums">86.7%</span> of random leaf noise and dreams <span class="ink-gold">horizon</span> steps ahead.
+            With <strong class="ink-ember">guard = 0</strong>, prediction MSE drops to <span class="tabular-nums">0.00002</span> because every input gets nearly the same summary: one ember dot (<span class="tabular-nums">R² 1.2%</span>). With <span class="ink-teal">guard = 1</span> (a VICReg-style term that keeps the summaries spread out), the orb's position can be read back from the summary with a straight-line fit: <span class="tabular-nums">R² 99.9%</span> on training data. On the first layer, the weights on the six noise inputs are about one sixth the size of the weights on position. <span class="ink-gold">Try Unfold</span> also predicts 8 steps ahead without drawing images.
+          </p>
+          <p class="code-note font-mono muted">
+            The two checkpoints differ in four settings: the loss, 450 against 900 training steps, weight decay 0.02 against 0.025, and the random seed. So the picture cannot be credited to the guard alone. A clean retrain is planned after the final.
           </p>
         </div>
       </div>

@@ -17,8 +17,8 @@ Trains TWO checkpoints from identical Seed 2026 weights:
   1. collapsed (guard=0): pure latent prediction MSE with ZERO variance guard ->
      genuine Representation Collapse (pred MSE -> 0.000, latent std -> ~0.001,
      every world state collapses into one blind constant point).
-  2. grounded  (guard=1): real VICReg / LeJEPA variance-covariance guard ->
-     encoder automatically zeroes out the 6 unpredictable noise-leaf channels,
+  2. grounded  (guard=1): VICReg-style variance-covariance guard ->
+     encoder shrinks its first-layer weights on the 6 unpredictable noise-leaf channels,
      unfolds an orthogonal 2D manifold of true physics, and imagines multi-step
      action-conditioned future trajectories purely in latent space.
 
@@ -138,7 +138,7 @@ class JepaNano(nn.Module):
 
 
 def vicreg_guard_loss(z: torch.Tensor, target_std: float = 0.72) -> Tuple[torch.Tensor, torch.Tensor]:
-    """Genuine VICReg / LeJEPA anti-collapse regularization (variance + covariance)."""
+    """VICReg-style anti-collapse regularization (variance + covariance)."""
     z_centered = z - z.mean(dim=0, keepdim=True)
     std = torch.sqrt(z_centered.var(dim=0, unbiased=False) + 1e-4)
     var_loss = torch.mean(F.relu(target_std - std))
@@ -197,7 +197,6 @@ def train_jepa(
             v0, c0 = vicreg_guard_loss(z0)
             v1, c1 = vicreg_guard_loss(z1)
             v2, c2 = vicreg_guard_loss(z2)
-            # Mild centering + input-smoothness regularizer encourages gentle linear geometry
             mean_anchor = 0.25 * (z0.mean(dim=0) ** 2).mean()
             loss = (
                 2.5 * pred_sg

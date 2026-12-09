@@ -1,8 +1,8 @@
 /* ============================================================================
- * folio-app.js — "Two Ways a Machine Forgets" Unified Root Manifest App
- * Runs BOTH real pretrained PyTorch models live in browser at 60fps:
- *   Part I  : Ouroboros-Nano (2L·2H·d=24 Transformer, 14,448 real weights)
- *   Part II : JEPA-Nano (LeCun World Model, 644 real weights, VICReg vs Collapse)
+ * folio-app.js — "Two Ways a Machine Forgets" class presentation page app
+ * Runs both PyTorch-trained background models in the browser at 60fps:
+ *   Part I  : Ouroboros-Nano (2L·2H·d=24 Transformer, 14,448 weights)
+ *   Part II : JEPA-Nano (a small JEPA-style model, 644 weights, VICReg-style guard vs collapse)
  * Zero external dependencies · Zero eval · Zero Math.random
  * ============================================================================ */
 (function () {
@@ -175,7 +175,7 @@
     const tryBtn = document.getElementById("btn-lang-try");
     if (!lang.lastForward || !el) return;
     const m = lang.lastForward.metrics;
-    const tag = lang.cfg.lineage === "rescued" ? "TITANS-RESCUED" : "COLLAPSE WEIGHTS";
+    const tag = lang.cfg.lineage === "rescued" ? "RESCUED" : "COLLAPSE WEIGHTS";
     const sinkTag = lang.cfg.ablateSink ? " · SINK CUT" : "";
     el.textContent = `${tag} · G${lang.activeGen} · ${m.vocabPct}% VOCAB${sinkTag}`;
     el.className = `tabular-nums ${
@@ -494,7 +494,7 @@
     const mode = world.cfg.guard === 1 ? "grounded" : "collapsed";
     const m = world.wm.metricsOf(mode);
     if (mode === "grounded") {
-      el.textContent = `GUARD=1 VICREG · R² ${m.physicsR2Pct}% · ${m.noiseFilteredPct}% NOISE CUT · H=${world.cfg.horizon}`;
+      el.textContent = `GUARD=1 · R² ${m.physicsR2Pct}% ON TRAINING DATA · H=${world.cfg.horizon}`;
       el.className = "tabular-nums ink-teal";
     } else {
       el.textContent = `GUARD=0 COLLAPSED · MSE ${m.predMse.toFixed(5)} · R² ${m.physicsR2Pct}%`;
@@ -679,8 +679,8 @@
     ctx.fillStyle = isGrounded ? p.teal : p.ember;
     ctx.fillText(
       compact
-        ? (isGrounded ? "LATENT · VICREG" : "LATENT · COLLAPSED")
-        : (isGrounded ? "JEPA LATENT · VICREG MANIFOLD" : "JEPA LATENT · COLLAPSED"),
+        ? (isGrounded ? "SUMMARY · GUARD=1" : "SUMMARY · COLLAPSED")
+        : (isGrounded ? "TWO-NUMBER SUMMARY · GUARD=1" : "TWO-NUMBER SUMMARY · COLLAPSED"),
       rightCx,
       20
     );
@@ -796,7 +796,7 @@
     ctx.fillStyle = isGrounded ? p.teal : p.ember;
     ctx.fillText(
       isGrounded
-        ? (compact ? `R² ${m.physicsR2Pct}% · H=${world.cfg.horizon}` : `R² ${m.physicsR2Pct}% · ${m.noiseFilteredPct}% noise cut · H=${world.cfg.horizon}`)
+        ? (compact ? `R² ${m.physicsR2Pct}% on train data` : `R² ${m.physicsR2Pct}% on training data · H=${world.cfg.horizon}`)
         : (compact ? `MSE 0.00002 · 1 dot` : `MSE ${m.predMse.toFixed(5)} · R² ${m.physicsR2Pct}% · 1 dead dot`),
       rightCx,
       H - 17
@@ -902,7 +902,7 @@
         }
         updateLangReadout();
         playChord(nextLineage === "rescued" ? 0.92 : 0.15, true);
-        showToast(nextLineage === "rescued" ? "Switched to real Titans-Rescued PyTorch weights (62% vocab)" : "Back to Collapse weights (starves to 5% vocab)");
+        showToast(nextLineage === "rescued" ? "Switched to the rescued checkpoints (62% vocab)" : "Back to Collapse weights (starves to 5% vocab)");
       });
     }
 
@@ -961,7 +961,7 @@
     const btnWCol = document.getElementById("btn-world-collapse");
     if (btnWCol) btnWCol.addEventListener("click", () => { setWorldMode(0); showToast("JEPA guard=0: Representation Collapse (1 dead ember dot)"); });
     const btnWGnd = document.getElementById("btn-world-grounded");
-    if (btnWGnd) btnWGnd.addEventListener("click", () => { setWorldMode(1); showToast("JEPA guard=1: VICReg unfolds 99.9% physics manifold"); });
+    if (btnWGnd) btnWGnd.addEventListener("click", () => { setWorldMode(1); showToast("JEPA guard=1: position readable from the summary (R² 99.9% on training data)"); });
     const btnWRst = document.getElementById("btn-world-reset");
     if (btnWRst) btnWRst.addEventListener("click", () => { setWorldMode(0, 5); resetWorld(); showToast("Reset Part II to guard=0, horizon=5"); });
     const btnWTry = document.getElementById("btn-world-try");
@@ -972,7 +972,7 @@
           showToast("Back to guard=0 (Representation Collapse)");
         } else {
           setWorldMode(1, 8);
-          showToast("Unfolded VICReg manifold + 8-step latent dreaming!");
+          showToast("guard=1: predicts 8 steps ahead without drawing images");
         }
       });
     }
