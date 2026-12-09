@@ -2,7 +2,7 @@
   "name": "week13-ouroboros-studio",
   "version": "1.0.0",
   "private": true,
-  "description": "Week 13 Final — Ouroboros Glass-Box Studio: 5-species deterministic model-collapse observatory and pure p5.js sketch for NYU ITP ICM.",
+  "description": "Week 13 Final — Ouroboros Glass-Box Studio: two tiny PyTorch-trained models (Ouroboros-Nano, JEPA-Nano) running in the browser, for NYU ITP ICM.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
