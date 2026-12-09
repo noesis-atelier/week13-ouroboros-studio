@@ -131,7 +131,7 @@ test("B. Every code block the built guide shows is the file, record text or comm
       assert.equal(textOf(inner), expected.get(from), `${name}: the code shown for ${from} differs from its source`);
     }
     assert.deepEqual([...shown.keys()].sort(), [...expected.keys()].sort(), `${name}: the guide must show the sketch, every before and after, and both run commands`);
-    assert.equal(printed, 3, `${name}: the guide shows what eight_weights.py printed and the two runs of forget_nano.py`);
+    assert.equal(printed, 4, `${name}: the guide shows what eight_weights.py printed and the three runs of forget_nano.py`);
 
     // The highlighted text in After is what you type; everything outside it must already be in Before, in place.
     for (const { c, label } of steps) {
@@ -334,8 +334,8 @@ test("H. What the PyTorch files printed, as the guide shows it, agrees with the 
     assert.ok(topic.extra.not_claimed.includes(listed(lines[1].w)), `${name}: the record's both-lessons weights differ from the printed ones`);
     assert.ok(topic.base.measured.includes(`\`lesson B off by\` stayed at ${Math.round(lines[0].offB)}`), `${name}: the sketch's lesson B distance differs from PyTorch's`);
 
-    // forget_nano.py: two runs, before and after the line 35 edit, as the record quotes them.
-    assert.deepEqual(forget.map((b) => b[0]), ["train/forget_nano.py", "train/forget_nano.py"], `${name}: the two runs of forget_nano.py`);
+    // forget_nano.py: three runs, line 35 as it is and its two edits, as the record quotes them.
+    assert.deepEqual(forget.map((b) => b[0]), ["train/forget_nano.py", "train/forget_nano.py", "train/forget_nano.py"], `${name}: the three runs of forget_nano.py`);
     const chances = forget.map(([, out]) => {
       const m = out.match(/^poem loss \d+\.\d\d -> \d+\.\d\d {2}\(chance per word (\d+%) -> (\d+\.\d\d%)\)\neveryday loss \d+\.\d\d -> \d+\.\d\d {2}\(chance per word \d+\.\d\d% -> \d+%\)\n$/);
       assert.ok(m, `${name}: not what forget_nano.py prints: ${out}`);
@@ -343,5 +343,36 @@ test("H. What the PyTorch files printed, as the guide shows it, agrees with the 
     });
     for (const chance of chances) assert.ok(recordStrings.some((s) => s.includes(chance)), `${name}: the record does not quote ${chance}`);
     assert.match(pytorch["train/forget_nano.py"].split("\n")[34], /^new_ids = b {2}#/, "line 35 of forget_nano.py is the one-line edit, as the guide says");
+  }
+});
+
+test("K. guide/topic.json holds only the keys the page and these tests read, at every level", () => {
+  const STEP = ["n", "kind", "title", "where", "steps", "before", "after", "typed_characters", "caption", "measured", "not_claimed", "training", "platform"];
+  const allowed = {
+    "": ["name", "title", "story", "say", "base", "changes", "total_typed_characters", "real_weights", "upstream", "mistakes", "not_checked", "editor", "run_of_show", "extra"],
+    base: ["caption", "measured", "not_claimed", "training", "platform"],
+    "changes[]": STEP,
+    extra: STEP.filter((key) => key !== "n"),
+    upstream: ["text", "url"],
+    "mistakes[]": ["slip", "what_happens", "recover"],
+  };
+  const objects = [
+    ["", topic],
+    ["base", topic.base],
+    ...topic.changes.map((c) => ["changes[]", c]),
+    ["extra", topic.extra],
+    ["upstream", topic.upstream],
+    ...topic.mistakes.map((m) => ["mistakes[]", m]),
+  ];
+  for (const [where, object] of objects) {
+    const extra = Object.keys(object).filter((key) => !allowed[where].includes(key));
+    assert.deepEqual(extra, [], `guide/topic.json${where ? ` ${where}` : ""} holds keys nothing reads`);
+    const missing = allowed[where].filter((key) => key !== "steps" && !(key in object));
+    assert.deepEqual(missing, [], `guide/topic.json${where ? ` ${where}` : ""} lacks keys the page reads`);
+  }
+  for (const list of ["steps", "not_checked", "run_of_show"]) {
+    for (const value of [...topic.changes, topic.extra, topic].map((o) => o[list]).filter(Boolean)) {
+      assert.ok(value.every((item) => typeof item === "string"), `${list} holds something other than text`);
+    }
   }
 });
