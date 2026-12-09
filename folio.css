@@ -199,8 +199,7 @@ html.light .text-btn.ink-ember {
 .text-btn:focus-visible,
 .text-link:focus-visible,
 .whisper-btn:focus-visible,
-.room-input:focus-visible,
-.code-editor:focus-visible {
+.room-input:focus-visible {
   outline: 2px solid var(--primary, #d8a35a);
   outline-offset: 2px;
 }
@@ -466,7 +465,7 @@ html.light .whisper-btn {
   gap: 12px;
 }
 
-/* Right Column: Clean Readable ~28-Line Editable Code */
+/* Right Column: What You Are Looking At */
 .code-head {
   display: flex;
   flex-wrap: wrap;
@@ -480,37 +479,6 @@ html.light .whisper-btn {
 
 html.light .code-head {
   border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
-}
-
-.code-btns {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.code-editor {
-  width: 100%;
-  min-height: 290px;
-  margin: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--border, rgba(234, 230, 223, 0.14));
-  border-radius: 3px;
-  background-color: color-mix(in srgb, var(--foreground, #eae6df) 3%, var(--background, #0e0f12));
-  color: var(--foreground, #eae6df);
-  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  line-height: 1.5;
-  resize: vertical;
-  overflow-x: auto;
-  white-space: pre;
-  tab-size: 2;
-}
-
-html.light .code-editor {
-  border-color: var(--border, rgba(28, 26, 23, 0.16));
-  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 3%, var(--background, #f6f2e8));
-  color: var(--foreground, #1c1a17);
 }
 
 .code-note {

@@ -126,19 +126,12 @@
           </div>
         </div>
 
-        <!-- Right (~44%): Clean Readable ~28-Line Editable Code -->
+        <!-- Right (~44%): What you are looking at -->
         <div class="code-col">
           <div class="code-head font-mono">
             <span class="muted">ouroboros-nano.js · 2-layer transformer</span>
-            <div class="code-btns">
-              <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
-              <button id="btn-lang-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
-              <button id="btn-lang-copy" type="button" class="text-btn">Copy p5.js</button>
-            </div>
+            <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
           </div>
-
-          <label for="code-lang" class="sr-only">Editable Part I Ouroboros-Nano parameters and logic</label>
-          <textarea id="code-lang" rows="19" wrap="off" spellcheck="false" class="code-editor"></textarea>
 
           <p id="lang-note" class="code-note font-mono muted">
             Stay silent in <strong class="ink-ember">collapse</strong>: every 4.5 seconds the page switches to a later saved generation, down to G8, whose output used 5% of the poem's different words. Typing a word adds it to the context and switches to an earlier checkpoint. <span class="ink-teal">Try Rescue</span> switches to the rescued checkpoints (62% of the words and 27× more of the rare ones at G8). Each rescued generation was retrained on all the human lines plus an equal amount of its own output, chosen in 12-word pieces that prefer surprising and rare words.
@@ -179,19 +172,12 @@
           </div>
         </div>
 
-        <!-- Right (~44%): Clean Readable ~28-Line Editable Code -->
+        <!-- Right (~44%): What you are looking at -->
         <div class="code-col">
           <div class="code-head font-mono">
             <span class="muted">jepa-nano.js · 644 weights</span>
-            <div class="code-btns">
-              <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
-              <button id="btn-world-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
-              <button id="btn-world-copy" type="button" class="text-btn">Copy p5.js</button>
-            </div>
+            <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
           </div>
-
-          <label for="code-world" class="sr-only">Editable Part II JEPA-Nano parameters and logic</label>
-          <textarea id="code-world" rows="19" wrap="off" spellcheck="false" class="code-editor"></textarea>
 
           <p id="world-note" class="code-note font-mono muted">
             With <strong class="ink-ember">guard = 0</strong>, prediction MSE drops to <span class="tabular-nums">0.00002</span> because every input gets nearly the same summary: one ember dot (<span class="tabular-nums">R² 1.2%</span>). With <span class="ink-teal">guard = 1</span> (a VICReg-style term that keeps the summaries spread out), the orb's position can be read back from the summary with a straight-line fit: <span class="tabular-nums">R² 99.9%</span> on training data. On the first layer, the weights on the six noise inputs are about 15% of the size of the weights on position. <span class="ink-gold">Try Unfold</span> also predicts 8 steps ahead without drawing images.
