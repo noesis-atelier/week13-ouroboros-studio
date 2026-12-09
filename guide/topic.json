@@ -28,7 +28,7 @@
    "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n",
    "typed_characters": 52,
    "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to five dots or fewer, the count drops, and the machine first circles among what it just said. Often poem words come back after a few seconds, because line 46 still falls back on the poem.",
-   "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 46 still falls back on the poem. Tested by an AI assistant. The count can be 5 at most: of the six words, the last one only ever follows another. A replay of the word logic, 20,000 runs: 5 in 90%, 4 in 7%, 3 in 3%.",
+   "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 46 still falls back on the poem. Tested by an AI assistant. The count can be 5 at most: of the six words, the last one only ever follows another. A replay of the word logic: a click right at the sixth word gave 5 every time; a later click, up to the 60th word, gave 5 in 78 to 91% of runs, depending on the moment, and otherwise 4, seldom 3 or 2.",
    "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`.",
    "steps": [
     "Scroll to the bottom of the code. Click once just to the right of the `}` that ends `draw()` (line 86).",
@@ -50,7 +50,7 @@
    "after": "cur = random(chain[cur] || lineB);",
    "typed_characters": 5,
    "caption": "Click as before. Now the dot never leaves those few lines: the machine says only words that were in its column at the click. Wait until the machine column shows one word six times, then click again: `words: 1`. If it keeps circling among a few words instead, a click leaves that few.",
-   "measured": "No new word within 15 seconds of the click in 20 of 20 runs; with change 2 alone, 16 of 20 brought new words back. A second click gave `words: 1` in 14 of 20. Tested by an AI assistant. A replay of the word logic, 20,000 runs: the column was one word six times in 21% of runs 20 words after the click, in 59% after 40 words and in 68% after 60; the others were still circling among two to five words. The machine says four words a second at 60 frames a second.",
+   "measured": "No new word within 15 seconds of the click in 20 of 20 runs; with change 2 alone, 16 of 20 brought new words back. A second click gave `words: 1` in 14 of 20. Tested by an AI assistant. A replay of the word logic: the column was one word six times in 21 to 26% of runs 20 words after the click, in 59 to 71% after 40 words and in 68 to 83% after 60, depending on the moment of the first click; the others were still circling among two to five words. The machine says four words a second at 60 frames a second.",
    "not_claimed": "Amber does not measure how well it is doing. It flashed as often after the collapse (4.2 to 5.0% of frames) as before (5.0 to 5.6%), because the repeated words are still poem words."
   },
   {
@@ -99,11 +99,11 @@
  "run_of_show": [
   "Paste the sketch and press Play. Two columns: the poem, read in order, and the machine, walking its table. Say what the ring is: a dot per word, a line to each word that followed it.",
   "Change 1, one line, then Play: `words: 30` above the columns. The poem has 69 words, 30 of them different.",
-  "Change 2, three lines, then Play. Wait until the machine column holds six words, a few seconds, and click once: the count falls to 5 or fewer and the ring empties.",
-  "Change 3, one word, then Play. Wait for six words and click once. Then watch the machine column: when it shows one word six times, click again: `words: 1`. In a replay of the word logic it had happened within 60 words, 15 seconds at 60 frames a second, in two runs of three. If it keeps circling among a few words instead, click anyway: the count is that few, and it is the same point.",
+  "Change 2, three lines, then Play. Click once as soon as the machine column holds six words, a few seconds after Play: the count falls to 5 and the ring empties. A later click can leave fewer.",
+  "Change 3, one word, then Play. Wait for six words and click once. Then watch the machine column: when it shows one word six times, click again: `words: 1`. In a replay of the word logic it had happened within 60 words, 15 seconds at 60 frames a second, in 68 to 83% of runs. If it keeps circling among a few words instead, click anyway: the count is that few, and it is the same point.",
   "Change 4, one line, then Play. Wait for six words and click: the count is low. Click again: 30. Each click alternates.",
   "Change 5, one word, then Play. Wait for six words, click, then click again: `words: 27`, and the machine column spells single letters.",
   "End on your own sentence about what the passing check did not tell you."
  ],
- "editor": "On 9 December the learning loop was moved into one function, `learn()`, so the second change is three short lines instead of nine. The sketch computes the same thing as the form before it, frame for frame, in 6 seeded runs with three clicks on each p5 version. The same day its five changes were typed key by key in the real p5 web editor, by an automated browser in a new sketch (p5.js 2.3.4, a window 1,440 px wide): all five matched on the first try, 162 keys, the console stayed empty, and the sketch did what the captions say. One run per change."
+ "editor": "The runs counted here were measured on an earlier, longer form of this sketch. This form computes the same thing frame for frame: checked in 6 seeded runs with three clicks on each p5 version. On 9 December its five changes were typed key by key in the real p5 web editor, by an automated browser in a new sketch (p5.js 2.3.4, a window 1,440 px wide): all five matched on the first try, 162 keys, the console stayed empty, and the sketch did what the captions say. One run per change. A replay of the word logic, where a line names one, is `learn()`, line 46 and `mousePressed()` run in plain JavaScript without the drawing, 20,000 runs for each moment of the first click, from the sixth word the machine says to the 60th. It is not a run of the sketch in a browser."
 }

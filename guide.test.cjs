@@ -131,10 +131,10 @@ test("B2. Every record text the guide shows is in the built page as the record h
     for (const text of texts) {
       assert.ok(pageText.includes(flat(text.replace(/`/g, ""))), `${name}: the page does not show "${text}"`);
     }
-    // A replay of the word logic is not a run of the sketch, and the page says so wherever the record cites one.
-    if (texts.some((text) => /replay of the word logic/i.test(text))) {
-      assert.ok(pageText.includes("not a run of the sketch in a browser"), `${name}: the record cites a replay of the word logic, and the page does not say what it is`);
-    }
+  }
+  // A replay of the word logic is not a run of the sketch: where a text the page shows cites one, a text the page shows says so.
+  if (texts.some((text) => /replay of the word logic/i.test(text))) {
+    assert.ok(texts.some((text) => /not a run of the sketch in a browser/.test(text)), "the record cites a replay of the word logic, and no text the page shows says what it is");
   }
   for (const [name, guide] of Object.entries(pages)) {
     const show = guide.match(/<h3 id="guide-show"[\s\S]*?<ol[^>]*>([\s\S]*?)<\/ol>/);
