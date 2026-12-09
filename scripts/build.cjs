@@ -11,7 +11,6 @@ const FOLIO_FILES = [
   "folio.css",
   "folio-app.js",
   "jepa-nano.js",
-  "ouroboros-p5-sketch.js",
   "ouroboros.txt",
 ];
 
