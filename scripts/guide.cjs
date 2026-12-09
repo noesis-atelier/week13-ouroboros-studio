@@ -103,6 +103,7 @@ function renderBlocks({ topic, states }) {
     `<dt>You see</dt><dd>${prose(base.caption)}</dd>`,
     `<dt>Measured</dt><dd>${prose(base.measured)}</dd>`,
     `<dt>Not claimed</dt><dd>${prose(base.not_claimed)}</dd>`,
+    `<dt>Behind it</dt><dd>${prose(topic.upstream.what)} <a class="guide-link" href="${escapeHtml(topic.upstream.url)}">${prose(topic.upstream.text)}</a></dd>`,
     `</dl>`,
   ].join("\n");
 
@@ -130,13 +131,19 @@ function renderBlocks({ topic, states }) {
       const from = `${GUIDE_DIR}/topic.json#changes/${c.n}`;
       const typed = c.after.slice(span.new[0], span.new[1]);
       const keys = `${c.typed_characters} characters`;
+      // After { and Enter the editor adds the closing } by itself. The highlight shows it, as part of the change,
+      // so the sentence must tell the reader not to type it. One such } that ends an insertion is all it can say.
+      const autoClosed = (typed.match(/\{\n/g) || []).length;
+      const replaces = span.old[1] > span.old[0];
+      if (autoClosed && (autoClosed > 1 || replaces || !/\}\n?$/.test(typed))) {
+        throw new Error(`change ${c.n}: the guide can only say how to type one { whose } ends an insertion`);
+      }
       const howTo = [
-        span.old[1] > span.old[0]
+        replaces
           ? `Delete the struck-out text in Before and type the highlighted text in its place: ${keys}.`
-          : `Type only the highlighted part: ${keys}, counting each Enter but not the spaces at the start of a line.`,
-        /\{\n/.test(typed) && !c.steps
-          ? "When you type <code>{</code>, the editor adds the closing <code>}</code> by itself: don't type it again."
-          : "",
+          : autoClosed
+            ? `Type the highlighted part except its last <code>}</code>, which the editor adds by itself: ${keys}, counting each Enter but not the spaces at the start of a line.`
+            : `Type only the highlighted part: ${keys}, counting each Enter but not the spaces at the start of a line.`,
         c.steps ? "Step by step, as the keys were pressed in the editor, below." : "",
       ].filter(Boolean).join(" ");
       return [

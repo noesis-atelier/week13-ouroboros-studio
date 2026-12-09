@@ -3,7 +3,7 @@
  "say": "My sketch counts one thing about its own table, and an if-line I wrote acts on that count. When I give it the poem as letters, the count passes my check while the machine only spells letters, so a good number is not the same as a program understanding itself.",
  "base": {
   "caption": "Each dot on the ring is a word the machine has read; each line joins it to a word that followed it. The white ring reads the poem in order. The teal dot is the machine, walking its lines. Amber: both are on the same word.",
-  "measured": "Runs on p5.js 2.3.4 and 2.4.0 with no errors. The poem has 69 words, 30 of them different, so the ring holds 30 dots. Tested by an AI assistant.",
+  "measured": "Runs on p5.js 2.3.4 and 2.4.0 with no error from the sketch. The poem has 69 words, 30 of them different, so the ring holds 30 dots. Tested by an AI assistant.",
   "not_claimed": "The machine does not read the poem. It picks any word that once followed the word before, and the ring only draws that table. The columns show `s` and `t` as words, because the sketch splits `butter's` and `'t` at the apostrophe."
  },
  "changes": [
@@ -16,7 +16,7 @@
    "after": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
    "typed_characters": 54,
    "caption": "Above the two columns: `words: 30`, in teal, and amber for a moment when the two columns end on the same word. It is how many dots the ring holds, one for each word the machine has read. It does not move yet.",
-   "measured": "20 of 20 runs showed `words: 30` from the first frame, with no errors. The poem has 69 words, 30 of them different. Tested by an AI assistant.",
+   "measured": "20 of 20 runs showed `words: 30` from the first frame, with no error from the sketch. The poem has 69 words, 30 of them different. Tested by an AI assistant.",
    "not_claimed": "It is a count, not understanding: the number of entries in one table."
   },
   {
@@ -29,7 +29,7 @@
    "typed_characters": 52,
    "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to five dots or fewer, the count drops, and the machine first circles among what it just said. Often poem words come back after a few seconds, because line 46 still falls back on the poem.",
    "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 46 still falls back on the poem. Tested by an AI assistant. The count can be 5 at most: of the six words, the last one only ever follows another. A replay of the word logic: a click right at the sixth word gave 5 every time; a later click, up to the 60th word, gave 5 in 78 to 91% of runs, depending on the moment, and otherwise 4, seldom 3 or 2.",
-   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`.",
+   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`, and the sketch runs on; from change 3 on, the same click stops it.",
    "steps": [
     "Scroll to the bottom of the code. Click once just to the right of the `}` that ends `draw()` (line 86).",
     "Press Enter twice. Line 87 is now blank and the caret is at the start of line 88.",
@@ -57,7 +57,7 @@
    "n": 4,
    "kind": "LOGIC",
    "title": "4. My if-line sends it back to the poem",
-   "where": "Inside `mousePressed()`: a new line 90, under `let t = lineB;` and above `learn(t);`",
+   "where": "Inside `mousePressed()`: click at the end of line 89, `let t = lineB;`, press Enter, and type the new line 90. It stands above `learn(t);`.",
    "before": "  let t = lineB;\n",
    "after": "  let t = lineB;\n  if (Object.keys(chain).length < 10) t = words;\n",
    "typed_characters": 47,
@@ -79,6 +79,11 @@
   }
  ],
  "total_typed_characters": 162,
+ "upstream": {
+  "text": "Shumailov, Shumaylov, Zhao, Papernot, Anderson and Gal, \"AI models collapse when trained on recursively generated data\", Nature 631, pages 755 to 759, July 2024",
+  "url": "https://www.nature.com/articles/s41586-024-07566-y",
+  "what": "Changes 2 and 3 are a toy version of what this paper measured on real language models: trained generation after generation on text that models wrote, they lose the rare parts of the original data. The sketch does not reproduce the paper."
+ },
  "mistakes": [
   {
    "slip": "Change 2: typing a closing `}` after `learn(t);`, although the editor already added it",
@@ -89,6 +94,11 @@
    "slip": "Change 2: `mousepressed` with a small p",
    "what_happens": "Seen in the real editor: the sketch runs, but a click does nothing and the count stays 30. Right after Play the console says: \"p5.js says: It seems that you may have accidentally written mousepressed instead of mousePressed.\" No line is marked.",
    "recover": "Click right after the small `p`, press Backspace, type a capital `P`, then press Play and click once."
+  },
+  {
+   "slip": "Change 3 and later: a click before the machine has said its first word",
+   "what_happens": "The count shows `words: 0`, and the canvas stops when the first word is due, at frame 15. The console says: \"p5.js says: Expected string or object or array or number or boolean at the first parameter in text().\" Seen in 7 of 7 runs on a plain page with p5.js 2.3.4 and 2.4.0, not in the editor itself. With change 2 alone the same click gives `words: 0` and the sketch runs on.",
+   "recover": "Press Play again, and wait for six words before you click."
   }
  ],
  "not_checked": [
@@ -100,7 +110,7 @@
   "Paste the sketch and press Play. Two columns: the poem, read in order, and the machine, walking its table. Say what the ring is: a dot per word, a line to each word that followed it.",
   "Change 1, one line, then Play: `words: 30` above the columns. The poem has 69 words, 30 of them different.",
   "Change 2, three lines, then Play. Click once as soon as the machine column holds six words, a few seconds after Play: the count falls to 5 and the ring empties. A later click can leave fewer.",
-  "Change 3, one word, then Play. Wait for six words and click once. Then watch the machine column: when it shows one word six times, click again: `words: 1`. In a replay of the word logic it had happened within 60 words, 15 seconds at 60 frames a second, in 68 to 83% of runs. If it keeps circling among a few words instead, click anyway: the count is that few, and it is the same point.",
+  "Change 3, one word, then Play. From this change on, never click before the machine has said a word: the sketch would stop, and you would press Play again. Wait for six words and click once. Then watch the machine column: when it shows one word six times, click again: `words: 1`. In a replay of the word logic it had happened within 60 words, 15 seconds at 60 frames a second, in 68 to 83% of runs. If it keeps circling among a few words instead, click anyway: the count is that few, and it is the same point.",
   "Change 4, one line, then Play. Wait for six words and click: the count is low. Click again: 30. Each click alternates.",
   "Change 5, one word, then Play. Wait for six words, click, then click again: `words: 27`, and the machine column spells single letters.",
   "End on your own sentence about what the passing check did not tell you."

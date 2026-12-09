@@ -125,7 +125,7 @@ test("B2. Every record text the guide shows is in the built page as the record h
   }
   for (const c of topic.changes) texts.push(...(c.steps || []));
   for (const m of topic.mistakes) texts.push(m.slip, m.what_happens, m.recover);
-  texts.push(topic.editor, ...topic.not_checked, ...topic.run_of_show);
+  texts.push(topic.editor, ...topic.not_checked, ...topic.run_of_show, topic.upstream.what, topic.upstream.text);
   for (const [name, guide] of Object.entries(pages)) {
     const pageText = flat(textOf(guide));
     for (const text of texts) {
@@ -135,6 +135,17 @@ test("B2. Every record text the guide shows is in the built page as the record h
   // A replay of the word logic is not a run of the sketch: where a text the page shows cites one, a text the page shows says so.
   if (texts.some((text) => /replay of the word logic/i.test(text))) {
     assert.ok(texts.some((text) => /not a run of the sketch in a browser/.test(text)), "the record cites a replay of the word logic, and no text the page shows says what it is");
+  }
+  for (const [name, guide] of Object.entries(pages)) {
+    // The source behind the idea: once, as the last line of "What the sketch does", its citation the link.
+    const links = [...guide.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)].map((m) => m[0]).filter((a) => attr(a, "href") === topic.upstream.url);
+    assert.equal(links.length, 1, `${name}: the guide should link the source behind the idea once`);
+    assert.equal(flat(textOf(links[0])), flat(topic.upstream.text.replace(/`/g, "")), `${name}: the source's link text is not the record's citation`);
+    const intro = guide.match(/What the sketch does<\/h3>([\s\S]*?)<h3\b/);
+    assert.ok(intro, `${name}: no "What the sketch does"`);
+    const labels = [...intro[1].matchAll(/<dt>([^<]*)<\/dt>/g)].map((m) => m[1]);
+    assert.equal(labels[labels.length - 1], "Behind it", `${name}: "What the sketch does" does not end with "Behind it"`);
+    assert.ok(intro[1].includes(links[0]), `${name}: the source is not under "What the sketch does"`);
   }
   for (const [name, guide] of Object.entries(pages)) {
     const show = guide.match(/<h3 id="guide-show"[\s\S]*?<ol[^>]*>([\s\S]*?)<\/ol>/);
@@ -253,6 +264,8 @@ test("F. Numbers the code decides: the counts, the canvas width, the if-line's 1
     mentions(text, `The canvas is ${canvases[0]} px wide`);
     mentions(text, `compares that count with ${threshold[1]}`);
     mentions(text, `sketch.js · ${lineCount(states[0])} lines`);
+    // A double click relearns and re-reads at once: the full count, the poem's words, or its characters after change 5.
+    mentions(text, `so only the full count shows: words: ${wordKeys}, or words: ${charKeys} after change 5`);
   }
 });
 
@@ -281,6 +294,15 @@ test("G. Characters to type: the record's count for each change is the keys it n
     for (const c of topic.changes) {
       const article = guide.match(new RegExp(`<article id="change-${c.n}"[\\s\\S]*?</article>`))[0];
       assert.match(flat(textOf(article)), new RegExp(`: ${c.typed_characters} characters[,.]`), `${name}: change ${c.n} does not say how many characters to type`);
+      // The highlight shows the whole change, the } the editor adds included; the sentence says not to type that }.
+      const typed = article.match(/<mark class="guide-new">([\s\S]*?)<\/mark>/);
+      const editorAdds = typed && /\{\n/.test(decode(typed[1])) && /\}\n?$/.test(decode(typed[1]));
+      const sentence = flat(textOf(article.match(/<p class="guide-caption">([\s\S]*?)<\/p>/)[1]));
+      if (editorAdds) {
+        assert.ok(sentence.startsWith(`Type the highlighted part except its last }, which the editor adds by itself: ${c.typed_characters} characters`), `${name}: change ${c.n}'s highlight ends with the } the editor adds, and the sentence does not say to leave it out: ${sentence}`);
+      } else {
+        assert.ok(!sentence.includes("except its last }"), `${name}: change ${c.n} has no } the editor adds: ${sentence}`);
+      }
     }
     assert.ok(flat(textOf(guide)).includes(`${total} characters to type in all`), `${name}: the total`);
   }
@@ -288,14 +310,16 @@ test("G. Characters to type: the record's count for each change is the keys it n
 
 test("K. guide/topic.json holds only the keys the page and these tests read, at every level", () => {
   const allowed = {
-    "": ["story", "say", "base", "changes", "total_typed_characters", "mistakes", "not_checked", "editor", "run_of_show"],
+    "": ["story", "say", "base", "changes", "total_typed_characters", "upstream", "mistakes", "not_checked", "editor", "run_of_show"],
     base: ["caption", "measured", "not_claimed"],
+    upstream: ["text", "url", "what"],
     "changes[]": ["n", "kind", "title", "where", "before", "after", "typed_characters", "caption", "measured", "not_claimed", "steps"],
     "mistakes[]": ["slip", "what_happens", "recover"],
   };
   const objects = [
     ["", topic],
     ["base", topic.base],
+    ["upstream", topic.upstream],
     ...topic.changes.map((c) => ["changes[]", c]),
     ...topic.mistakes.map((m) => ["mistakes[]", m]),
   ];
