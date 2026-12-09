@@ -51,7 +51,7 @@
         A speaking machine forgets by repeating its own words until rare ideas starve. A small JEPA-style model forgets by giving nearly the same two-number summary for every input, so its prediction error is close to zero. Both run live below on PyTorch weights trained from scratch.
       </p>
       <p class="hero-guide font-serif">
-        Thursday's guide comes first: <a href="#guide" class="guide-link">A curve that forgets</a>, a separate short p5.js sketch in which eight weights train live, with five changes typed by hand in class. It runs in the p5 web editor, not on this page.
+        Thursday's guide comes first: <a href="#guide" class="guide-link">Checks itself, then gets fooled</a>, a separate short p5.js sketch with five changes typed by hand in class. It runs in the p5 web editor, not on this page.
       </p>
 
       <figure class="epigraph-plate">
@@ -82,10 +82,9 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- THURSDAY'S GUIDE                                                    -->
-    <!-- The build fills each marker below from guide/state-*.js,            -->
-    <!-- guide/topic.json and the run lines of train/eight_weights.py and    -->
-    <!-- train/forget_nano.py (scripts/guide.cjs), so the page cannot drift. -->
+    <!-- THURSDAY'S GUIDE: CHECKS ITSELF, THEN GETS FOOLED                   -->
+    <!-- The build fills each marker below from guide/state-*.js and        -->
+    <!-- guide/topic.json (scripts/guide.cjs), so the page cannot drift.     -->
     <!-- =================================================================== -->
     <section id="guide" class="folio-part guide" aria-labelledby="guide-heading">
       <div class="part-head">
@@ -93,21 +92,22 @@
           <span class="ink-gold">Thursday's guide · five changes typed by hand</span>
           <span class="muted">Week 13 final · Thursday 10 December 2026 · 12:20 PM EST</span>
         </div>
-<!-- guide:head -->
+        <h2 id="guide-heading" class="part-title font-serif">Checks itself, then gets fooled</h2>
+        <p class="part-question font-serif">Can it check itself, and be fooled?</p>
       </div>
 
       <h3 class="guide-h3 font-serif">What the sketch does</h3>
 <!-- guide:intro -->
 
       <h3 class="guide-h3 font-serif">Written with AI assistants</h3>
-      <p>The sketch, its five changes, the optional extra, the two PyTorch files, the measurements and this guide were written with AI assistants, and every <em>Measured</em> line comes from runs an AI assistant made. The course asks you to cite that: see <a class="guide-link" href="#guide-cite">AI citation</a> at the end.</p>
+      <p>The sketch, its five changes, the measurements and this guide were written with AI assistants, and every <em>Measured</em> line comes from runs an AI assistant made. The course asks you to cite that: see <a class="guide-link" href="#guide-cite">AI citation</a> at the end.</p>
 
       <h3 id="guide-sketch" class="guide-h3 font-serif">The sketch to paste</h3>
       <p>Paste all of it into a new sketch in the p5 web editor, in place of the code a new sketch starts with (see <a class="guide-link" href="#guide-run">How to run it</a>). The same text is in the plain file <a class="guide-link" href="guide/state-0.js">state-0.js</a>.</p>
 <!-- guide:sketch -->
 
       <h3 class="guide-h3 font-serif">The five changes</h3>
-      <p>Each change is one replacement in the sketch. <em>Before</em> is the exact text it replaces and <em>After</em> is the text that takes its place. The new part is highlighted; the rest is there to help you find the spot. Each step also says what the change does to the training, and what the same experiment gave when PyTorch trained a small transformer, where one was run. Make the changes in order, and press Play after each one. The spaces at the start of a line only line the code up: the sketch runs the same without them.</p>
+      <p>Each change is one replacement in the sketch. <em>Before</em> is the exact text it replaces and <em>After</em> is the text that takes its place. The new part is highlighted; the rest is there to help you find the spot. Make the changes in order, and press Play after each one. The spaces at the start of a line only line the code up: the sketch runs the same without them.</p>
       <div class="guide-table-wrap">
         <table class="guide-table guide-glance">
           <thead><tr><th>#</th><th>Kind</th><th>Change</th><th>To type</th></tr></thead>
@@ -117,44 +117,9 @@
         </table>
       </div>
 <!-- guide:total -->
-      <p class="guide-caption">In this guide, DATA means the change edits a value the sketch already has, and LOGIC means it adds code that does something new.</p>
+      <p class="guide-caption">In this guide, DATA means the change swaps which text the sketch uses, and LOGIC means it adds code that does something new.</p>
 
 <!-- guide:changes -->
-
-      <h3 id="guide-extra" class="guide-h3 font-serif">Optional: weights trained in PyTorch</h3>
-      <p>Not one of the five: the class brief asks for five changes, and this is an extra for after them, or for a question. It types in eight weights that PyTorch trained, so the sketch starts with both lessons already learned.</p>
-<!-- guide:extra -->
-
-      <h3 id="guide-pytorch" class="guide-h3 font-serif">PyTorch, beside the sketch</h3>
-      <p>PyTorch does not run inside the p5 web editor. These two files run in a terminal, beside the sketch, and only if you want to show them. Both are in this site's repository, in its <a class="guide-link" href="https://github.com/noesis-atelier/week13-ouroboros-studio/tree/main/train">train folder</a>. Each command uses uv, which fetches PyTorch for the CPU the first time it runs.</p>
-
-      <h4 class="guide-h4 font-serif"><a class="guide-link" href="https://github.com/noesis-atelier/week13-ouroboros-studio/blob/main/train/eight_weights.py">eight_weights.py</a></h4>
-      <p>36 lines. It trains the sketch's eight weights in PyTorch with the sketch's own rule, lines 32 to 34: autograd finds the slope of the squared miss, and SGD takes the step. It trains four times: with wide hills (<code>reach</code> 80) and narrow ones (10), each on lesson A alone and on both lessons. From the repository's train folder, run:</p>
-<!-- guide:run-eight -->
-      <p>It printed these four lines, the same in each of three runs, in 3.3 to 3.8 seconds a run with PyTorch 2.15.0 on a CPU:</p>
-      <pre class="guide-code guide-printed" data-from="printed:train/eight_weights.py"><code>reach 80, lesson A only: weights [29, 7, -77, 64, 39, 2, 0, 0] | lesson A off by 0.00 px, lesson B off by 58.96 px
-reach 80, both lessons: weights [25, 18, -109, 150, -171, 165, -124, 73] | lesson A off by 0.00 px, lesson B off by 0.00 px
-reach 10, lesson A only: weights [30, -10, -50, 50, 0, 0, 0, 0] | lesson A off by 0.00 px, lesson B off by 47.50 px
-reach 10, both lessons: weights [30, -10, -50, 50, -60, 60, -40, 30] | lesson A off by 0.00 px, lesson B off by 0.00 px
-</code></pre>
-      <p>The sketch settles on the same numbers in a seeded run: those of the first line after Play (read 300 frames in), and those of the second line after change 3 and a click (read 1,500 frames later). The last line holds the eight numbers the optional extra types in.</p>
-
-      <h4 class="guide-h4 font-serif"><a class="guide-link" href="https://github.com/noesis-atelier/week13-ouroboros-studio/blob/main/train/forget_nano.py">forget_nano.py</a></h4>
-      <p>51 lines. It trains the repository's small transformer, Ouroboros-Nano, for 160 steps on the poem and then for 150 steps on 24 everyday sentences, using the repository's own trainer. It prints the loss on each text before and after, and the chance per word it gives the text's next words. Line 35 is a one-line edit with the same idea as change 3: <code>new_ids = b</code> learns only the new sentences, and <code>new_ids = b + a</code> re-reads the poem as about half of what it learns. From the repository's top folder, run:</p>
-<!-- guide:run-forget -->
-      <p>With line 35 as it is, <code>new_ids = b</code>, it printed this, the same in each of three runs, in 1.6 to 1.8 seconds a run:</p>
-      <pre class="guide-code guide-printed" data-from="printed:train/forget_nano.py"><code>poem loss 0.21 -> 7.47  (chance per word 81% -> 0.06%)
-everyday loss 11.51 -> 0.61  (chance per word 0.00% -> 55%)
-</code></pre>
-      <p>With line 35 changed to <code>new_ids = b + a</code>, one run printed this, in 1.6 seconds:</p>
-      <pre class="guide-code guide-printed" data-from="printed:train/forget_nano.py"><code>poem loss 0.21 -> 0.18  (chance per word 81% -> 83.55%)
-everyday loss 11.51 -> 0.82  (chance per word 0.00% -> 44%)
-</code></pre>
-      <p>With <code>b * 9 + a</code> on line 35 instead, so that a tenth of what it learns re-reads the poem, one run printed this:</p>
-      <pre class="guide-code guide-printed" data-from="printed:train/forget_nano.py"><code>poem loss 0.21 -> 0.69  (chance per word 81% -> 49.97%)
-everyday loss 11.51 -> 0.54  (chance per word 0.00% -> 58%)
-</code></pre>
-      <p>These runs used seed 2026, the default. A number after the command runs another seed; the ranges the steps above quote for seeds 2026 to 2029 come from running it with 2027, 2028 and 2029 as well. The file writes nothing: the weights this site runs are left as they are. Every chance per word in the <em>In PyTorch</em> lines of the five changes is one this file prints, with the seeds named. The model's size there, 17,712 weights and 322 words, is a count of the model this file builds; the file does not print it. Where a line says no file in the repository measures something, none does.</p>
 
       <h3 id="guide-slips" class="guide-h3 font-serif">Likely slips, and how to recover</h3>
       <div class="guide-table-wrap">
@@ -162,7 +127,9 @@ everyday loss 11.51 -> 0.54  (chance per word 0.00% -> 58%)
           <thead><tr><th>Slip</th><th>What happens</th><th>How to recover</th></tr></thead>
           <tbody>
 <!-- guide:slips -->
-            <tr><td data-label="Slip">A change typed in the wrong place, or you lose track of where you are</td><td data-label="What happens">The sketch no longer matches this guide.</td><td data-label="How to recover">Replace all of sketch.js with the file for the last change that worked, press Play, and go on from there: <a class="guide-link" href="guide/state-0.js">as pasted</a>, <a class="guide-link" href="guide/state-1.js">after 1</a>, <a class="guide-link" href="guide/state-2.js">after 2</a>, <a class="guide-link" href="guide/state-3.js">after 3</a>, <a class="guide-link" href="guide/state-4.js">after 4</a>, <a class="guide-link" href="guide/state-5.js">after 5</a>, <a class="guide-link" href="guide/state-6.js">after the extra</a>.</td></tr>
+            <tr><td data-label="Slip">Clicking right after Play, before the machine column shows a word</td><td data-label="What happens"><code>words: 0</code>: the table is empty.</td><td data-label="How to recover">Press Play to start again. Wait until the machine column holds six words, then click once.</td></tr>
+            <tr><td data-label="Slip">A double click, from change 4 on</td><td data-label="What happens">It relearns and re-reads at once, so only <code>words: 30</code> shows.</td><td data-label="How to recover">Click once, and wait for the count to change before the next click.</td></tr>
+            <tr><td data-label="Slip">A change typed in the wrong place, or you lose track of where you are</td><td data-label="What happens">The sketch no longer matches this guide.</td><td data-label="How to recover">Replace all of sketch.js with the file for the last change that worked, press Play, and go on from there: <a class="guide-link" href="guide/state-0.js">as pasted</a>, <a class="guide-link" href="guide/state-1.js">after 1</a>, <a class="guide-link" href="guide/state-2.js">after 2</a>, <a class="guide-link" href="guide/state-3.js">after 3</a>, <a class="guide-link" href="guide/state-4.js">after 4</a>, <a class="guide-link" href="guide/state-5.js">after 5</a>.</td></tr>
             <tr><td data-label="Slip">A browser window narrower than about 1,400 px</td><td data-label="What happens">In the editor's default layout the right edge of the canvas is cut off, for example in a 1,280 px window.</td><td data-label="How to recover">Make the window wider: about 1,400 px or more.</td></tr>
           </tbody>
         </table>
@@ -173,30 +140,24 @@ everyday loss 11.51 -> 0.54  (chance per word 0.00% -> 58%)
         <li>Open the <a class="guide-link" href="https://editor.p5js.org/">p5 web editor</a> and start a new sketch (File &gt; New).</li>
         <li>Click into sketch.js, select all of it and delete it. Paste <a class="guide-link" href="#guide-sketch">the sketch</a>, then press Play.</li>
         <li>Use a browser window about 1,400 px wide or more. The canvas is 680 px wide, and in the editor's default layout a 1,280 px window cuts off its right edge.</li>
-        <li>When you type <code>(</code>, <code>[</code> or <code>{</code>, the editor adds the closing bracket by itself. Type <code>)</code> or <code>]</code> anyway: it steps over the one already there. A <code>}</code> the editor has added sits on its own line below; don't type it again, because a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>.</li>
+        <li>When you type <code>{</code>, the editor adds the closing <code>}</code> by itself, and Enter moves it down a line. Don't type it again: a second <code>}</code> gives <code>SyntaxError: Unexpected token '}'</code>. When you type <code>(</code>, the editor adds <code>)</code>; type <code>)</code> anyway, and it steps over the one already there.</li>
       </ol>
 
       <h3 class="guide-h3 font-serif">What was checked, and what was not</h3>
       <ul class="guide-list">
 <!-- guide:checked -->
         <li>The two p5 versions are 2.3.4, what a new sketch in the p5 web editor loads, and 2.4.0.</li>
-        <li>The hill outlines are drawn with short straight line pieces, because in headless Chrome p5.js 2.3.4 drew no point past x 256.</li>
-        <li>The two PyTorch files were run as the PyTorch section shows, with PyTorch 2.15.0 and Python 3.14.10 on a CPU.</li>
-        <li>This site's tests replay the five changes and the extra: each <em>Before</em> occurs exactly once in the state before it, and replacing it with <em>After</em> gives the next state file exactly. Every code block in this guide is filled in from those files when the site is built.</li>
+        <li>This site's tests replay the five changes: each <em>Before</em> occurs exactly once in the state before it, and replacing it with <em>After</em> gives the next state file exactly. Every code block in this guide is filled in from those files when the site is built.</li>
 <!-- guide:unchecked -->
       </ul>
 
       <h3 class="guide-h3 font-serif">What this is not</h3>
       <ul class="guide-list">
-        <li>Not a model that never forgets. The two ways found here keep the old dots only by re-reading them, which means keeping them (change 3), or by sharing nothing, which turns the curve into a table that cannot guess between dots (change 5).</li>
-        <li>Not a neural network. It is eight weights, one hill each, trained by gradient descent; eight_weights.py trains the same eight in PyTorch.</li>
-        <li>Not PyTorch in the browser. PyTorch does not run inside the p5 web editor: the two PyTorch files run in a terminal, beside the sketch.</li>
-        <li>Not about large models. The sketch has eight weights and the PyTorch transformer about eighteen thousand; nothing here speaks to large models.</li>
+        <li>Not a neural network, and no weights are trained. The table of which word follows which is filled by counting.</li>
+        <li>Not understanding. <code>words:</code> is a count of the entries in one table, and the if-line compares that count with 10, a number written into the code.</li>
+        <li>Not a score. Amber only means that both columns show the same word.</li>
+        <li>Not a finding about anything bigger than this sketch. The numbers come from runs of this one sketch.</li>
       </ul>
-      <p>Forgetting an old lesson while learning a new one is known in machine learning as catastrophic interference. The classic paper: <!-- guide:upstream -->. Its text was not read for this guide.</p>
-
-      <h3 id="guide-show" class="guide-h3 font-serif">In class, in order</h3>
-<!-- guide:show -->
 
       <h3 class="guide-h3 font-serif">One thing to say</h3>
 <!-- guide:say -->
@@ -204,14 +165,13 @@ everyday loss 11.51 -> 0.54  (chance per word 0.00% -> 58%)
       <h3 class="guide-h3 font-serif">Before class</h3>
       <ul class="guide-list">
         <li>Rehearse all five changes by hand in the p5 web editor, on the laptop you will present from. The typing check used a window 1,440 by 900; in another size, lines may wrap at other places and the editor's own <code>}</code> may sit below the visible code.</li>
-        <li>After Play, wait until the curve passes through the four white dots before you click. After change 3, give it several seconds to settle.</li>
         <li>Keep this page open in another tab, so you can paste a state file if a change goes wrong.</li>
-        <li>If you will show the PyTorch files, run each once on that laptop before class: the first run fetches PyTorch, which needs the internet.</li>
+        <li>From change 2 on, wait until the machine column holds six words before you click.</li>
         <li>Write your AI citation before class.</li>
       </ul>
 
       <h3 id="guide-cite" class="guide-h3 font-serif">AI citation</h3>
-      <p>Write your AI citation yourself, in your own words: which tools you used and how, as the course AI statement asks. Cover everything they did for you here: the sketch, the five changes and the extra, the two PyTorch files, the runs behind every <em>Measured</em> line and the drafting of this guide. Then say what you did yourself, and be ready to explain why using them did not take away from meeting the learning goals.</p>
+      <p>Write your AI citation yourself, in your own words: which tools you used and how, as the course AI statement asks. Cover everything they did for you here: the sketch, the five changes, the runs behind every <em>Measured</em> line and the drafting of this guide. Then say what you did yourself, and be ready to explain why using them did not take away from meeting the learning goals.</p>
     </section>
 
     <!-- =================================================================== -->
