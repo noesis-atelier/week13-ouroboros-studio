@@ -23,6 +23,8 @@
       <a href="#top" class="brand-link font-serif">Two Ways a Machine Forgets</a>
 
       <nav class="jump-nav font-mono" aria-label="Manifest sections">
+        <a href="#demo" class="text-link ink-gold">Thursday's demo</a>
+        <span class="muted" aria-hidden="true">·</span>
         <a href="#part-language" class="text-link">I · Language</a>
         <span class="muted" aria-hidden="true">·</span>
         <a href="#part-world" class="text-link">II · World</a>
@@ -41,14 +43,15 @@
     </div>
   </header>
 
-  <main class="shell page-main no-print">
+  <main class="shell page-main">
     <!-- 2. Serene Opening Epigraph -->
-    <section class="epigraph" aria-labelledby="hero-heading">
+    <section class="epigraph no-print" aria-labelledby="hero-heading">
       <p class="eyebrow font-mono muted">NYU ITP ICM · Week 13 Final · Two Real Pretrained PyTorch Micro-Models</p>
       <h1 id="hero-heading" class="hero-title font-serif">Two Ways a Machine Forgets</h1>
       <p class="hero-thesis font-serif">
         A speaking machine forgets by repeating its own words until rare ideas starve. A silent world model forgets by collapsing the whole room into one dead dot so its predictions never miss. Both run live below on real PyTorch weights trained from scratch — and both stay lucid for the same reason: <em>protecting variance, surprise, and human presence.</em>
       </p>
+      <p class="font-mono"><a href="#demo" class="text-link ink-gold">Thursday's demo: five edits ↓</a></p>
 
       <figure class="epigraph-plate">
         <div class="plate-frame">
@@ -80,7 +83,7 @@
     <!-- =================================================================== -->
     <!-- PART I: THE SPEAKING MACHINE (OUROBOROS-NANO REAL PYTORCH WEIGHTS)  -->
     <!-- =================================================================== -->
-    <section id="part-language" class="folio-part" aria-labelledby="part1-heading">
+    <section id="part-language" class="folio-part no-print" aria-labelledby="part1-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-gold">Part I · Language</span>
@@ -144,7 +147,7 @@
     <!-- =================================================================== -->
     <!-- PART II: THE SILENT WORLD (JEPA-NANO REAL PYTORCH WORLD MODEL)      -->
     <!-- =================================================================== -->
-    <section id="part-world" class="folio-part" aria-labelledby="part2-heading">
+    <section id="part-world" class="folio-part no-print" aria-labelledby="part2-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-teal">Part II · World Model (LeCun JEPA)</span>
@@ -195,9 +198,234 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- THURSDAY'S DEMO: FIVE EDITS (static guide, no script)               -->
+    <!-- =================================================================== -->
+    <section id="demo" class="folio-part guide" aria-labelledby="demo-heading">
+      <div class="part-head">
+        <div class="part-meta font-mono">
+          <span class="ink-gold">Week 13 final · Thursday 10 December 2026, 12:20 PM</span>
+          <span class="muted">ICM · Room 411</span>
+        </div>
+        <h2 id="demo-heading" class="part-title font-serif">Thursday's demo: five edits</h2>
+        <p class="part-question font-serif">
+          Model collapse by hand. In a copy of our class's Markov chain sketch I type five small changes. The chain learns again and again from its own output until its words run out. Then I give it the human text back.
+        </p>
+      </div>
+
+      <p>
+        The class sketch: <a class="guide-link" href="https://editor.p5js.org/icm4.0/sketches/7HnHdJRC-">“2:5 Word Chain - Complete”</a> in the p5 web editor (account icm4.0). Every line quoted below comes from that sketch as it was on 8 December 2026 (95 lines). Line numbers are from that version. The sketch itself is not copied here.
+      </p>
+      <p>
+        My poem: <a class="guide-link" href="ouroboros.txt" download>ouroboros.txt</a> (24 lines, the same lines my Part I model was trained on).
+      </p>
+      <p>
+        How the sketch works: it reads a text and counts which word follows which. To write, it starts from a word and picks the next one at random from the words that followed it in the text. There is no neural network in this sketch. “Training” here means counting.
+      </p>
+
+      <h3 class="guide-h3 font-serif">Before class: setup (not one of the five)</h3>
+      <ol class="guide-list">
+        <li>In the p5 web editor: File &gt; Duplicate the class sketch.</li>
+        <li>Download <a class="guide-link" href="ouroboros.txt" download>ouroboros.txt</a> from this page and upload it into your copy, next to sketch.js.</li>
+        <li>
+          Line 26, so words appear ten times faster:
+          <pre class="guide-code"><code>if(frameCount % 30 == 0) {</code></pre>
+          becomes
+          <pre class="guide-code"><code>if(frameCount % 3 == 0) {</code></pre>
+        </li>
+      </ol>
+      <p class="guide-note">After every edit, press Play again. Log the setup as setup, not as one of the five.</p>
+
+      <article id="step-1" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">1</span> <span class="guide-tag font-mono ink-gold">DATA</span> Feed it my poem</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>sketch.js, line 20, inside <code>setup()</code></dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>await loadStrings('virgeon.txt', process);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>await loadStrings('ouroboros.txt', process);</code></pre></dd>
+          <dt>You should see</dt>
+          <dd>Lines of my poem, mostly in order, with a jump now and then where two lines share a word.</dd>
+          <dt>One run (yours will differ)</dt>
+          <dd>The poem has 248 words, 175 of them different. 138 of those 175 words have only one possible next word, so the chain mostly recites the poem. In 60 words it used 45 different words.</dd>
+          <dt>Notice</dt>
+          <dd>
+            <ul>
+              <li>Where does it jump from one line of the poem to another?</li>
+              <li>Does it ever say something the poem never says?</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+
+      <article id="step-2" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">2</span> <span class="guide-tag font-mono ink-gold">DATA</span> A classmate adds a line</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>ouroboros.txt, after the last line. Ask a classmate to call out one line and type it in.</dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>one honest word from the room can rescue a collapsing dream .</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>one honest word from the room can rescue a collapsing dream .
+<em>(the line your classmate calls out)</em></code></pre></dd>
+          <dt>You should see</dt>
+          <dd>The classmate's words turn up inside the poem's lines.</dd>
+          <dt>One run (yours will differ)</dt>
+          <dd>With an invented test line of 8 words (7 of them new), the chain read 256 words, 182 of them different. A new word first appeared at about word 9.</dd>
+          <dt>Notice</dt>
+          <dd>
+            <ul>
+              <li>How long until the first of the new words appears?</li>
+              <li>Which poem lines does the new line connect to, and through which word?</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+
+      <article id="step-3" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">3</span> <span class="guide-tag font-mono ink-teal">LOGIC</span> Each key press is one generation</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>The very bottom of sketch.js, after line 95</dd>
+          <dt>Before</dt>
+          <dd>Line 95 is the last line, the closing <code>}</code> of <code>process()</code>. Nothing comes after it yet.</dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>function keyPressed() {
+  words = [];
+  word_chain = {};
+  process([st]);
+  st = '';
+  createP('read ' + words.length + ' words, ' + Object.keys(word_chain).length + ' different');
+}</code></pre>
+          The <code>createP(…)</code> line is one line: if it wraps on your screen, type it without a line break.</dd>
+          <dt>You should see</dt>
+          <dd>Each key press is one “generation”: the chain forgets everything, learns again only from what it just said, and prints how many words it read and how many different words it now knows. The number of different words can never go up, because a word it did not say cannot be learned again.</dd>
+          <dt>One run (yours will differ)</dt>
+          <dd>A key press every 250 words, ten times: 118, 95, 65, 49, 40, 40, 40, 40, 40, 38 different words. 6 of the classmate's 7 new words were still known after the tenth press.</dd>
+          <dt>Notice</dt>
+          <dd>
+            <ul>
+              <li>Which words disappear first?</li>
+              <li>What happens to your classmate's words?</li>
+              <li>When does the number stop falling?</li>
+            </ul>
+          </dd>
+        </dl>
+        <p class="guide-note">Click the preview once, or key presses will not register. Wait until words have appeared before the first press: a press before any word relearns from nothing and then prints “undefined” forever. Wait about 250 words between presses (about 12.5 seconds at 60 frames per second). A shorter generation makes the first drop plain arithmetic: 60 words cannot contain 182 different ones.</p>
+      </article>
+
+      <article id="step-4" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">4</span> <span class="guide-tag font-mono ink-gold">DATA</span> Keep the human text</h3>
+        <p>Three small edits change what it learns from.</p>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>a. Under line 16</dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>let current_word;</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>let current_word;
+let human;</code></pre></dd>
+          <dt>Where</dt>
+          <dd>b. Line 20 becomes two lines</dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>await loadStrings('ouroboros.txt', process);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>human = await loadStrings('ouroboros.txt');
+process(human);</code></pre></dd>
+          <dt>Where</dt>
+          <dd>c. Inside <code>keyPressed()</code></dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>process([st]);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>process(human.concat([st]));</code></pre></dd>
+          <dt>You should see</dt>
+          <dd>The number of different words stays the same on every press. This is guaranteed by construction: the full human text is read again every time, so the count cannot fall below the human text's own count.</dd>
+          <dt>One run (yours will differ)</dt>
+          <dd>182 different words on all ten presses, reading 506 to 515 words each time.</dd>
+          <dt>Notice</dt>
+          <dd>
+            <ul>
+              <li>Does the text still change from one press to the next?</li>
+              <li>What does keeping the human text cost, and what does it protect?</li>
+            </ul>
+          </dd>
+        </dl>
+        <p class="guide-note">These edits add two lines, so after step 4 every original line below line 16 sits two lines lower.</p>
+      </article>
+
+      <article id="step-5" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">5</span> <span class="guide-tag font-mono ink-teal">LOGIC</span> Always take the first next word</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Line 30 of the class sketch (line 32 after step 4), inside <code>draw()</code></dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>let next_word = random(next_possible_words);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>let next_word = next_possible_words[0];</code></pre></dd>
+          <dt>You should see</dt>
+          <dd>The printed count does not change, but the paragraph falls into a short loop.</dd>
+          <dt>One run (yours will differ)</dt>
+          <dd>On top of step 4, six presses: the count said 182 every time, but each 250-word paragraph used only 8 to 17 different words, looping on “verbalizable thoughts form a workspace of quiet glass”. It knows 182 words and says 8.</dd>
+          <dt>Notice</dt>
+          <dd>
+            <ul>
+              <li>How many different words can you count in one paragraph?</li>
+              <li>Where does the loop start?</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+
+      <article id="spare" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">+</span> <span class="guide-tag font-mono ink-teal">LOGIC</span> Spare change, if one fails</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Line 79 of the class sketch (line 81 after step 4), inside <code>process()</code></dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>if(word in word_chain) word_chain[word].push(next_word);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>if(word in word_chain) { if(!word_chain[word].includes(next_word)) word_chain[word].push(next_word); }</code></pre>
+          This is one line: if it wraps on your screen, type it without a line break.</dd>
+          <dt>You should see</dt>
+          <dd>Each next word is stored once, so how often a pair of words occurred stops mattering.</dd>
+          <dt>One run (yours will differ)</dt>
+          <dd>On top of step 3 only, a press every 250 words: 119, 108, 86, 70, 70, 67, 65, 65, 60, 60 different words. Only 1 of the classmate's 7 new words survived the first press.</dd>
+          <dt>Notice</dt>
+          <dd>
+            <ul>
+              <li>Does the text sound more or less like the poem?</li>
+              <li>Do the counts fall faster or slower than in step 3?</li>
+            </ul>
+          </dd>
+        </dl>
+      </article>
+
+      <h3 class="guide-h3 font-serif">What this is not</h3>
+      <ul class="guide-list">
+        <li>Not a neural network. “Training” here means counting which word follows which.</li>
+        <li>Not proof about large models. The rescue in step 4 is perfect by construction. Published work on real models (Gerstgrasser et al., 2024) found that keeping real data alongside generated data avoids collapse.</li>
+        <li>Not the same as the other “collapse” on this page. Model collapse, as in the New York Times piece from class, is a model retrained on its own output, generation after generation. The collapse in Part II is a model that gives nearly the same summary for every input, inside one training run. They share a symptom, not a cause.</li>
+        <li>Not a measurement. Every number above is from a single run. Yours will differ.</li>
+      </ul>
+      <p>
+        Yann LeCun argues that predicting the next word, which is all this chain does, is the wrong long-term target, and proposes predicting a summary of what comes next instead; I don't test that here.
+      </p>
+
+      <h3 class="guide-h3 font-serif">Before-class checklist</h3>
+      <ul class="guide-list">
+        <li>Duplicate the sketch, upload ouroboros.txt, make the setup change, press Play: words appear.</li>
+        <li>Rehearse all five on the laptop you will use, and time 250 words. At 60 frames per second they take about 12.5 seconds; a slower laptop takes longer.</li>
+        <li>Plan for about five minutes; the time per student is not known. If time is short, press the key three or four times instead of ten, and skip the spare.</li>
+        <li>Paper and pen. The notes must be handwritten: your own observations, and why each change is interesting to you.</li>
+        <li>Change log: check the Week 13 sheet's columns. The Week 9 and 11 sheets used URL | Code change | Output change; Week 13 is not checked.</li>
+        <li>Cite any AI help in your own words: the source, how you used it, and why it did not take the place of your own learning.</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- PART III: ONE CALM COMPARISON + PYTORCH PROOF + DEC 10 CLASS KIT    -->
     <!-- =================================================================== -->
-    <section id="part-kit" class="folio-part" aria-labelledby="part3-heading">
+    <section id="part-kit" class="folio-part no-print" aria-labelledby="part3-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-gold">Part III · Synthesis &amp; Thursday Dec 10 Class Kit</span>
