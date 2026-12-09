@@ -23,7 +23,7 @@ const STILL_ALT = [
   "After change 5 and two clicks: words: 27, a denser web of lines, and the machine column showing single letters and one blank row.",
 ];
 
-const MARKERS = ["intro", "sketch", "glance", "changes", "slips", "say"];
+const MARKERS = ["intro", "sketch", "glance", "total", "changes", "slips", "say"];
 
 function escapeHtml(text) {
   return String(text)
@@ -119,7 +119,8 @@ function renderBlocks({ topic, states }) {
       (c) =>
         `<tr><td data-label="#" class="font-mono"><a class="guide-link" href="#change-${c.n}">${c.n}</a></td>` +
         `<td data-label="Kind">${kindTag(c.kind)}</td>` +
-        `<td data-label="Change">${prose(shortTitle(c))}</td></tr>`
+        `<td data-label="Change">${prose(shortTitle(c))}</td>` +
+        `<td data-label="To type" class="tabular-nums">${c.typed_characters} characters</td></tr>`
     )
     .join("\n");
 
@@ -128,10 +129,11 @@ function renderBlocks({ topic, states }) {
       const span = changedSpan(c.before, c.after);
       const from = `${GUIDE_DIR}/topic.json#changes/${c.n}`;
       const typed = c.after.slice(span.new[0], span.new[1]);
+      const keys = `${c.typed_characters} characters`;
       const howTo = [
         span.old[1] > span.old[0]
-          ? "Delete the struck-out text in Before and type the highlighted text in its place."
-          : "Type only the highlighted part.",
+          ? `Delete the struck-out text in Before and type the highlighted text in its place: ${keys}.`
+          : `Type only the highlighted part: ${keys}, counting each Enter but not the spaces at the start of a line.`,
         /\{\n/.test(typed)
           ? "When you press Enter after <code>{</code>, the editor adds the closing <code>}</code> by itself: don't type it again."
           : "",
@@ -164,7 +166,9 @@ function renderBlocks({ topic, states }) {
 
   const say = `<blockquote class="guide-say font-serif"><p>${prose(topic.say)}</p></blockquote>`;
 
-  return { intro, sketch, glance, changes: steps, slips, say };
+  const total = `<p class="guide-caption">${topic.total_typed_characters} characters to type in all. Each count is the keys you press: it counts Enter, not the spaces at the start of a line and not a closing <code>}</code> the editor adds by itself.</p>`;
+
+  return { intro, sketch, glance, total, changes: steps, slips, say };
 }
 
 // Replace each <!-- guide:NAME --> marker in the page with its block. A missing or repeated marker stops the build.

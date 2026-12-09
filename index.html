@@ -110,12 +110,13 @@
       <p>Each change is one replacement in the sketch. <em>Before</em> is the exact text it replaces and <em>After</em> is the text that takes its place. The new part is highlighted; the rest is there to help you find the spot. Make the changes in order, and press Play after each one. The spaces at the start of a line only line the code up: the sketch runs the same without them.</p>
       <div class="guide-table-wrap">
         <table class="guide-table guide-glance">
-          <thead><tr><th>#</th><th>Kind</th><th>Change</th></tr></thead>
+          <thead><tr><th>#</th><th>Kind</th><th>Change</th><th>To type</th></tr></thead>
           <tbody>
 <!-- guide:glance -->
           </tbody>
         </table>
       </div>
+<!-- guide:total -->
       <p class="guide-caption">In this guide, DATA means the change swaps which text the sketch uses, and LOGIC means it adds code that does something new.</p>
 
 <!-- guide:changes -->
@@ -144,9 +145,9 @@
 
       <h3 class="guide-h3 font-serif">What was checked, and what was not</h3>
       <ul class="guide-list">
-        <li>All six states, from the sketch as pasted to the sketch after change 5, run as plain sketches on p5.js 2.3.4 (what a new sketch in the p5 web editor loads) and on p5.js 2.4.0, with no error and nothing printed.</li>
-        <li>The sketch as pasted and the sketch after all five changes were pasted into the real p5 web editor and played: both ran with an empty console.</li>
-        <li>The five changes were typed key by key in the real editor in an earlier, plainer form of this sketch (two lines of words, no ring). This form, with the ring, has not been typed there yet.</li>
+        <li>This form of the sketch computes exactly what the form before it computed, frame for frame, in 6 seeded runs with three clicks, on p5.js 2.3.4 (what a new sketch in the p5 web editor loads) and on p5.js 2.4.0. The form before it drew the same picture but had no <code>learn()</code>: its <code>setup()</code> and its change 2 each wrote out the learning loop, so change 2 typed a nine-line function.</li>
+        <li>In that form before it, all six states ran as plain sketches on both versions with no error and nothing printed. Its sketch as pasted and its sketch after all five changes were pasted into the real p5 web editor and played: both ran with an empty console.</li>
+        <li>The five changes were typed key by key in the real editor in an earlier, plainer form of this sketch (two lines of words, no ring). This form has not been typed there yet.</li>
         <li>Not checked: a physical keyboard and mouse, the laptop you present from, and the projector.</li>
         <li>This site's tests replay the five changes: each <em>Before</em> occurs exactly once in the state before it, and replacing it with <em>After</em> gives the next state file exactly. Every code block in this guide is filled in from those files when the site is built.</li>
       </ul>

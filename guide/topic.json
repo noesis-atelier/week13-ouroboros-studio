@@ -2,7 +2,7 @@
  "key": "checks-itself",
  "name": "Checks itself, then gets fooled",
  "title": "Can it check itself, and be fooled?",
- "direction": "A model that improves itself, read from the inside. At this size: a table that relearns from its own words, and one count of itself that I can check.",
+ "direction": "A model that improves itself, read from the inside. At this size: a table that learns from its own words with the same `learn()` it used on the poem, and one count of itself that I can check.",
  "story": "The machine relearns only from the six words it just said, so its ring of words empties and its own count falls from 30 to 4 or 5. An if-line re-reads the poem when the count is under 10. Pointed at the wrong text, the same check passes at 27 while the machine only spells letters.",
  "say": "My sketch counts one thing about its own table, and an if-line I wrote acts on that count. When I give it the poem as letters, the count passes my check while the machine only spells letters, so a good number is not the same as a program understanding itself.",
  "base": {
@@ -16,7 +16,7 @@
    "kind": "LOGIC",
    "name": "It counts its table",
    "title": "1. It counts its own table",
-   "where": "A new line 78 at the end of `draw()`, under the last `for` line.",
+   "where": "A new line 85 at the end of `draw()`, under the last `for` line.",
    "before": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n}\n",
    "after": "  for (let i = 0; i < lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
    "typed_characters": 54,
@@ -29,20 +29,20 @@
    "kind": "LOGIC",
    "name": "It relearns from itself",
    "title": "2. It relearns from what it just said",
-   "where": "After the closing brace of `draw()`: one blank line, then `mousePressed()` from line 81. The editor adds each closing `}` by itself.",
+   "where": "After the closing brace of `draw()`: one blank line, then three lines from line 88. The editor adds the closing `}` by itself.",
    "before": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n",
-   "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  chain = {};\n  for (let i = 0; i < t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n",
-   "typed_characters": 174,
+   "after": "  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n",
+   "typed_characters": 52,
    "caption": "Wait until the machine column holds six words, then click the sketch. The ring empties to four or five dots, the count drops, and the machine circles among what it just said.",
-   "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 39 still falls back on the poem. Tested by an AI assistant.",
-   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column. No weights are trained. A click before the column has a word gives `words: 0`."
+   "measured": "One click, 20 runs: the count went from 30 to 5 in 15 runs and to 4 in 5. In 16 of 20, poem words came back within 15 seconds, because line 46 still falls back on the poem. Tested by an AI assistant.",
+   "not_claimed": "Relearning here means emptying the table and filling it again from the six words in the machine column, with the same `learn()` that read the poem at the start. No weights are trained. A click before the column has a word gives `words: 0`."
   },
   {
    "n": 3,
    "kind": "DATA",
    "name": "Only its own words",
    "title": "3. It hears only its own words",
-   "where": "Line 39: change the word `words` to `lineB`.",
+   "where": "Line 46: change the word `words` to `lineB`.",
    "before": "cur = random(chain[cur] || words);",
    "after": "cur = random(chain[cur] || lineB);",
    "typed_characters": 5,
@@ -55,7 +55,7 @@
    "kind": "LOGIC",
    "name": "My if-line",
    "title": "4. My if-line sends it back to the poem",
-   "where": "Inside `mousePressed()`: a new line 83, under `let t = lineB;` and above `chain = {};`",
+   "where": "Inside `mousePressed()`: a new line 90, under `let t = lineB;` and above `learn(t);`",
    "before": "  let t = lineB;\n",
    "after": "  let t = lineB;\n  if (Object.keys(chain).length < 10) t = words;\n",
    "typed_characters": 47,
@@ -68,7 +68,7 @@
    "kind": "DATA",
    "name": "The wrong text",
    "title": "5. The check passes, and it is wrong",
-   "where": "Line 83, the if-line: change `words` to `poem`.",
+   "where": "Line 90, the if-line: change `words` to `poem`.",
    "before": "  if (Object.keys(chain).length < 10) t = words;\n",
    "after": "  if (Object.keys(chain).length < 10) t = poem;\n",
    "typed_characters": 4,
@@ -77,10 +77,10 @@
    "not_claimed": "27 is below the poem's 30: almost as high, and well above my 10. They are 27 characters, not words, so the label `words:` is now false on purpose. A space is one of the 27, so some rows stay blank."
   }
  ],
- "total_typed_characters": 284,
+ "total_typed_characters": 162,
  "lines": {
-  "state_0": 78,
-  "state_5": 90,
+  "state_0": 85,
+  "state_5": 92,
   "longest_line": 98
  },
  "real_weights": "None: the table of which word follows which is filled by counting.",
@@ -103,10 +103,10 @@
  ],
  "problems_found": [],
  "not_checked": [
-  "This ring version has not been typed in the p5 web editor; a physical keyboard and mouse, the presenting laptop and the projector."
+  "A physical keyboard and mouse, the presenting laptop and the projector."
  ],
  "suitable": "yes",
- "suitable_why": "The five changes are the ones typed key by key in the real p5 web editor in their earlier, plainer form.",
- "editor": "These five changes were typed key by key in the real p5 web editor by an AI assistant in an earlier, plainer form of this sketch (two lines of words, no ring): all five matched and ran, with an empty console. This ring version has the same logic and ran in headless Chrome on p5.js 2.3.4 and 2.4.0; it has not been typed in the editor yet.",
+ "suitable_why": "Five small changes, 162 typed characters, each one idea: a count, a relearn, only its own words, my if-line, the wrong text.",
+ "editor": "On 9 December the learning loop was moved into one function, `learn()`, so the second change is three short lines instead of nine. The sketch computes the same thing as the form before it, frame for frame, in 6 seeded runs with three clicks on each p5 version. An earlier, plainer form of these five changes was typed key by key in the real p5 web editor: all five matched and ran. Not typed in the p5 web editor yet.",
  "verbatim_output": ""
 }

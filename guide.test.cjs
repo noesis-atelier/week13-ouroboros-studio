@@ -236,3 +236,33 @@ test("F. Numbers the code decides: the counts, the canvas width, the if-line's 1
     mentions(text, `sketch.js · ${lineCount(states[0])} lines`);
   }
 });
+
+test("G. Characters to type: the record's count for each change is the keys it needs, and the page shows the record's counts", () => {
+  // The keys you press: the text a change adds, without the spaces at the start of a line, and without
+  // the closing } (and the line break before it) that the editor adds by itself after { and Enter.
+  let total = 0;
+  for (const c of topic.changes) {
+    const max = Math.min(c.before.length, c.after.length);
+    let start = 0;
+    while (start < max && c.before[start] === c.after[start]) start += 1;
+    let end = 0;
+    while (end < max - start && c.before[c.before.length - 1 - end] === c.after[c.after.length - 1 - end]) end += 1;
+    const added = c.after.slice(start, c.after.length - end);
+    const unindented = added.split("\n").map((line) => line.trimStart()).join("\n");
+    const autoClosed = (unindented.match(/\{\n/g) || []).length;
+    const keys = unindented.length - 2 * autoClosed;
+    assert.equal(c.typed_characters, keys, `change ${c.n}: the record says ${c.typed_characters} characters, the change needs ${keys}`);
+    total += keys;
+  }
+  assert.equal(topic.total_typed_characters, total, "the record's total is not the sum of the five changes");
+
+  for (const [name, guide] of Object.entries(pages)) {
+    const rows = [...guide.matchAll(/<td data-label="To type"[^>]*>([^<]*)<\/td>/g)].map((m) => textOf(m[1]));
+    assert.deepEqual(rows, topic.changes.map((c) => `${c.typed_characters} characters`), `${name}: the at-a-glance counts`);
+    for (const c of topic.changes) {
+      const article = guide.match(new RegExp(`<article id="change-${c.n}"[\\s\\S]*?</article>`))[0];
+      assert.match(flat(textOf(article)), new RegExp(`: ${c.typed_characters} characters[,.]`), `${name}: change ${c.n} does not say how many characters to type`);
+    }
+    assert.ok(flat(textOf(guide)).includes(`${total} characters to type in all`), `${name}: the total`);
+  }
+});

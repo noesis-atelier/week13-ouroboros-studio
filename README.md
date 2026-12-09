@@ -78,7 +78,7 @@ What this shows, and what it does not:
 
 ## Thursday's guide: Checks itself, then gets fooled
 
-The first section of the root page is the guide for the Week 13 final: one short p5.js sketch, pasted into a new sketch in the p5 web editor, and five changes typed by hand, two `DATA` and three `LOGIC`. The sketch counts the entries in its own table, an if-line acts on that count, and the last change shows the count passing the check while the sketch only spells letters. The sketch, its changes, the measurements and the guide were written with AI assistants.
+The first section of the root page is the guide for the Week 13 final: one short p5.js sketch, pasted into a new sketch in the p5 web editor, and five changes typed by hand, two `DATA` and three `LOGIC`, 162 characters in all. The sketch counts the entries in its own table, an if-line acts on that count, and the last change shows the count passing the check while the sketch only spells letters. The sketch, its changes, the measurements and the guide were written with AI assistants.
 
 | File | What it is |
 |---|---|
@@ -89,7 +89,7 @@ The first section of the root page is the guide for the Week 13 final: one short
 
 `npm run build` fills the guide into the page from these files ([`scripts/guide.cjs`](scripts/guide.cjs)): every code block, and every text that comes from the record. The page stays static. It loads no p5.js; the sketch runs in the p5 web editor.
 
-[`guide.test.cjs`](guide.test.cjs) replays the five changes (each `before` occurs exactly once in the state before it, and replacing it with `after` gives the next state file exactly). It also checks that every code block on the built page equals its file, that the highlighted text is the only text a change adds, that at least two changes are `DATA` and two are `LOGIC`, that the line each change names is a line it writes, and that the counts in the record (69 words, 30 different words, 27 different characters) are the ones the poem gives.
+[`guide.test.cjs`](guide.test.cjs) replays the five changes (each `before` occurs exactly once in the state before it, and replacing it with `after` gives the next state file exactly). It also checks that every code block on the built page equals its file, that the highlighted text is the only text a change adds, that at least two changes are `DATA` and two are `LOGIC`, that the line each change names is a line it writes, that the record's character count for each change is the keys it needs, and that the counts in the record (69 words, 30 different words, 27 different characters) are the ones the poem gives.
 
 ## Local Verification & Build
 

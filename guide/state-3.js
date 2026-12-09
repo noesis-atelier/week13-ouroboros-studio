@@ -14,10 +14,17 @@ function setup() {
   createCanvas(680, 360);
   textFont("Courier New");
   words = splitTokens(poem, " ,.'").map((w) => w.toLowerCase());
-  for (let i = 0; i < words.length - 1; i++) {
-    if (!chain[words[i]]) chain[words[i]] = [];
-    chain[words[i]].push(words[i + 1]);
+  learn(words);
+}
+
+// learning: empty the table, then note for every word in t which word came next
+function learn(t) {
+  chain = {};
+  for (let i = 0; i < t.length - 1; i++) {
+    if (!chain[t[i]]) chain[t[i]] = [];
+    chain[t[i]].push(t[i + 1]);
   }
+  cur = t[0];
 }
 
 // each word gets its own place on the ring, the first time it is seen
@@ -80,10 +87,5 @@ function draw() {
 
 function mousePressed() {
   let t = lineB;
-  chain = {};
-  for (let i = 0; i < t.length - 1; i++) {
-    if (!chain[t[i]]) chain[t[i]] = [];
-    chain[t[i]].push(t[i + 1]);
-  }
-  cur = t[0];
+  learn(t);
 }

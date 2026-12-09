@@ -925,6 +925,10 @@ html.light .guide-table th {
   width: 6em;
 }
 
+.guide-glance td:nth-child(4) {
+  width: 9em;
+}
+
 @media (max-width: 639px) {
   .guide-table thead {
     display: none;
