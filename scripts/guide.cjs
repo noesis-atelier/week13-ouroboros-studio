@@ -18,12 +18,12 @@ const STILL_ALT = [
   "The sketch as pasted: a ring of teal dots joined by thin lines, a white circle around one dot and a larger teal dot on another. On the right, two columns of six words, headed the poem and the machine.",
   "After change 1: the same ring and columns, with words: 30 in teal above the columns.",
   "After change 2 and one click: words: 5, and only a few dots and lines left where the ring was.",
-  "After change 3 and one click: words: 5, a few dots and lines, and the machine column repeating bitter.",
+  "After change 3 and two clicks: words: 1. No ring is left, only the white circle and the teal dot, and the machine column shows but six times.",
   "After change 4 and two clicks: the full ring is back, and the count reads words: 30.",
   "After change 5 and two clicks: words: 27, a denser web of lines, and the machine column showing single letters and one blank row.",
 ];
 
-const MARKERS = ["intro", "sketch", "glance", "total", "changes", "slips", "checked", "unchecked", "say"];
+const MARKERS = ["intro", "sketch", "glance", "total", "changes", "slips", "checked", "unchecked", "show", "say"];
 
 function escapeHtml(text) {
   return String(text)
@@ -179,7 +179,10 @@ function renderBlocks({ topic, states }) {
     topic.not_checked.map((item) => `<li>${prose(item)}</li>`).join("") +
     `</ul></li>`;
 
-  return { intro, sketch, glance, total, changes: steps, slips, checked, unchecked, say };
+  // The order in class, as the record gives it.
+  const show = `<ol class="guide-list guide-setup">${topic.run_of_show.map((item) => `<li>${prose(item)}</li>`).join("")}</ol>`;
+
+  return { intro, sketch, glance, total, changes: steps, slips, checked, unchecked, show, say };
 }
 
 // Replace each <!-- guide:NAME --> marker in the page with its block. A missing or repeated marker stops the build.

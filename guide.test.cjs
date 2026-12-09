@@ -125,12 +125,22 @@ test("B2. Every record text the guide shows is in the built page as the record h
   }
   for (const c of topic.changes) texts.push(...(c.steps || []));
   for (const m of topic.mistakes) texts.push(m.slip, m.what_happens, m.recover);
-  texts.push(topic.editor, ...topic.not_checked);
+  texts.push(topic.editor, ...topic.not_checked, ...topic.run_of_show);
   for (const [name, guide] of Object.entries(pages)) {
     const pageText = flat(textOf(guide));
     for (const text of texts) {
       assert.ok(pageText.includes(flat(text.replace(/`/g, ""))), `${name}: the page does not show "${text}"`);
     }
+    // A replay of the word logic is not a run of the sketch, and the page says so wherever the record cites one.
+    if (texts.some((text) => /replay of the word logic/i.test(text))) {
+      assert.ok(pageText.includes("not a run of the sketch in a browser"), `${name}: the record cites a replay of the word logic, and the page does not say what it is`);
+    }
+  }
+  for (const [name, guide] of Object.entries(pages)) {
+    const show = guide.match(/<h3 id="guide-show"[\s\S]*?<ol[^>]*>([\s\S]*?)<\/ol>/);
+    assert.ok(show, `${name}: no In class, in order list`);
+    const items = [...show[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => flat(textOf(m[1])));
+    assert.deepEqual(items, topic.run_of_show.map((item) => flat(item.replace(/`/g, ""))), `${name}: the order in class is not the record's, in its order`);
   }
 });
 
@@ -233,6 +243,9 @@ test("F. Numbers the code decides: the counts, the canvas width, the if-line's 1
   mentions(topic.story, `under ${threshold[1]}`);
   mentions(topic.changes[3].not_claimed, `The ${threshold[1]} is my number`);
 
+  // Line 46, which the record and the page name, is where the machine falls back when its table has no next word.
+  states.forEach((s, n) => assert.match(s.split("\n")[45], /cur = random\(chain\[cur\] \|\| \w+\);/, `line 46 of state-${n}.js is not the fallback line`));
+
   const canvases = states.map((s) => (s.match(/createCanvas\((\d+), (\d+)\)/) || [])[1]);
   assert.equal(new Set(canvases).size, 1, `the states draw on canvases of different widths: ${canvases}`);
   for (const [name, guide] of Object.entries(pages)) {
@@ -270,5 +283,29 @@ test("G. Characters to type: the record's count for each change is the keys it n
       assert.match(flat(textOf(article)), new RegExp(`: ${c.typed_characters} characters[,.]`), `${name}: change ${c.n} does not say how many characters to type`);
     }
     assert.ok(flat(textOf(guide)).includes(`${total} characters to type in all`), `${name}: the total`);
+  }
+});
+
+test("K. guide/topic.json holds only the keys the page and these tests read, at every level", () => {
+  const allowed = {
+    "": ["story", "say", "base", "changes", "total_typed_characters", "mistakes", "not_checked", "editor", "run_of_show"],
+    base: ["caption", "measured", "not_claimed"],
+    "changes[]": ["n", "kind", "title", "where", "before", "after", "typed_characters", "caption", "measured", "not_claimed", "steps"],
+    "mistakes[]": ["slip", "what_happens", "recover"],
+  };
+  const objects = [
+    ["", topic],
+    ["base", topic.base],
+    ...topic.changes.map((c) => ["changes[]", c]),
+    ...topic.mistakes.map((m) => ["mistakes[]", m]),
+  ];
+  for (const [where, object] of objects) {
+    const extra = Object.keys(object).filter((key) => !allowed[where].includes(key));
+    assert.deepEqual(extra, [], `guide/topic.json${where ? ` ${where}` : ""} holds keys nothing reads`);
+    const missing = allowed[where].filter((key) => key !== "steps" && !(key in object));
+    assert.deepEqual(missing, [], `guide/topic.json${where ? ` ${where}` : ""} lacks keys the page reads`);
+  }
+  for (const value of [...topic.changes.map((c) => c.steps).filter(Boolean), topic.not_checked, topic.run_of_show]) {
+    assert.ok(Array.isArray(value) && value.every((item) => typeof item === "string"), "steps, not_checked and run_of_show must be lists of text");
   }
 });

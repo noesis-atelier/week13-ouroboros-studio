@@ -84,12 +84,12 @@ The first section of the root page is the guide for the Week 13 final: one short
 |---|---|
 | [`guide/state-0.js`](guide/state-0.js) | The sketch to paste |
 | `guide/state-1.js` to [`guide/state-5.js`](guide/state-5.js) | The sketch after each change |
-| [`guide/topic.json`](guide/topic.json) | The record: for each change its kind, where to make it, the exact `before` and `after` text, what you see, what was measured and what is not claimed |
+| [`guide/topic.json`](guide/topic.json) | The record: for each change its kind, where to make it, the exact `before` and `after` text, what you see, what was measured and what is not claimed; the likely slips, what was and was not checked, and the order in class. It keeps only the keys the page and the tests read |
 | `images/checks-itself-state-0.png` to [`images/checks-itself-state-5.png`](images/checks-itself-state-5.png) | One still per state |
 
 `npm run build` fills the guide into the page from these files ([`scripts/guide.cjs`](scripts/guide.cjs)): every code block, and every text that comes from the record. The page stays static. It loads no p5.js; the sketch runs in the p5 web editor.
 
-[`guide.test.cjs`](guide.test.cjs) replays the five changes (each `before` occurs exactly once in the state before it, and replacing it with `after` gives the next state file exactly). It also checks that every code block on the built page equals its file, that the highlighted text is the only text a change adds, that at least two changes are `DATA` and two are `LOGIC`, that the line each change names is a line it writes, that the record's character count for each change is the keys it needs, and that the counts in the record (69 words, 30 different words, 27 different characters) are the ones the poem gives.
+[`guide.test.cjs`](guide.test.cjs) replays the five changes (each `before` occurs exactly once in the state before it, and replacing it with `after` gives the next state file exactly). It also checks that every code block on the built page equals its file, that the highlighted text is the only text a change adds, that at least two changes are `DATA` and two are `LOGIC`, that the line each change names is a line it writes, that the record's character count for each change is the keys it needs, and that the counts in the record (69 words, 30 different words, 27 different characters) are the ones the poem gives. It also checks that `guide/topic.json` holds no key that nothing reads, and that the page says a replay of the word logic is not a run of the sketch in a browser.
 
 ## Local Verification & Build
 
