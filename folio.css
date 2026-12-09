@@ -521,7 +521,218 @@ html.light .code-editor {
 }
 
 /* =========================================================================
- * 4. Part III: Plain-English Comparison, PyTorch Proof & Thursday Class Kit
+ * 4. Thursday's Demo Guide (static; projector, phone and paper)
+ * ========================================================================= */
+.guide {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.guide p,
+.guide-list {
+  max-width: 68ch;
+}
+
+.guide-h3 {
+  margin: 34px 0 10px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.guide-num {
+  display: inline-block;
+  min-width: 1.5em;
+}
+
+.guide-tag {
+  margin-right: 6px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.guide-list li {
+  margin-bottom: 8px;
+}
+
+.guide-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--primary, #d8a35a);
+  text-underline-offset: 3px;
+}
+
+.guide-step {
+  margin-top: 30px;
+  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+}
+
+html.light .guide-step {
+  border-top-color: var(--border, rgba(28, 26, 23, 0.15));
+}
+
+.guide-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px 20px;
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .guide-facts {
+    grid-template-columns: 11.5em minmax(0, 1fr);
+  }
+}
+
+.guide-facts dt {
+  padding-top: 6px;
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #96938c);
+}
+
+html.light .guide-facts dt {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.guide-facts dd {
+  min-width: 0;
+  margin: 0 0 12px;
+}
+
+.guide-facts ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.guide code {
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+}
+
+.guide :not(pre) > code {
+  font-size: 0.88em;
+}
+
+.guide-code {
+  margin: 4px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border, rgba(234, 230, 223, 0.16));
+  border-radius: 3px;
+  background-color: color-mix(in srgb, var(--foreground, #eae6df) 4%, var(--background, #0e0f12));
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* A wrapped part of a long line starts 4 characters in, so it never looks like a new line. */
+  text-indent: 4ch hanging each-line;
+}
+
+html.light .guide-code {
+  border-color: var(--border, rgba(28, 26, 23, 0.18));
+  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 4%, var(--background, #f6f2e8));
+}
+
+.guide-code em {
+  font-family: Baskerville, Charter, Georgia, serif;
+}
+
+.guide-facts dd > p {
+  margin: 0 0 6px;
+}
+
+.guide-setup {
+  max-width: none;
+  padding-left: 1.4em;
+}
+
+.guide-setup > li {
+  margin-bottom: 18px;
+}
+
+.guide-caption {
+  font-size: 14px;
+  color: var(--muted-foreground, #96938c);
+}
+
+html.light .guide-caption {
+  color: var(--muted-foreground, #5c5850);
+}
+
+.guide-table-wrap {
+  overflow-x: auto;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.guide-table th,
+.guide-table td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+html.light .guide-table th,
+html.light .guide-table td {
+  border-bottom-color: var(--border, rgba(28, 26, 23, 0.15));
+}
+
+.guide-table th {
+  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground, #96938c);
+}
+
+.guide-table td:first-child {
+  width: 9em;
+}
+
+.guide-table td:last-child {
+  width: 20%;
+}
+
+@media (max-width: 639px) {
+  .guide-table thead {
+    display: none;
+  }
+
+  .guide-table tr,
+  .guide-table td {
+    display: block;
+    width: auto !important;
+  }
+
+  .guide-table td {
+    padding: 4px 0;
+    border-bottom: 0;
+  }
+
+  .guide-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.14));
+  }
+
+  .guide-table td::before {
+    content: attr(data-label) ": ";
+    font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted-foreground, #96938c);
+  }
+}
+
+/* =========================================================================
+ * 5. Part III: Plain-English Comparison, PyTorch Proof & Thursday Class Kit
  * ========================================================================= */
 .compare-table, .kit-table {
   width: 100%;
@@ -760,5 +971,49 @@ html.light .toast {
     font-family: Baskerville, Georgia, serif;
     font-size: 8.5pt;
     font-style: italic;
+  }
+
+  /* Thursday's demo guide on paper: black on white, code wraps, URLs shown */
+  .guide {
+    padding: 0;
+    border: 0;
+    font-size: 11pt;
+  }
+
+  .guide,
+  .guide .part-question,
+  .guide .muted,
+  .guide .ink-gold,
+  .guide .ink-teal,
+  .guide-facts dt,
+  .guide-caption,
+  .guide-table th {
+    color: #111111 !important;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    border-bottom-color: #bbbbbb;
+  }
+
+  .guide-code {
+    border-color: #888888;
+    background: #ffffff;
+    font-size: 10pt;
+  }
+
+  .guide-step {
+    border-top-color: #bbbbbb;
+    break-inside: avoid;
+  }
+
+  .guide-h3 {
+    break-after: avoid;
+  }
+
+  .guide-link[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-family: "Courier New", monospace;
+    font-size: 9pt;
   }
 }

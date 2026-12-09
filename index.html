@@ -23,6 +23,8 @@
       <a href="#top" class="brand-link font-serif">Two Ways a Machine Forgets</a>
 
       <nav class="jump-nav font-mono" aria-label="Manifest sections">
+        <a href="#demo" class="text-link ink-gold">Thursday's demo</a>
+        <span class="muted" aria-hidden="true">·</span>
         <a href="#part-language" class="text-link">I · Language</a>
         <span class="muted" aria-hidden="true">·</span>
         <a href="#part-world" class="text-link">II · World</a>
@@ -41,14 +43,15 @@
     </div>
   </header>
 
-  <main class="shell page-main no-print">
+  <main class="shell page-main">
     <!-- 2. Serene Opening Epigraph -->
-    <section class="epigraph" aria-labelledby="hero-heading">
+    <section class="epigraph no-print" aria-labelledby="hero-heading">
       <p class="eyebrow font-mono muted">NYU ITP ICM · Week 13 Final · Two Real Pretrained PyTorch Micro-Models</p>
       <h1 id="hero-heading" class="hero-title font-serif">Two Ways a Machine Forgets</h1>
       <p class="hero-thesis font-serif">
         A speaking machine forgets by repeating its own words until rare ideas starve. A silent world model forgets by collapsing the whole room into one dead dot so its predictions never miss. Both run live below on real PyTorch weights trained from scratch — and both stay lucid for the same reason: <em>protecting variance, surprise, and human presence.</em>
       </p>
+      <p class="font-mono"><a href="#demo" class="text-link ink-gold">Thursday's demo: five edits ↓</a></p>
 
       <figure class="epigraph-plate">
         <div class="plate-frame">
@@ -80,7 +83,7 @@
     <!-- =================================================================== -->
     <!-- PART I: THE SPEAKING MACHINE (OUROBOROS-NANO REAL PYTORCH WEIGHTS)  -->
     <!-- =================================================================== -->
-    <section id="part-language" class="folio-part" aria-labelledby="part1-heading">
+    <section id="part-language" class="folio-part no-print" aria-labelledby="part1-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-gold">Part I · Language</span>
@@ -144,7 +147,7 @@
     <!-- =================================================================== -->
     <!-- PART II: THE SILENT WORLD (JEPA-NANO REAL PYTORCH WORLD MODEL)      -->
     <!-- =================================================================== -->
-    <section id="part-world" class="folio-part" aria-labelledby="part2-heading">
+    <section id="part-world" class="folio-part no-print" aria-labelledby="part2-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-teal">Part II · World Model (LeCun JEPA)</span>
@@ -195,9 +198,216 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- THURSDAY'S DEMO: FIVE EDITS (static guide, no script)               -->
+    <!-- =================================================================== -->
+    <section id="demo" class="folio-part guide" aria-labelledby="demo-heading">
+      <div class="part-head">
+        <div class="part-meta font-mono">
+          <span class="ink-gold">Thursday's demo: five edits · Week 13 final</span>
+          <span class="muted">Thursday 10 December 2026 · 12:20 PM · Room 411</span>
+        </div>
+        <h2 id="demo-heading" class="part-title font-serif">Eat Your Own Words: model collapse by hand in the class word chain</h2>
+        <p class="part-question font-serif">Using your poem, you make the class word chain relearn only from what it just said, one key press per generation: 'model collapse' by hand.</p>
+      </div>
+
+      <p>The class sketch: <a class="guide-link" href="https://editor.p5js.org/icm4.0/sketches/7HnHdJRC-">“2:5 Word Chain - Complete”</a> in the p5 web editor (user icm4.0). The lines quoted below are the single lines being changed, from that sketch as it was on 2026-12-08 (95 lines). The sketch itself is not copied here.</p>
+
+      <h3 class="guide-h3 font-serif">Setup <span class="guide-tag font-mono muted">not one of the five</span></h3>
+      <ol class="guide-list guide-setup">
+        <li>
+        <dl class="guide-facts">
+          <dt>Do</dt>
+          <dd>In the p5 web editor, open the class sketch from this week's class resources. Then choose File &gt; Duplicate.</dd>
+          <dt>Exactly</dt>
+          <dd>File &gt; Duplicate on the class sketch '2:5 Word Chain - Complete' (user icm4.0, sketch id 7HnHdJRC-)</dd>
+          <dt>Why</dt>
+          <dd>You edit your own copy. The class sketch stays as it was.</dd>
+        </dl>
+        </li>
+        <li>
+        <dl class="guide-facts">
+          <dt>Do</dt>
+          <dd>Make a plain-text file named ouroboros.txt and upload it into the sketch. The upload menu was not checked, so find it during rehearsal. This page has the file ready to download: <a class="guide-link" href="ouroboros.txt" download>ouroboros.txt</a>.</dd>
+          <dt>Exactly</dt>
+          <dd>ouroboros.txt: only the words of your 24 poem lines (they are in the training script in your repo), one poem line per line, without the script's quote marks, brackets or code</dd>
+          <dt>Why</dt>
+          <dd>Step 1 loads this file by name, so the name must match exactly. The sketch's cleanup (line 52) does not remove quote marks or square brackets, so leftovers from the script would stick to words.</dd>
+        </dl>
+        </li>
+        <li>
+        <dl class="guide-facts">
+          <dt>Do</dt>
+          <dd>Speed up the words. Write it in your change log as setup, not as one of the five changes.</dd>
+          <dt>Exactly</dt>
+          <dd>Line 26:<pre class="guide-code"><code>if(frameCount % 30 == 0) {</code></pre>→<pre class="guide-code"><code>if(frameCount % 3 == 0) {</code></pre></dd>
+          <dt>Why</dt>
+          <dd>Words appear ten times faster. At 60 frames per second, 250 words take about 12.5 seconds. Your laptop's speed is unknown, so time it in rehearsal.</dd>
+        </dl>
+        </li>
+      </ol>
+
+      <article id="step-1" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">1</span> <span class="guide-tag font-mono ink-gold">DATA</span> Feed my poem</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Line 20 of sketch.js</dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>await loadStrings('virgeon.txt', process);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>await loadStrings('ouroboros.txt', process);</code></pre></dd>
+          <dt>You should see</dt>
+          <dd>Press play. The paragraph now uses words from your poem instead of the class text. Long stretches come out in the same order you wrote them. No numbers show on the page yet.</dd>
+          <dt>One measured run (yours will differ)</dt>
+          <dd>'The test' in this guide means a script, run by an AI assistant, that ran each step in headless Chrome on 2026-12-08 and read the numbers from inside the sketch. It did not run inside the p5 web editor. Class text: 452 words, 171 different. Your poem: 248 words, 175 different. 138 of those 175 words have only one possible next word. In one 60-word run, the class text used 43 different words and the poem used 45. Those 60-word numbers depend on p5's <code>random()</code> and will differ on your run. The word totals depend only on the file.</dd>
+          <dt>Honest note</dt>
+          <dd>Same logic, different data. With this poem the chain mostly recites, because most of its words have only one possible next word. That comes from your text, not from anything clever in the code.</dd>
+          <dt>Notice</dt>
+          <dd><ul class="guide-questions"><li>Which of your lines come out whole?</li><li>Where does it jump from one of your lines to another, and on which word?</li></ul></dd>
+          <dt>If it goes wrong</dt>
+          <dd>If nothing appears, or the console shows an error, check the file name. It must be exactly ouroboros.txt, with the same spelling and capitals as the uploaded file. Check that the file is in the sketch's file list. Then press play again.</dd>
+        </dl>
+      </article>
+
+      <article id="step-2" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">2</span> <span class="guide-tag font-mono ink-gold">DATA</span> Add classmate's line</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>The text file (ouroboros.txt)</dd>
+          <dt>Before</dt>
+          <dd>ouroboros.txt holds the 24 lines of your poem.</dd>
+          <dt>After</dt>
+          <dd>Click ouroboros.txt in the sketch's file list. Click at the end of the last line and press Enter. Type the line your classmate calls out. Press play.</dd>
+          <dt>You should see</dt>
+          <dd>Most of the time the paragraph looks like step 1. At some point the classmate's words may show up inside your poem, in lowercase. In a short run they may not show up at all.</dd>
+          <dt>One measured run (yours will differ)</dt>
+          <dd>The test used a made-up classmate line with seven words that are not in the poem. The chain then had 256 words and 182 different words, up from 175 (read from inside the sketch; the page shows no number until step 3). In one 600-word run it used 169 different words, and a classmate word first showed up around word 9. In two other runs that started from the same text, it was around word 47 and around word 104. Your classmate's line is different, so your numbers will be too.</dd>
+          <dt>Honest note</dt>
+          <dd>The test line was made up. Your classmate's real line was never checked. The number of different words the chain knows goes up only by the words that are new to your poem, after lowercasing and removing punctuation. You will see that number from step 3 on. When the line shows up depends on p5's <code>random()</code>.</dd>
+          <dt>Notice</dt>
+          <dd><ul class="guide-questions"><li>How long before any of the classmate's words appear?</li><li>Where does the classmate's line connect to your poem?</li><li>Do their words come as a block or get mixed into yours?</li></ul></dd>
+          <dt>If it goes wrong</dt>
+          <dd>If nothing changes, press play again. The sketch reads the file only when it starts. If nobody calls out a line, use your backup line and say it is yours. Type the line as plain words with single spaces. Capitals are fine: line 54 makes every word lowercase. Line 52 removes <code>- _ : ; . , ! ? ( )</code>, but apostrophes, quote marks and long dashes stay attached to the word. Don't type a dash or dots standing alone between spaces. The cleanup (lines 49–61) then skips the word after it, and in step 4 the number can go up by one. (From reading the code, not tested.)</dd>
+        </dl>
+      </article>
+
+      <article id="step-3" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">3</span> <span class="guide-tag font-mono ink-teal">LOGIC</span> Relearn from itself</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Bottom of sketch.js. Step 2 left ouroboros.txt open, so first click sketch.js in the file list. Click after the very last <code>}</code> (line 95) and press Enter.</dd>
+          <dt>Before</dt>
+          <dd>Nothing after line 95. The file ends with the closing <code>}</code> of <code>function process(lines)</code>.</dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>function keyPressed() {
+  words = [];
+  word_chain = {};
+  process([st]);
+  st = '';
+  createP('read ' + words.length + ' words, ' + Object.keys(word_chain).length + ' different');
+}</code></pre><p class="guide-caption">The <code>createP(…)</code> line is one line: if it wraps on a narrow screen, type it without a line break.</p></dd>
+          <dt>You should see</dt>
+          <dd>Press play. Wait about 250 words (about 12.5 seconds at 60 frames per second; use the time you measured in rehearsal). Click the preview once. Tap a key once. The paragraph starts over, and a new line appears under it: 'read N words, M different'. N is how many words it just said. M is how many different words it knows now. Wait about 250 more words before the next press. Each press adds another line.</dd>
+          <dt>One measured run (yours will differ)</dt>
+          <dd>The test pressed a key every 250 words or so. One run printed 132, 99, 79, 71, 67, 65, 37, 37, 37, 37 different words. Another printed 118, 95, 65, 49, 40, 40, 40, 40, 40, 38. Both started from 182. In the second run, 6 of the 7 words from the made-up test line were still known after ten generations. These are single runs. Yours will differ.</dd>
+          <dt>Honest note</dt>
+          <dd>Each key press is one generation. The chain forgets everything and relearns only from the paragraph it just said. That is the setup of the NYT model-collapse piece: a model retrained on its own output. Here it is small enough to do by hand, with a table of which word follows which, not a neural network. The count can never go up: a word it did not say cannot be relearned. If you press after only 60 words, the first drop is just arithmetic: 60 words can't hold 182 different words. With about 250 words per press, the paragraph is long enough that it could hold every word the chain knows, so the drop isn't forced by a short paragraph. Whether the classmate's words survive is luck. An earlier simulation, not in p5, ran five times and lost all seven test-line words by generation ten every time. Its settings are not in the test log.</dd>
+          <dt>Notice</dt>
+          <dd><ul class="guide-questions"><li>Which words disappear first?</li><li>After how many presses does the number stop changing, if it stops at all?</li><li>Is any of your classmate's line still there after a few presses?</li></ul></dd>
+          <dt>If it goes wrong</dt>
+          <dd>If keys do nothing, click the preview pane once. If they still do nothing, check that <code>function keyPressed()</code> starts after the last <code>}</code> of process, not inside it. If you see 'undefined' over and over, or a count line says 'read 0 words', a press came before any new word appeared: right after play, or right after the last press. A quick second press also leaves the count stuck very low, because it relearns from only the few words said since. Tap the key; don't hold it (whether p5 ignores a held key was not checked). Then press play, wait for words, click the preview, and press a key. (All of this comes from reading the code, not from a test run.) If the console shows an error, compare every bracket and quote with the code above, and watch for brackets or quotes that appear twice (UNVERIFIED whether the p5 editor adds them by itself). If you can't see the count line, scroll down in the preview, because the lines are added below the paragraph.</dd>
+        </dl>
+      </article>
+
+      <article id="step-4" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">4</span> <span class="guide-tag font-mono ink-gold">DATA</span> Keep the human text</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Three places in sketch.js, done from the bottom up: <code>keyPressed</code>, then line 20, then under line 16.</dd>
+          <dt>Before</dt>
+          <dd><p>In <code>keyPressed</code>:</p><pre class="guide-code"><code>process([st]);</code></pre><p>Line 20:</p><pre class="guide-code"><code>await loadStrings('ouroboros.txt', process);</code></pre><p>Line 16:</p><pre class="guide-code"><code>let current_word;</code></pre></dd>
+          <dt>After</dt>
+          <dd><p>(a) In <code>keyPressed</code>:</p><pre class="guide-code"><code>process(human.concat([st]));</code></pre><p>(b) Line 20 becomes two lines:</p><pre class="guide-code"><code>human = await loadStrings('ouroboros.txt');
+process(human);</code></pre><p>(c) Click at the end of line 16 (<code>let current_word;</code>), press Enter, and type:</p><pre class="guide-code"><code>let human;</code></pre><p>Going from the bottom up keeps the line numbers right. After all three, the loadStrings line is line 21 and <code>process(human);</code> is line 22.</p></dd>
+          <dt>You should see</dt>
+          <dd>Click back into the code before you type. Then press play. Wait for words. Click the preview. Press a key a few times. The 'different' number comes out the same on every line. The 'read' number is your whole text (256 words in the test) plus the words said since the last press.</dd>
+          <dt>One measured run (yours will differ)</dt>
+          <dd>The test pressed about every 250 words. All ten lines said 182 different, with 'read' between 506 and 515 words. The paragraph used 106 to 132 different words per generation. All 7 words from the made-up test line stayed. Your number won't be 182 unless your classmate's line adds exactly seven new words, and the other numbers will differ. On your laptop too, the number should stay the same on every line, as long as the classmate's line was typed as plain words (see step 2). The code makes sure of that.</dd>
+          <dt>Honest note</dt>
+          <dd>This is a code edit. It is logged as DATA because it changes what the chain relearns from: your full text every time, plus what it just said. If someone calls it logic, step 2 is still a plain data change, so you still have both kinds. The steady number comes from how the code is written. Your text is read again each generation, so the count can't fall below your text's own count. It is a guarantee, not a discovery. Only if asked: a 2024 paper by Gerstgrasser and others found that, for real models, accumulating real data alongside generated data avoids collapse. Step 4 keeps your text plus only the latest paragraph, and this sketch does not test real models. If you haven't read the paper, say so, and say where you heard of it.</dd>
+          <dt>Notice</dt>
+          <dd><ul class="guide-questions"><li>How does the paragraph sound compared with the last few presses of step 3?</li><li>What does the number tell you about the paragraph?</li><li>Does your classmate's line still come back?</li></ul></dd>
+          <dt>If it goes wrong</dt>
+          <dd>If letters don't appear when you type but new count lines do, the preview still has focus: click into the code (from reading the code, not tested). If the console says a word 'is not defined', look for a spelling difference in that word. human must be spelled the same in all four places it appears: <code>let human;</code>, the loadStrings line, <code>process(human);</code>, and <code>keyPressed</code>. (The exact error text was not tested.) The loadStrings line (now line 21) must read exactly <code>human = await loadStrings('ouroboros.txt');</code> with <code>process(human);</code> on line 22. If the number still falls, <code>keyPressed</code> still says <code>process([st]);</code>.</dd>
+        </dl>
+      </article>
+
+      <article id="step-5" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">5</span> <span class="guide-tag font-mono ink-teal">LOGIC</span> Always first word</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Line 30 in the class sketch. After step 4 it is two lines lower (line 32), so find it by its text.</dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>let next_word = random(next_possible_words);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>let next_word = next_possible_words[0];</code></pre></dd>
+          <dt>You should see</dt>
+          <dd>Press play. The paragraph soon starts repeating a short phrase. Wait for words, click the preview, press a key. The count line shows the same 'different' number as in step 4. It does not drop.</dd>
+          <dt>One measured run (yours will differ)</dt>
+          <dd>On top of step 4, every printed line said 182 different, with 'read' between 507 and 515 words. The paragraph used only 10, 16, 8, 8, 17, 8 and 8 different words per 250 and looped on 'verbalizable thoughts form a workspace of quiet glass'. The chain still had 182 words stored and said 8. For comparison, step 5 on top of step 3 only (no human text kept) fell 182 → 23 → 8 in two generations. With only step 5 (no step 3 or 4, test line included), a 60-word run used 18 different words. Step 1's 60-word run, with <code>random()</code> and no classmate line, used 45. Single runs. Your loop may be a different phrase, and your numbers will differ.</dd>
+          <dt>Honest note</dt>
+          <dd>Step 4 holds the number up because of how the code is written, so step 5 can't make it fall. The printed number counts words stored in the chain, not words said. <code>[0]</code> means it always takes the first word in its list of next words, instead of a random one. Only the starting word is still picked at random (line 92 in the class sketch). The contrast between number and paragraph only appears with step 4 still in place. Without step 4, the number falls too.</dd>
+          <dt>Notice</dt>
+          <dd><ul class="guide-questions"><li>Count by hand: how many different words are in the loop?</li><li>Where in your poem does the loop come from?</li><li>What does the printed number measure? Does the paragraph agree with it?</li></ul></dd>
+          <dt>If it goes wrong</dt>
+          <dd>If the number falls fast (like 182 → 23 → 8), step 4 is not in place, so check its three edits. If you get an error, check the square brackets in <code>[0]</code> and the spelling of <code>next_possible_words</code>. If the paragraph never starts repeating a short phrase, you probably edited a different line. Search for <code>random(next_possible_words)</code>.</dd>
+        </dl>
+      </article>
+
+      <article id="spare" class="guide-step">
+        <h3 class="guide-h3 font-serif"><span class="guide-num font-mono">+</span> <span class="guide-tag font-mono ink-teal">LOGIC</span> Spare change</h3>
+        <dl class="guide-facts">
+          <dt>Where</dt>
+          <dd>Line 79 in the class sketch (two lines lower after step 4; find it by its text)</dd>
+          <dt>Before</dt>
+          <dd><pre class="guide-code"><code>if(word in word_chain) word_chain[word].push(next_word);</code></pre></dd>
+          <dt>After</dt>
+          <dd><pre class="guide-code"><code>if(word in word_chain) { if(!word_chain[word].includes(next_word)) word_chain[word].push(next_word); }</code></pre><p class="guide-caption">One line: if it wraps on a narrow screen, type it without a line break.</p></dd>
+          <dt>What changes</dt>
+          <dd>Each next word is stored only once, so how often one word followed another no longer matters. Use it if one of the five fails. It was checked only on top of step 3. One run printed 119, 108, 86, 70, 70, 67, 65, 65, 60, 60. Only 1 of the 7 test-line words survived the first press. It was not run on top of step 4 or step 5 (UNVERIFIED).</dd>
+        </dl>
+      </article>
+
+      <h3 class="guide-h3 font-serif">What this is not</h3>
+      <ul class="guide-list"><li>Not a neural network. 'Training' here means counting which word follows which.</li><li>Not proof about real AI models. These are single runs of a table of which word follows which, and your numbers will differ.</li><li>Not a discovery in step 4. Keeping the human text holds the count up because of how the code is written.</li><li>Not every 'collapse' in AI news. This one is a model retrained on its own output across generations. LeCun's 'collapse' (a model that gives nearly the same summary for every input, during one training run) shares a symptom with it, not a cause.</li><li>Not your PyTorch transformer or your JEPA-style model. Those are background.</li></ul>
+      <p>My chain is the simplest next-word predictor. Yann LeCun argues that predicting the next word is the wrong long-term target and proposes predicting a summary of what comes next instead. I don't test that here.</p>
+
+      <h3 class="guide-h3 font-serif">Before-class checklist</h3>
+      <ul class="guide-list"><li>Do the three setup actions and press play once. The class text should appear, fast. Your poem appears only after step 1.</li><li>After duplicating, check that lines 20, 26 and 30 match the text in this guide. The class sketch was read on 2026-12-08 and could change. If they differ, find each line by its text.</li><li>After setup, use File &gt; Duplicate on your setup copy and rehearse in that second copy. Keep the first copy with only the setup done, so all five changes are typed in class.</li><li>Rehearse all five changes by hand on the laptop you will present from. The test ran the sketch files in headless Chrome, not inside the p5 web editor, so check every editor step yourself (duplicate, upload, editing ouroboros.txt, clicking the preview). Time 250 words there; the test browser ran at about half the 60 frames per second speed. Write your own minute marks.</li><li>Wifi fallback: the sketch needs the internet (the online p5 editor, and the p5 library also loads from the internet). Screen-record one full rehearsal run, keep it on the laptop, and have a phone hotspot ready if you can.</li><li>In class: after every play, wait for words, then click the preview pane once before pressing any key. Before typing the next change, click back into the code. If letters don't appear but new count lines do, the preview still has focus (from reading the code, not tested).</li><li>Remember that lines move down two after step 4. Find step 5 by its text: <code>random(next_possible_words)</code>.</li><li>Ask a classmate before class to be ready to call out one short line for step 2, and keep a backup line of your own.</li><li>Handwritten notes, including the code for each change and your own reason why each change is interesting.</li><li>Change-log rows ready with your sketch URL copied, and your AI citation written in your own words.</li></ul>
+
+      <h3 class="guide-h3 font-serif">Change log rows</h3>
+      <p>Columns follow the Week 9 and Week 11 sheets. The Week 13 sheet may differ (UNVERIFIED).</p>
+      <div class="guide-table-wrap"><table class="guide-table">
+        <thead><tr><th>URL</th><th>Code change</th><th>Output change</th></tr></thead>
+        <tbody>
+          <tr><td data-label="URL">(your sketch URL)</td><td data-label="Code change">Setup (not one of the five): duplicated class sketch 7HnHdJRC-; uploaded ouroboros.txt (my poem, 24 lines); line 26 <code>if(frameCount % 30 == 0) {</code> → <code>if(frameCount % 3 == 0) {</code></td><td data-label="Output change"></td></tr>
+          <tr><td data-label="URL">(your sketch URL)</td><td data-label="Code change">1. DATA: line 20 <code>await loadStrings('virgeon.txt', process);</code> → <code>await loadStrings('ouroboros.txt', process);</code></td><td data-label="Output change"></td></tr>
+          <tr><td data-label="URL">(your sketch URL)</td><td data-label="Code change">2. DATA: typed a classmate's line as a new last line of ouroboros.txt</td><td data-label="Output change"></td></tr>
+          <tr><td data-label="URL">(your sketch URL)</td><td data-label="Code change">3. LOGIC: added <code>function keyPressed() {...}</code> at the bottom of sketch.js, containing <code>words = [];</code> <code>word_chain = {};</code> <code>process([st]);</code> <code>st = '';</code> <code>createP('read ' + words.length + ' words, ' + Object.keys(word_chain).length + ' different');</code></td><td data-label="Output change"></td></tr>
+          <tr><td data-label="URL">(your sketch URL)</td><td data-label="Code change">4. DATA (code edit that changes what it relearns from): in keyPressed <code>process([st]);</code> → <code>process(human.concat([st]));</code>; line 20 → <code>human = await loadStrings('ouroboros.txt');</code> and <code>process(human);</code>; added <code>let human;</code> under line 16</td><td data-label="Output change"></td></tr>
+          <tr><td data-label="URL">(your sketch URL)</td><td data-label="Code change">5. LOGIC: <code>let next_word = random(next_possible_words);</code> → <code>let next_word = next_possible_words[0];</code></td><td data-label="Output change"></td></tr>
+        </tbody>
+      </table></div>
+      <p>Fill 'Output change' with what you saw in class, not the test numbers in this guide. If you quote a test number aloud, say it came from the 2026-12-08 test. Better: use your own rehearsal numbers from your handwritten notes.</p>
+      <p>Optional, if the sheet has it: Seconds | Observation (yours to fill).</p>
+
+      <h3 class="guide-h3 font-serif">AI citation</h3>
+      <p>Write your AI citation yourself, in your own words: which tool, and how you used it, as the course AI statement asks. Cover everything it did for you, for example the topic, the proposed edits, the browser test and any drafting of this guide, and say what you did yourself. Be ready to explain why using it did not take away from meeting the learning goals.</p>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- PART III: ONE CALM COMPARISON + PYTORCH PROOF + DEC 10 CLASS KIT    -->
     <!-- =================================================================== -->
-    <section id="part-kit" class="folio-part" aria-labelledby="part3-heading">
+    <section id="part-kit" class="folio-part no-print" aria-labelledby="part3-heading">
       <div class="part-head">
         <div class="part-meta font-mono">
           <span class="ink-gold">Part III · Synthesis &amp; Thursday Dec 10 Class Kit</span>
