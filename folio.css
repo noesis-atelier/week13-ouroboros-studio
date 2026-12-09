@@ -1,6 +1,6 @@
 /* Two Ways a Machine Forgets — Unified Root Editorial Manifest CSS
  * Anti-slop Swiss-editorial palette · Zero :root overrides · Zero boot CDNs
- * Zero purple/violet/indigo hexes · >= 12px typographic floor · Clean 3x5 print card
+ * Zero purple/violet/indigo hexes · >= 12px typographic floor · Printable demo guide
  */
 
 *, *::before, *::after {
@@ -199,9 +199,7 @@ html.light .text-btn.ink-ember {
 .text-btn:focus-visible,
 .text-link:focus-visible,
 .whisper-btn:focus-visible,
-.room-input:focus-visible,
-.code-editor:focus-visible,
-.disclosure-summary:focus-visible {
+.room-input:focus-visible {
   outline: 2px solid var(--primary, #d8a35a);
   outline-offset: 2px;
 }
@@ -467,7 +465,7 @@ html.light .whisper-btn {
   gap: 12px;
 }
 
-/* Right Column: Clean Readable ~28-Line Editable Code */
+/* Right Column: What You Are Looking At */
 .code-head {
   display: flex;
   flex-wrap: wrap;
@@ -481,37 +479,6 @@ html.light .whisper-btn {
 
 html.light .code-head {
   border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
-}
-
-.code-btns {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.code-editor {
-  width: 100%;
-  min-height: 290px;
-  margin: 0;
-  padding: 12px 14px;
-  border: 1px solid var(--border, rgba(234, 230, 223, 0.14));
-  border-radius: 3px;
-  background-color: color-mix(in srgb, var(--foreground, #eae6df) 3%, var(--background, #0e0f12));
-  color: var(--foreground, #eae6df);
-  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, Consolas, monospace;
-  font-size: 12.5px;
-  line-height: 1.5;
-  resize: vertical;
-  overflow-x: auto;
-  white-space: pre;
-  tab-size: 2;
-}
-
-html.light .code-editor {
-  border-color: var(--border, rgba(28, 26, 23, 0.16));
-  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 3%, var(--background, #f6f2e8));
-  color: var(--foreground, #1c1a17);
 }
 
 .code-note {
@@ -644,158 +611,6 @@ html.light .guide-code {
   font-size: 15px;
 }
 
-/* =========================================================================
- * 5. Part III: Plain-English Comparison, PyTorch Proof & Thursday Class Kit
- * ========================================================================= */
-.compare-table, .kit-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-.compare-table th,
-.compare-table td,
-.kit-table th,
-.kit-table td {
-  text-align: left;
-  vertical-align: top;
-  padding: 12px 14px 12px 0;
-  border-bottom: 1px solid var(--border, rgba(234, 230, 223, 0.13));
-}
-
-html.light .compare-table th,
-html.light .compare-table td,
-html.light .kit-table th,
-html.light .kit-table td {
-  border-bottom-color: var(--border, rgba(28, 26, 23, 0.14));
-}
-
-.compare-table th,
-.kit-table th {
-  font-family: ui-monospace, "SF Mono", "Courier New", Menlo, monospace;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted-foreground, #96938c);
-  padding-top: 6px;
-}
-
-html.light .compare-table th,
-html.light .kit-table th {
-  color: var(--muted-foreground, #5c5850);
-}
-
-.table-scroll {
-  width: 100%;
-  overflow-x: auto;
-}
-
-.kit-block {
-  margin-top: 34px;
-}
-
-.kit-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 18px;
-  margin-bottom: 10px;
-}
-
-.kit-title {
-  margin: 0;
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.kit-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
-  font-size: 12px;
-}
-
-/* Collapsible Real PyTorch Proof */
-.proof-drawer {
-  margin-top: 30px;
-  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.13));
-  padding-top: 14px;
-}
-
-html.light .proof-drawer {
-  border-top-color: var(--border, rgba(28, 26, 23, 0.14));
-}
-
-.disclosure-summary {
-  cursor: pointer;
-  font-size: 12.5px;
-  color: var(--muted-foreground, #96938c);
-  list-style-position: outside;
-  padding: 4px 0;
-}
-
-html.light .disclosure-summary {
-  color: var(--muted-foreground, #5c5850);
-}
-
-.proof-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
-  margin-top: 14px;
-}
-
-@media (min-width: 820px) {
-  .proof-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px;
-  }
-}
-
-.proof-pre {
-  margin: 6px 0 0;
-  padding: 12px 14px;
-  border: 1px solid var(--border, rgba(234, 230, 223, 0.13));
-  border-radius: 3px;
-  background-color: color-mix(in srgb, var(--foreground, #eae6df) 3%, var(--background, #0e0f12));
-  font-size: 12px;
-  line-height: 1.5;
-  overflow-x: auto;
-  white-space: pre;
-}
-
-html.light .proof-pre {
-  border-color: var(--border, rgba(28, 26, 23, 0.15));
-  background-color: color-mix(in srgb, var(--foreground, #1c1a17) 3%, var(--background, #f6f2e8));
-}
-
-/* Footer */
-.folio-footer {
-  border-top: 1px solid var(--border, rgba(234, 230, 223, 0.12));
-  padding-top: 18px;
-  margin-top: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 18px;
-  font-size: 12px;
-}
-
-html.light .folio-footer {
-  border-top-color: var(--border, rgba(28, 26, 23, 0.13));
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
 /* Toast */
 .toast {
   position: fixed;
@@ -821,18 +636,9 @@ html.light .toast {
 }
 
 /* =========================================================================
- * 5. Printable 3x5 Index Card (Hidden on Screen, Isolated in @media print)
+ * 5. Print: only the demo guide, black on white
  * ========================================================================= */
-.print-card {
-  display: none;
-}
-
 @media print {
-  @page {
-    size: 5in 3in;
-    margin: 0.22in;
-  }
-
   html, body {
     background: #ffffff !important;
     color: #111111 !important;
@@ -842,48 +648,6 @@ html.light .toast {
 
   .no-print {
     display: none !important;
-  }
-
-  .print-card {
-    display: block !important;
-    border: 1px solid #222222;
-    padding: 10px 12px;
-    color: #111111;
-    background: #ffffff;
-  }
-
-  .print-card h2 {
-    margin: 0 0 4px;
-    font-family: Baskerville, Georgia, serif;
-    font-size: 12.5pt;
-    font-weight: 600;
-  }
-
-  .print-card .print-sub {
-    margin: 0 0 7px;
-    font-family: "Courier New", monospace;
-    font-size: 8.5pt;
-    color: #444444;
-  }
-
-  .print-card ol {
-    margin: 0 0 7px;
-    padding-left: 16px;
-    font-family: "Courier New", monospace;
-    font-size: 8.5pt;
-  }
-
-  .print-card li {
-    margin-bottom: 3px;
-  }
-
-  .print-card .print-foot {
-    margin: 0;
-    padding-top: 5px;
-    border-top: 1px solid #cccccc;
-    font-family: Baskerville, Georgia, serif;
-    font-size: 8.5pt;
-    font-style: italic;
   }
 
   /* Thursday's demo guide on paper: black on white, code wraps, URLs shown */

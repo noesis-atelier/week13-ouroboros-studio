@@ -28,8 +28,6 @@
         <a href="#part-language" class="text-link">I · Language</a>
         <span class="muted" aria-hidden="true">·</span>
         <a href="#part-world" class="text-link">II · World</a>
-        <span class="muted" aria-hidden="true">·</span>
-        <a href="#part-kit" class="text-link">III · Class Kit</a>
       </nav>
 
       <div class="topbar-actions font-mono">
@@ -38,7 +36,6 @@
           <span id="sound-label">Sound: Off</span>
         </button>
         <button id="btn-theme" type="button" class="text-btn" title="Switch Obsidian Dark and Warm Paper">Dark</button>
-        <a href="lab.html" class="text-link ink-gold">5-Species Lab →</a>
       </div>
     </div>
   </header>
@@ -51,7 +48,13 @@
       <p class="hero-thesis font-serif">
         A speaking machine forgets by repeating its own words until rare ideas starve. A silent world model forgets by collapsing the whole room into one dead dot so its predictions never miss. Both run live below on real PyTorch weights trained from scratch — and both stay lucid for the same reason: <em>protecting variance, surprise, and human presence.</em>
       </p>
-      <p class="font-mono"><a href="#demo" class="text-link ink-gold">Thursday's demo: five edits ↓</a></p>
+      <nav class="jump-nav font-mono" aria-label="On this page">
+        <a href="#demo" class="text-link ink-gold">Thursday's demo: five edits</a>
+        <span class="muted" aria-hidden="true">·</span>
+        <a href="#part-language" class="text-link">Part I · Language</a>
+        <span class="muted" aria-hidden="true">·</span>
+        <a href="#part-world" class="text-link">Part II · World</a>
+      </nav>
 
       <figure class="epigraph-plate">
         <div class="plate-frame">
@@ -123,19 +126,12 @@
           </div>
         </div>
 
-        <!-- Right (~44%): Clean Readable ~28-Line Editable Code -->
+        <!-- Right (~44%): What you are looking at -->
         <div class="code-col">
           <div class="code-head font-mono">
             <span class="muted">ouroboros_nano.js · real Transformer</span>
-            <div class="code-btns">
-              <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
-              <button id="btn-lang-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
-              <button id="btn-lang-copy" type="button" class="text-btn">Copy p5.js</button>
-            </div>
+            <button id="btn-lang-try" type="button" class="text-btn ink-teal">Try Rescue</button>
           </div>
-
-          <label for="code-lang" class="sr-only">Editable Part I Ouroboros-Nano parameters and logic</label>
-          <textarea id="code-lang" rows="19" wrap="off" spellcheck="false" class="code-editor"></textarea>
 
           <p id="lang-note" class="code-note font-mono muted">
             Stay silent in <strong class="ink-ember">collapse</strong> and watch real PyTorch weights slide from 100% to 5% vocab as rare teal words fall to ash. Type any word into the room, or set <span class="ink-teal">lineage = "rescued"</span> (62% vocab, 27× more rare tail).
@@ -176,19 +172,12 @@
           </div>
         </div>
 
-        <!-- Right (~44%): Clean Readable ~28-Line Editable Code -->
+        <!-- Right (~44%): What you are looking at -->
         <div class="code-col">
           <div class="code-head font-mono">
             <span class="muted">jepa_nano.js · real PyTorch JEPA</span>
-            <div class="code-btns">
-              <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
-              <button id="btn-world-apply" type="button" class="text-btn ink-gold">Apply ⌘↵</button>
-              <button id="btn-world-copy" type="button" class="text-btn">Copy p5.js</button>
-            </div>
+            <button id="btn-world-try" type="button" class="text-btn ink-teal">Try Unfold (H=8)</button>
           </div>
-
-          <label for="code-world" class="sr-only">Editable Part II JEPA-Nano parameters and logic</label>
-          <textarea id="code-world" rows="19" wrap="off" spellcheck="false" class="code-editor"></textarea>
 
           <p id="world-note" class="code-note font-mono muted">
             With <strong class="ink-ember">guard = 0</strong>, prediction MSE drops to <span class="tabular-nums">0.00002</span> — yet the entire world collapses to one blind ember dot (<span class="tabular-nums">R² 1.2%</span>). Flip <span class="ink-teal">guard = 1</span> (VICReg) to unfold a <span class="tabular-nums">99.9%</span>-faithful teal geometry that filters <span class="tabular-nums">86.7%</span> of random leaf noise and dreams <span class="ink-gold">horizon</span> steps ahead.
@@ -421,178 +410,7 @@ process(human);</code></pre></dd>
         <li>Cite any AI help in your own words: the source, how you used it, and why it did not take the place of your own learning.</li>
       </ul>
     </section>
-
-    <!-- =================================================================== -->
-    <!-- PART III: ONE CALM COMPARISON + PYTORCH PROOF + DEC 10 CLASS KIT    -->
-    <!-- =================================================================== -->
-    <section id="part-kit" class="folio-part no-print" aria-labelledby="part3-heading">
-      <div class="part-head">
-        <div class="part-meta font-mono">
-          <span class="ink-gold">Part III · Synthesis &amp; Thursday Dec 10 Class Kit</span>
-          <span class="muted">Mimi Yin Section 07 · Thinking vs. Feeling to Understand</span>
-        </div>
-        <h2 id="part3-heading" class="part-title font-serif">One Principle Across Two Architectures</h2>
-        <p class="part-question font-serif">
-          Both language models and world models die the moment they optimize for effortless self-agreement. Keeping a machine alive means refusing to let it erase variance.
-        </p>
-      </div>
-
-      <div class="table-scroll">
-        <table class="compare-table">
-          <thead>
-            <tr>
-              <th>Lens</th>
-              <th>Part I · Speaking Machine (LLM)</th>
-              <th>Part II · Silent World (LeCun JEPA)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">What it predicts</th>
-              <td>Next token in a poetic ribbon (<span class="font-mono tabular-nums">14,448</span> PyTorch weights).</td>
-              <td>Next hidden physical state (<span class="font-mono tabular-nums">644</span> PyTorch weights, zero pixel decoder).</td>
-            </tr>
-            <tr>
-              <th scope="row">How it forgets</th>
-              <td><strong class="ink-ember">Model Collapse</strong> — eats its own speech until <span class="font-mono tabular-nums">5%</span> vocab &amp; <span class="font-mono tabular-nums">2%</span> rare tail remain.</td>
-              <td><strong class="ink-ember">Representation Collapse</strong> — maps every place in the room to 1 dead dot (<span class="font-mono tabular-nums">MSE 0.00002</span>, <span class="font-mono tabular-nums">R² 1.2%</span>).</td>
-            </tr>
-            <tr>
-              <th scope="row">What rescues it</th>
-              <td><strong class="ink-teal">Provenance + Surprise Gate</strong> (<span class="font-mono tabular-nums">62%</span> vocab, <span class="font-mono tabular-nums">27×</span> rare tail) + a live human word.</td>
-              <td><strong class="ink-teal">VICReg Variance Guard</strong> (<span class="font-mono tabular-nums">R² 99.9%</span>, <span class="font-mono tabular-nums">86.7%</span> noise leaves filtered automatically).</td>
-            </tr>
-            <tr>
-              <th scope="row">What you feel</th>
-              <td>A voice shrinking into a flat drone until someone in the room speaks back.</td>
-              <td>A blind ember snapping open into a map that can dream 8 steps ahead of your hand.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Thursday Dec 10 Five Hand-Typed Class Edits -->
-      <div class="kit-block">
-        <div class="kit-head">
-          <h3 class="kit-title font-serif">Five Hand-Typed Class Edits (Mimi's Change-Log)</h3>
-          <div class="kit-actions font-mono">
-            <button id="btn-copy-tsv" type="button" class="text-btn ink-gold">Copy TSV (Google Sheet)</button>
-            <button id="btn-print-card" type="button" class="text-btn ink-teal">Print 3×5 Card</button>
-            <button id="btn-copy-standalone" type="button" class="text-btn">Copy Standalone sketch.js</button>
-          </div>
-        </div>
-
-        <div class="table-scroll">
-          <table class="kit-table">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Type</th>
-                <th>Small Live Edit</th>
-                <th>What Changes &amp; Why It's Interesting</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="font-mono muted">1</td>
-                <td class="font-mono ink-gold">[DATA]</td>
-                <td class="font-mono">Part I · Type a classmate's word</td>
-                <td>Breaks the G8 echo loop live; golden attention ripple pulls starved weights back toward human richness.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">2</td>
-                <td class="font-mono ink-gold">[DATA]</td>
-                <td class="font-mono">lineage = "collapse" → "rescued"</td>
-                <td>Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27× rare tail) with hands off.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">3</td>
-                <td class="font-mono ink-teal">[LOGIC]</td>
-                <td class="font-mono">ablateSink = 0 → 1</td>
-                <td>Cuts Layer-2 Attention Sink at position 0; arcs scatter off the anchor and live logit entropy jumps immediately.</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">4</td>
-                <td class="font-mono ink-teal">[LOGIC]</td>
-                <td class="font-mono">guard = 0 → 1</td>
-                <td>Replaces collapsed JEPA (MSE 0.00002, R² 1.2%) with VICReg-grounded JEPA (R² 99.9%, 86.7% noise leaves ignored).</td>
-              </tr>
-              <tr>
-                <td class="font-mono muted">5</td>
-                <td class="font-mono ink-teal">[LOGIC]</td>
-                <td class="font-mono">horizon = 5 → 8</td>
-                <td>Rolls the predictor 8 steps ahead in 2-D latent space so golden imagined futures curve ahead of your hand with zero pixel decoding.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Collapsible Real PyTorch Training Proof -->
-      <details class="proof-drawer">
-        <summary class="disclosure-summary font-mono">
-          Reproducible PyTorch Pretraining Proof &amp; Weight Downloads (Seed 2026 · 31/31 Parity Tests)
-        </summary>
-        <div class="proof-grid">
-          <div>
-            <div class="code-head font-mono">
-              <span class="muted">Part I · train/train_ouroboros_nano.py</span>
-              <a href="weights/ouroboros-nano-weights.json" download class="text-link ink-gold">Download JSON (230 KB)</a>
-            </div>
-            <pre class="proof-pre font-mono">uv run --no-project \
-  --index-url https://download.pytorch.org/whl/cpu \
-  --with torch --with numpy \
-  train/train_ouroboros_nano.py
-
-# 2L · 2H · d=24 · 14,448 real weights (Seed 2026)
-# G0 Human Base   : 100% vocab · 100% tail · loss 0.4748
-# G8 Collapse     :   5% vocab ·   2% tail · ‖ΔW‖ 68.18
-# G8 Titans-Rescue:  62% vocab ·  54% tail · ‖ΔW‖ 20.13</pre>
-          </div>
-
-          <div>
-            <div class="code-head font-mono">
-              <span class="muted">Part II · train/train_jepa_nano.py</span>
-              <a href="weights/jepa-nano-weights.json" download class="text-link ink-teal">Download JSON (14 KB)</a>
-            </div>
-            <pre class="proof-pre font-mono">uv run --no-project \
-  --index-url https://download.pytorch.org/whl/cpu \
-  --with torch --with numpy \
-  train/train_jepa_nano.py
-
-# 10-D noisy obs -&gt; 2-D latent + action pred (644 weights)
-# Collapsed (guard=0): MSE 0.000018 · std 0.004 · R²  1.2%
-# Grounded  (guard=1): MSE 0.000342 · std 0.908 · R² 99.9%
-# Automatic noise-leaf filtering: 86.7% · JS parity &lt; 1e-4</pre>
-          </div>
-        </div>
-      </details>
-
-      <footer class="folio-footer font-mono muted">
-        <span>Two Ways a Machine Forgets · NYU ITP ICM Week 13 · Zero Boot CDNs · MIT</span>
-        <span class="footer-links">
-          <a href="lab.html" class="text-link">5-Species Lab</a>
-          <a href="manifest.html" class="text-link">5 Quiet Studies</a>
-          <a href="embodied.html" class="text-link">Embodied Stage</a>
-          <a href="#top" class="text-link">Top ↑</a>
-        </span>
-      </footer>
-    </section>
   </main>
-
-  <!-- Printable 3x5 Index Card (Hidden on Screen, Isolated in @media print) -->
-  <section class="print-card" aria-label="Printable 3 by 5 class presentation note card">
-    <h2>Two Ways a Machine Forgets — Week 13 Demo Card</h2>
-    <p class="print-sub">NYU ITP ICM (Mimi Yin Sec 07) · Real PyTorch: Ouroboros-Nano (14,448w) + JEPA-Nano (644w)</p>
-    <ol>
-      <li><strong>[DATA] Type a classmate's word (Part I):</strong> Breaks G8 echo loop; golden ripple pulls starved Transformer back toward human richness.</li>
-      <li><strong>[DATA] lineage = "collapse" → "rescued":</strong> Swaps 5% collapse weights for 62% Titans-rescued weights (27× rare tail) hands-free.</li>
-      <li><strong>[LOGIC] ablateSink = 0 → 1:</strong> Cuts Layer-2 Attention Sink at pos 0; attention arcs scatter &amp; entropy rises live.</li>
-      <li><strong>[LOGIC] guard = 0 → 1 (Part II JEPA):</strong> Collapsed dot (MSE 0.00002, R² 1.2%) unfolds into 99.9% teal physics map (86.7% noise ignored).</li>
-      <li><strong>[LOGIC] horizon = 5 → 8:</strong> Pure latent dreaming 8 steps ahead of cursor — zero pixel generation.</li>
-    </ol>
-    <p class="print-foot">Core takeaway: Both LLMs and LeCun's World Models collapse when self-agreement erases variance; both survive by protecting surprise &amp; presence.</p>
-  </section>
 
   <div id="toast" role="status" aria-live="polite" class="toast font-mono no-print"></div>
 

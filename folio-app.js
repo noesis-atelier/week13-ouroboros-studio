@@ -70,34 +70,6 @@
     toastTimer = setTimeout(() => { el.style.opacity = "0"; }, 2400);
   }
 
-  function copyText(text, label) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        () => showToast(`Copied ${label}`),
-        () => fallbackCopy(text, label)
-      );
-    } else {
-      fallbackCopy(text, label);
-    }
-  }
-
-  function fallbackCopy(text, label) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.select();
-    try {
-      document.execCommand("copy");
-      showToast(`Copied ${label}`);
-    } catch (_) {
-      showToast(`Unable to copy ${label}`);
-    }
-    document.body.removeChild(ta);
-  }
-
   // =========================================================================
   // 2. OPT-IN WEEK-11 JUST-INTONATION AUDIO (MUTED BY DEFAULT)
   // =========================================================================
@@ -197,49 +169,6 @@
     lastForward: null,
     paused: false,
   };
-
-  function formatLangCode(c) {
-    return [
-      `// Part I — Speaking Machine (14,448 PyTorch weights)`,
-      `let lineage    = "${c.lineage}"; // "collapse" | "rescued"`,
-      `let temp       = ${c.temp.toFixed(2)};       // sampling heat 0.25..1.6`,
-      `let ablateSink = ${c.ablateSink};          // 0 normal, 1 cut sink`,
-      ``,
-      `function stepSpeech(model, context, silenceSec) {`,
-      `  let gen = lineage === "collapse"`,
-      `    ? Math.min(8, Math.floor(silenceSec / 4) * 2) : 8;`,
-      `  let out = model.sampleNext(lineage, gen, context, {`,
-      `    temp: temp, ablateSink: ablateSink === 1`,
-      `  });`,
-      `  drawAttentionArcs(out.attnL1, out.sinkMass);`,
-      `  drawWordRibbon(out.word, out.isTail, out.surprise);`,
-      `  return out;`,
-      `}`,
-      ``,
-      `function onHumanWord(word) {`,
-      `  silenceSec = 0; // room speech breaks the echo loop`,
-      `  context.push(model.encodeWord(word).id);`,
-      `}`,
-    ].join("\n");
-  }
-
-  function parseLangCode(text, fallback) {
-    const next = Object.assign({}, fallback);
-    let parsed = 0;
-    const mLin = text.match(/\blet\s+lineage\s*=\s*["'](collapse|rescued)["']/i);
-    if (mLin) { next.lineage = mLin[1].toLowerCase(); parsed++; }
-    const mTemp = text.match(/\blet\s+temp\s*=\s*(-?\d+(?:\.\d+)?)/);
-    if (mTemp) {
-      next.temp = Math.max(0.25, Math.min(1.6, Math.round(parseFloat(mTemp[1]) * 100) / 100));
-      parsed++;
-    }
-    const mSink = text.match(/\blet\s+ablateSink\s*=\s*(0|1|true|false)/i);
-    if (mSink) {
-      next.ablateSink = mSink[1] === "1" || mSink[1].toLowerCase() === "true" ? 1 : 0;
-      parsed++;
-    }
-    return { cfg: next, parsed };
-  }
 
   function updateLangReadout() {
     const el = document.getElementById("lang-status");
@@ -541,51 +470,6 @@
     lastPhysAt: performance.now(),
     phase: 0,
   };
-
-  function formatWorldCode(c) {
-    return [
-      `// Part II — Silent World Model (644 PyTorch weights)`,
-      `let guard   = ${c.guard}; // 0 = collapse, 1 = VICReg unfold`,
-      `let horizon = ${c.horizon}; // latent dream steps ahead (1..8)`,
-      `let noise   = ${c.noise}; // 1 = 6 twinkling leaves, 0 = calm`,
-      ``,
-      `function stepWorld(jepa, orb, action, leaves) {`,
-      `  let mode = guard === 1 ? "grounded" : "collapsed";`,
-      `  let obs  = [orb.px, orb.py, orb.vx, orb.vy,`,
-      `              ...leaves]; // 10-D noisy sensors`,
-      ``,
-      `  // Encode world without decoding a single pixel`,
-      `  let z     = jepa.encode(mode, obs);`,
-      `  // Dream future trajectory purely in 2-D latent`,
-      `  let dream = jepa.rollout(mode, obs, action, horizon);`,
-      ``,
-      `  drawManifold(jepa.manifoldGrid, mode);`,
-      `  drawDreamArc(z, dream, horizon);`,
-      `  return { z, dream };`,
-      `}`,
-    ].join("\n");
-  }
-
-  function parseWorldCode(text, fallback) {
-    const next = Object.assign({}, fallback);
-    let parsed = 0;
-    const mGuard = text.match(/\blet\s+guard\s*=\s*(0|1|true|false)/i);
-    if (mGuard) {
-      next.guard = mGuard[1] === "1" || mGuard[1].toLowerCase() === "true" ? 1 : 0;
-      parsed++;
-    }
-    const mHor = text.match(/\blet\s+horizon\s*=\s*(-?\d+(?:\.\d+)?)/);
-    if (mHor) {
-      next.horizon = Math.max(1, Math.min(8, Math.round(parseFloat(mHor[1]))));
-      parsed++;
-    }
-    const mNoise = text.match(/\blet\s+noise\s*=\s*(0|1|true|false)/i);
-    if (mNoise) {
-      next.noise = mNoise[1] === "1" || mNoise[1].toLowerCase() === "true" ? 1 : 0;
-      parsed++;
-    }
-    return { cfg: next, parsed };
-  }
 
   function computeGridBounds(grid) {
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -920,67 +804,7 @@
   }
 
   // =========================================================================
-  // 5. STANDALONE P5.JS EXPORT & MIMI'S GOOGLE SHEET TSV
-  // =========================================================================
-  const STANDALONE_P5 = [
-    `// Two Ways a Machine Forgets — NYU ITP ICM Week 13 (p5.js)`,
-    `// Paste into https://editor.p5js.org · Type to rescue speech`,
-    `let lineage = "collapse"; // "collapse" | "rescued"`,
-    `let guard   = 0;          // 0 = JEPA dot, 1 = unfold map`,
-    `let horizon = 5;          // imagined future steps (1..8)`,
-    ``,
-    `let poem = "ancient pond silent water emerald frog leaps " +`,
-    `  "cedar shadow evening mist crimson maple stone path moon";`,
-    `let words = [], chain = {}, line = [], px = 0, py = 0, cur = "ancient";`,
-    ``,
-    `function setup() {`,
-    `  createCanvas(680, 360); textAlign(CENTER, CENTER);`,
-    `  randomSeed(2026); words = splitTokens(poem, " ");`,
-    `  for (let i = 0; i < words.length - 1; i++) {`,
-    `    (chain[words[i]] = chain[words[i]] || []).push(words[i + 1]);`,
-    `  }`,
-    `}`,
-    ``,
-    `function draw() {`,
-    `  background(14, 15, 18);`,
-    `  // Top half: Speaking Machine (Model Collapse vs Rescue)`,
-    `  if (frameCount % 36 === 0) {`,
-    `    cur = lineage === "rescued" ? random(words) : random(chain[cur] || words);`,
-    `    line.push(cur); if (line.length > 5) line.shift();`,
-    `  }`,
-    `  fill(lineage === "rescued" ? "#5fb8a6" : "#d8a35a");`,
-    `  textFont("Baskerville"); textSize(22);`,
-    `  text(line.join("   "), width / 2, 92);`,
-    `  // Bottom half: Silent World (JEPA Collapse vs Dreaming)`,
-    `  let ax = constrain(map(mouseX, 40, width / 2 - 20, -1, 1), -1, 1);`,
-    `  let ay = constrain(map(mouseY, 185, height - 20, -1, 1), -1, 1);`,
-    `  px = constrain(0.92 * px + 0.22 * ax, -1, 1);`,
-    `  py = constrain(0.92 * py + 0.22 * ay, -1, 1);`,
-    `  fill(234, 230, 223); noStroke();`,
-    `  circle(width * 0.25 + px * 95, 265 + py * 60, 11);`,
-    `  let scale = guard ? 1 : 0.03;`,
-    `  let zx = px, zy = py;`,
-    `  for (let h = 0; h <= horizon; h++) {`,
-    `    fill(h === 0 ? (guard ? "#5fb8a6" : "#d96b57") : "#d8a35a");`,
-    `    circle(width * 0.75 + zx * 95 * scale, 265 + zy * 60 * scale, h ? 5 : 11);`,
-    `    zx = constrain(0.92 * zx + 0.22 * ax * pow(0.92, h), -1, 1);`,
-    `    zy = constrain(0.92 * zy + 0.22 * ay * pow(0.92, h), -1, 1);`,
-    `  }`,
-    `}`,
-    `function keyPressed() { if (key === "r") lineage = "rescued"; }`,
-  ].join("\n");
-
-  const CHANGE_LOG_TSV = [
-    ["Edit #", "Type", "Part", "Small Live Change", "What Changed & Why It's Interesting"].join("\t"),
-    ["1", "DATA", "Part I (LLM)", "Type a classmate's word into live stage", "Breaks G8 echo loop in real time; golden attention pulse pulls starved weights back toward human richness."].join("\t"),
-    ["2", "DATA", "Part I (LLM)", 'lineage = "collapse" -> "rescued"', "Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27x rare tail) hands-free."].join("\t"),
-    ["3", "LOGIC", "Part I (LLM)", "ablateSink = 0 -> 1", "Cuts Layer-2 Attention Sink at position 0; attention arcs scatter off the anchor and live logit entropy jumps."].join("\t"),
-    ["4", "LOGIC", "Part II (JEPA)", "guard = 0 -> 1", "Replaces collapsed JEPA (MSE 0.00002, R2 1.2%) with VICReg-grounded JEPA (R2 99.9%, 86.7% noise leaves ignored)."].join("\t"),
-    ["5", "LOGIC", "Part II (JEPA)", "horizon = 5 -> 8", "Extends pure latent imagination 8 steps ahead of cursor without decoding a single pixel."].join("\t"),
-  ].join("\n");
-
-  // =========================================================================
-  // 6. WIRE EVENTS, LOAD REAL WEIGHTS & START 60FPS LOOP
+  // 5. WIRE EVENTS, LOAD REAL WEIGHTS & START 60FPS LOOP
   // =========================================================================
   async function loadWeightsBundle(globalKey, urlPath) {
     if (window[globalKey]) return window[globalKey];
@@ -1029,7 +853,7 @@
       if (document.hidden) silenceAudio();
     });
 
-    // Part I: Room word form, whisper words, transport, code editor
+    // Part I: Room word form, whisper words, transport
     const form = document.getElementById("room-word-form");
     const input = document.getElementById("room-word-input");
     if (form && input) {
@@ -1059,43 +883,8 @@
     if (btnLangReset) {
       btnLangReset.addEventListener("click", () => {
         lang.cfg = { lineage: "collapse", temp: 0.72, ablateSink: 0 };
-        const ed = document.getElementById("code-lang");
-        if (ed) ed.value = formatLangCode(lang.cfg);
         resetLang();
         showToast("Reset Part I to G0 collapse weights");
-      });
-    }
-
-    const codeLang = document.getElementById("code-lang");
-    const applyLangCode = () => {
-      if (!codeLang) return;
-      const { cfg, parsed } = parseLangCode(codeLang.value, lang.cfg);
-      if (parsed === 0) {
-        showToast("Edit lineage, temp, or ablateSink and press Apply");
-        return;
-      }
-      lang.cfg = cfg;
-      lang.activeGen = cfg.lineage === "rescued" ? 8 : Math.min(lang.activeGen, 8);
-      codeLang.value = formatLangCode(lang.cfg);
-      if (lang.engine) {
-        lang.lastForward = lang.engine.forward(lang.cfg.lineage, lang.activeGen, lang.contextIds, {
-          temp: lang.cfg.temp,
-          ablateSink: Boolean(lang.cfg.ablateSink),
-        });
-      }
-      updateLangReadout();
-      playChord(lang.cfg.lineage === "rescued" ? 0.9 : 0.25, true);
-      showToast(`Applied Part I: lineage="${lang.cfg.lineage}", temp=${lang.cfg.temp}, ablateSink=${lang.cfg.ablateSink}`);
-    };
-    const btnLangApply = document.getElementById("btn-lang-apply");
-    if (btnLangApply) btnLangApply.addEventListener("click", applyLangCode);
-    if (codeLang) {
-      codeLang.value = formatLangCode(lang.cfg);
-      codeLang.addEventListener("keydown", (ev) => {
-        if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") {
-          ev.preventDefault();
-          applyLangCode();
-        }
       });
     }
 
@@ -1105,7 +894,6 @@
         const nextLineage = lang.cfg.lineage === "rescued" ? "collapse" : "rescued";
         lang.cfg.lineage = nextLineage;
         lang.activeGen = nextLineage === "rescued" ? 8 : 6;
-        if (codeLang) codeLang.value = formatLangCode(lang.cfg);
         if (lang.engine) {
           lang.lastForward = lang.engine.forward(lang.cfg.lineage, lang.activeGen, lang.contextIds, {
             temp: lang.cfg.temp,
@@ -1117,9 +905,6 @@
         showToast(nextLineage === "rescued" ? "Switched to real Titans-Rescued PyTorch weights (62% vocab)" : "Back to Collapse weights (starves to 5% vocab)");
       });
     }
-
-    const btnLangCopy = document.getElementById("btn-lang-copy");
-    if (btnLangCopy) btnLangCopy.addEventListener("click", () => copyText(STANDALONE_P5, "standalone p5.js sketch"));
 
     // Direct keyboard room typing when not inside input/textarea
     document.addEventListener("keydown", (ev) => {
@@ -1140,7 +925,7 @@
       }
     });
 
-    // Part II: Pointer steering on left half of world canvas + code editor + buttons
+    // Part II: Pointer steering on left half of world canvas + buttons
     const worldCanvas = document.getElementById("world-canvas");
     if (worldCanvas) {
       const updatePointer = (ev) => {
@@ -1165,38 +950,10 @@
       worldCanvas.addEventListener("pointerleave", () => { world.pointerActive = false; });
     }
 
-    const codeWorld = document.getElementById("code-world");
-    const applyWorldCode = () => {
-      if (!codeWorld) return;
-      const { cfg, parsed } = parseWorldCode(codeWorld.value, world.cfg);
-      if (parsed === 0) {
-        showToast("Edit guard, horizon, or noise and press Apply");
-        return;
-      }
-      world.cfg = cfg;
-      world.latTrail = [];
-      codeWorld.value = formatWorldCode(world.cfg);
-      updateWorldReadout();
-      playChord(world.cfg.guard === 1 ? 0.95 : 0.12, true);
-      showToast(`Applied Part II: guard=${world.cfg.guard}, horizon=${world.cfg.horizon}, noise=${world.cfg.noise}`);
-    };
-    const btnWorldApply = document.getElementById("btn-world-apply");
-    if (btnWorldApply) btnWorldApply.addEventListener("click", applyWorldCode);
-    if (codeWorld) {
-      codeWorld.value = formatWorldCode(world.cfg);
-      codeWorld.addEventListener("keydown", (ev) => {
-        if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") {
-          ev.preventDefault();
-          applyWorldCode();
-        }
-      });
-    }
-
     const setWorldMode = (guardVal, horizonVal) => {
       world.cfg.guard = guardVal;
       if (typeof horizonVal === "number") world.cfg.horizon = horizonVal;
       world.latTrail = [];
-      if (codeWorld) codeWorld.value = formatWorldCode(world.cfg);
       updateWorldReadout();
       playChord(guardVal === 1 ? 0.95 : 0.12, true);
     };
@@ -1219,16 +976,6 @@
         }
       });
     }
-    const btnWCopy = document.getElementById("btn-world-copy");
-    if (btnWCopy) btnWCopy.addEventListener("click", () => copyText(STANDALONE_P5, "standalone p5.js sketch"));
-
-    // Part III Class Kit actions
-    const btnTsv = document.getElementById("btn-copy-tsv");
-    if (btnTsv) btnTsv.addEventListener("click", () => copyText(CHANGE_LOG_TSV, "5-edit TSV for Mimi's Google Sheet"));
-    const btnPrint = document.getElementById("btn-print-card");
-    if (btnPrint) btnPrint.addEventListener("click", () => window.print());
-    const btnStandalone = document.getElementById("btn-copy-standalone");
-    if (btnStandalone) btnStandalone.addEventListener("click", () => copyText(STANDALONE_P5, "standalone sketch.js for editor.p5js.org"));
   }
 
   async function boot() {
