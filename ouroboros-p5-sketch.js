@@ -1,9 +1,10 @@
 // Two Ways a Machine Forgets — NYU ITP ICM Week 13 (Pure p5.js)
 // Paste into https://editor.p5js.org and press Play!
-// Press [R] to rescue speech · Move mouse on left to steer JEPA
+// Press [R] to rescue speech · Move mouse on left to steer the orb
+// A drawing of the idea only: it runs neither trained model.
 let lineage = "collapse"; // [DATA]  "collapse" | "rescued"
-let guard   = 0;          // [LOGIC] 0 = JEPA dot, 1 = unfold map
-let horizon = 5;          // [LOGIC] imagined future steps (1..8)
+let guard   = 0;          // [LOGIC] drawing scale: 0 = one dot, 1 = map
+let horizon = 5;          // [LOGIC] steps drawn ahead (1..8)
 
 let poem = "ancient pond silent water emerald frog leaps " +
   "cedar shadow evening mist crimson maple stone path moon";
@@ -31,7 +32,7 @@ function draw() {
   textFont("Baskerville"); textSize(22);
   text(line.join("   "), width / 2, 92);
 
-  // Part II: Silent World (JEPA Collapse vs. Latent Dreaming)
+  // Part II: Silent World (drawing only; guard scales it)
   let ax = constrain(map(mouseX, 40, width / 2 - 20, -1, 1), -1, 1);
   let ay = constrain(map(mouseY, 185, height - 20, -1, 1), -1, 1);
   px = constrain(0.92 * px + 0.22 * ax, -1, 1);

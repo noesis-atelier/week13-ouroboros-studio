@@ -2,7 +2,7 @@
  * folio-app.js — "Two Ways a Machine Forgets" Unified Root Manifest App
  * Runs BOTH real pretrained PyTorch models live in browser at 60fps:
  *   Part I  : Ouroboros-Nano (2L·2H·d=24 Transformer, 14,448 real weights)
- *   Part II : JEPA-Nano (LeCun World Model, 644 real weights, VICReg vs Collapse)
+ *   Part II : JEPA-Nano (a small JEPA-style model, 644 weights, VICReg-style guard vs collapse)
  * Zero external dependencies · Zero eval · Zero Math.random
  * ============================================================================ */
 (function () {
@@ -523,7 +523,7 @@
   }
 
   // =========================================================================
-  // 4. PART II — THE SILENT WORLD (JEPA-NANO REAL PYTORCH WORLD MODEL)
+  // 4. PART II — THE SILENT WORLD (JEPA-NANO, A SMALL JEPA-STYLE MODEL)
   // =========================================================================
   const world = {
     wm: null,
@@ -544,9 +544,9 @@
 
   function formatWorldCode(c) {
     return [
-      `// Part II — Silent World Model (644 PyTorch weights)`,
-      `let guard   = ${c.guard}; // 0 = collapse, 1 = VICReg unfold`,
-      `let horizon = ${c.horizon}; // latent dream steps ahead (1..8)`,
+      `// Part II — a small JEPA-style model (644 weights)`,
+      `let guard   = ${c.guard}; // checkpoint trained with guard 0 or 1`,
+      `let horizon = ${c.horizon}; // steps predicted ahead (1..8)`,
       `let noise   = ${c.noise}; // 1 = 6 twinkling leaves, 0 = calm`,
       ``,
       `function stepWorld(jepa, orb, action, leaves) {`,
@@ -554,14 +554,14 @@
       `  let obs  = [orb.px, orb.py, orb.vx, orb.vy,`,
       `              ...leaves]; // 10-D noisy sensors`,
       ``,
-      `  // Encode world without decoding a single pixel`,
-      `  let z     = jepa.encode(mode, obs);`,
-      `  // Dream future trajectory purely in 2-D latent`,
-      `  let dream = jepa.rollout(mode, obs, action, horizon);`,
+      `  // Sum the ten inputs up in two numbers`,
+      `  let z    = jepa.encode(mode, obs);`,
+      `  // Predict the next summaries, horizon steps ahead`,
+      `  let path = jepa.rollout(mode, obs, action, horizon);`,
       ``,
       `  drawManifold(jepa.manifoldGrid, mode);`,
-      `  drawDreamArc(z, dream, horizon);`,
-      `  return { z, dream };`,
+      `  drawPredictedPath(z, path);`,
+      `  return { z, path };`,
       `}`,
     ].join("\n");
   }
@@ -610,10 +610,10 @@
     const mode = world.cfg.guard === 1 ? "grounded" : "collapsed";
     const m = world.wm.metricsOf(mode);
     if (mode === "grounded") {
-      el.textContent = `GUARD=1 VICREG · R² ${m.physicsR2Pct}% · ${m.noiseFilteredPct}% NOISE CUT · H=${world.cfg.horizon}`;
+      el.textContent = `GUARD=1 · SPREAD ${m.latentStd.toFixed(4)} · R² ${m.physicsR2Pct}% HELD-OUT · H=${world.cfg.horizon}`;
       el.className = "tabular-nums ink-teal";
     } else {
-      el.textContent = `GUARD=0 COLLAPSED · MSE ${m.predMse.toFixed(5)} · R² ${m.physicsR2Pct}%`;
+      el.textContent = `GUARD=0 COLLAPSED · SPREAD ${m.latentStd.toFixed(4)} · R² ${m.physicsR2Pct}% HELD-OUT`;
       el.className = "tabular-nums ink-ember";
     }
     if (tryBtn) {
@@ -795,8 +795,8 @@
     ctx.fillStyle = isGrounded ? p.teal : p.ember;
     ctx.fillText(
       compact
-        ? (isGrounded ? "LATENT · VICREG" : "LATENT · COLLAPSED")
-        : (isGrounded ? "JEPA LATENT · VICREG MANIFOLD" : "JEPA LATENT · COLLAPSED"),
+        ? (isGrounded ? "SUMMARY · GUARD=1" : "SUMMARY · COLLAPSED")
+        : (isGrounded ? "TWO-NUMBER SUMMARY · GUARD=1" : "TWO-NUMBER SUMMARY · COLLAPSED"),
       rightCx,
       20
     );
@@ -837,7 +837,7 @@
       }
     }
 
-    // Current real PyTorch encoding + multi-step latent dream rollout
+    // Current encoding + the predictor run horizon steps ahead
     const obs = [world.p[0], world.p[1], world.v[0], world.v[1], ...world.leaves];
     const dream = world.wm.rollout(mode, obs, world.act, world.cfg.horizon);
     const [zx, zy] = toLatScreen(dream[0]);
@@ -874,7 +874,7 @@
         ctx.globalAlpha = 1;
       }
 
-      // Golden multi-step latent imagination rollout (zero pixel decoding!)
+      // Gold predicted path (no image is decoded from it)
       ctx.beginPath();
       for (let i = 0; i < dream.length; i++) {
         const [dx, dy] = toLatScreen(dream[i]);
@@ -912,8 +912,8 @@
     ctx.fillStyle = isGrounded ? p.teal : p.ember;
     ctx.fillText(
       isGrounded
-        ? (compact ? `R² ${m.physicsR2Pct}% · H=${world.cfg.horizon}` : `R² ${m.physicsR2Pct}% · ${m.noiseFilteredPct}% noise cut · H=${world.cfg.horizon}`)
-        : (compact ? `MSE 0.00002 · 1 dot` : `MSE ${m.predMse.toFixed(5)} · R² ${m.physicsR2Pct}% · 1 dead dot`),
+        ? `R² ${m.physicsR2Pct}% held-out · H=${world.cfg.horizon}`
+        : `spread ${m.latentStd.toFixed(4)} · 1 dot`,
       rightCx,
       H - 17
     );
@@ -925,9 +925,10 @@
   const STANDALONE_P5 = [
     `// Two Ways a Machine Forgets — NYU ITP ICM Week 13 (p5.js)`,
     `// Paste into https://editor.p5js.org · Type to rescue speech`,
+    `// A drawing of the idea only: it runs neither trained model.`,
     `let lineage = "collapse"; // "collapse" | "rescued"`,
-    `let guard   = 0;          // 0 = JEPA dot, 1 = unfold map`,
-    `let horizon = 5;          // imagined future steps (1..8)`,
+    `let guard   = 0;          // drawing scale: 0 = one dot, 1 = map`,
+    `let horizon = 5;          // steps drawn ahead (1..8)`,
     ``,
     `let poem = "ancient pond silent water emerald frog leaps " +`,
     `  "cedar shadow evening mist crimson maple stone path moon";`,
@@ -951,7 +952,7 @@
     `  fill(lineage === "rescued" ? "#5fb8a6" : "#d8a35a");`,
     `  textFont("Baskerville"); textSize(22);`,
     `  text(line.join("   "), width / 2, 92);`,
-    `  // Bottom half: Silent World (JEPA Collapse vs Dreaming)`,
+    `  // Bottom half: Silent World (drawing only; guard scales it)`,
     `  let ax = constrain(map(mouseX, 40, width / 2 - 20, -1, 1), -1, 1);`,
     `  let ay = constrain(map(mouseY, 185, height - 20, -1, 1), -1, 1);`,
     `  px = constrain(0.92 * px + 0.22 * ax, -1, 1);`,
@@ -975,8 +976,8 @@
     ["1", "DATA", "Part I (LLM)", "Type a classmate's word into live stage", "Breaks G8 echo loop in real time; golden attention pulse pulls starved weights back toward human richness."].join("\t"),
     ["2", "DATA", "Part I (LLM)", 'lineage = "collapse" -> "rescued"', "Swaps real PyTorch checkpoints from 5% vocab collapse to 62% Titans-rescued survival (27x rare tail) hands-free."].join("\t"),
     ["3", "LOGIC", "Part I (LLM)", "ablateSink = 0 -> 1", "Cuts Layer-2 Attention Sink at position 0; attention arcs scatter off the anchor and live logit entropy jumps."].join("\t"),
-    ["4", "LOGIC", "Part II (JEPA)", "guard = 0 -> 1", "Replaces collapsed JEPA (MSE 0.00002, R2 1.2%) with VICReg-grounded JEPA (R2 99.9%, 86.7% noise leaves ignored)."].join("\t"),
-    ["5", "LOGIC", "Part II (JEPA)", "horizon = 5 -> 8", "Extends pure latent imagination 8 steps ahead of cursor without decoding a single pixel."].join("\t"),
+    ["4", "LOGIC", "Part II (JEPA-style)", "guard = 0 -> 1", "Switches from the guard=0 checkpoint to the guard=1 checkpoint. The guard is the only training setting that differs."].join("\t"),
+    ["5", "LOGIC", "Part II (JEPA-style)", "horizon = 5 -> 8", "Predicts 8 steps ahead of the cursor in the two-number summary; no image is drawn."].join("\t"),
   ].join("\n");
 
   // =========================================================================
@@ -1202,9 +1203,9 @@
     };
 
     const btnWCol = document.getElementById("btn-world-collapse");
-    if (btnWCol) btnWCol.addEventListener("click", () => { setWorldMode(0); showToast("JEPA guard=0: Representation Collapse (1 dead ember dot)"); });
+    if (btnWCol) btnWCol.addEventListener("click", () => { setWorldMode(0); showToast("JEPA-Nano guard=0: representation collapse (one ember dot)"); });
     const btnWGnd = document.getElementById("btn-world-grounded");
-    if (btnWGnd) btnWGnd.addEventListener("click", () => { setWorldMode(1); showToast("JEPA guard=1: VICReg unfolds 99.9% physics manifold"); });
+    if (btnWGnd) btnWGnd.addEventListener("click", () => { setWorldMode(1); showToast("JEPA-Nano guard=1: position readable from the summary"); });
     const btnWRst = document.getElementById("btn-world-reset");
     if (btnWRst) btnWRst.addEventListener("click", () => { setWorldMode(0, 5); resetWorld(); showToast("Reset Part II to guard=0, horizon=5"); });
     const btnWTry = document.getElementById("btn-world-try");
@@ -1215,7 +1216,7 @@
           showToast("Back to guard=0 (Representation Collapse)");
         } else {
           setWorldMode(1, 8);
-          showToast("Unfolded VICReg manifold + 8-step latent dreaming!");
+          showToast("guard=1: predicts 8 steps ahead without drawing images");
         }
       });
     }

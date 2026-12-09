@@ -124,8 +124,7 @@ function collectManifestAssets(distDir) {
   return assets;
 }
 
-function buildAll(rootDir = ROOT_DIR) {
-  const distDir = path.join(rootDir, "dist");
+function buildAll(rootDir = ROOT_DIR, distDir = path.join(rootDir, "dist")) {
   const imagesSrcDir = path.join(rootDir, "images");
   const distImagesDir = path.join(distDir, "images");
   const ouroWeightsPath = path.join(rootDir, "weights", "ouroboros-nano-weights.json");
