@@ -1,6 +1,6 @@
 "use strict";
 
-// learn.html, the learning page for the final: revision k4 of "Checks itself, then gets fooled", with three changes
+// learn.html, the learning page for the final: revision k7 of "Checks itself, then gets fooled", with two changes
 // for this site and nothing else. It is served as it is, listed in MANIFEST.json, and linked from the root page and back.
 
 const assert = require("node:assert/strict");
@@ -16,11 +16,11 @@ const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
 const sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const learn = read("learn.html");
 
-// Revision k4 as it was finished, before the changes for this site.
-const K4 = { bytes: 171585, sha256: "ae9d010ac092fc7af65c9439f67efb96d9bcfd8f9b21131665f1bbe992dbcb02" };
+// Revision k7 as it was finished, before the changes for this site.
+const K7 = { bytes: 207468, sha256: "785c24310d087884324fdcd59a56edd29cf1d794416d10480b0fe1951bb49a76" };
 
-// The changes for this site, each as [the text in k4, the text in learn.html]. To revise the page on purpose,
-// change this list and K4 with it.
+// The changes for this site, each as [the text in k7, the text in learn.html]. To revise the page on purpose,
+// change this list and K7 with it.
 const DEEP_H1 = ".m.deep h1 { margin-bottom: 10px; font-size: 21px; line-height: 1.25; letter-spacing: 0; color: rgba(var(--ink), .74); }\n";
 const NO_START = "      put(errLine, fill(T.running.no_start, { m: clean(bad && bad.message) || 'the code could not be read' }));\n";
 const SITE_CHANGES = [
@@ -29,9 +29,7 @@ const SITE_CHANGES = [
     "<p>Print the rehearsal sheet (sent earlier in this chat): the same five changes, with a picture after each.",
     '<p>Print the rehearsal sheet, <a href="./#guide">the guide on the Week 13 page</a>: the same five changes, with a picture after each.',
   ],
-  // (b) Run on code that cannot be read redraws the guide before it returns.
-  [`${NO_START}      return;\n`, `${NO_START}      guide();\n      return;\n`],
-  // (c) A quiet link back to the root page, above the title: its rule, then the link.
+  // (b) A quiet link back to the root page, above the title: its rule, then the link.
   [
     DEEP_H1,
     `${DEEP_H1}/* the way back to the Week 13 page: one quiet link above the title */\n` +
@@ -67,15 +65,15 @@ after(() => {
   if (distDir) fs.rmSync(distDir, { recursive: true, force: true });
 });
 
-test("L1. learn.html is revision k4 with the three changes for this site and nothing else: undone, they give k4 byte for byte", () => {
-  let k4 = learn;
+test("L1. learn.html is revision k7 with the two changes for this site and nothing else: undone, they give k7 byte for byte", () => {
+  let k7 = learn;
   for (const [was, now] of SITE_CHANGES) {
-    assert.equal(k4.split(now).length - 1, 1, `learn.html should hold this change exactly once: ${JSON.stringify(now)}`);
-    k4 = k4.replace(now, () => was);
+    assert.equal(k7.split(now).length - 1, 1, `learn.html should hold this change exactly once: ${JSON.stringify(now)}`);
+    k7 = k7.replace(now, () => was);
   }
-  // So the sketch states, the CDN addresses and their SRI hashes, the palette, the pictures and the script are k4's.
-  assert.equal(Buffer.byteLength(k4, "utf8"), K4.bytes, "undone, learn.html is not as long as k4");
-  assert.equal(sha256(k4), K4.sha256, "undone, learn.html is not k4");
+  // So the sketch states, the CDN addresses and their SRI hashes, the palette, the pictures and the script are k7's.
+  assert.equal(Buffer.byteLength(k7, "utf8"), K7.bytes, "undone, learn.html is not as long as k7");
+  assert.equal(sha256(k7), K7.sha256, "undone, learn.html is not k7");
 });
 
 test("L2. The six sketch states in learn.html are guide/state-0.js to guide/state-5.js, byte for byte", () => {
@@ -167,5 +165,5 @@ test("L7. Run on code that cannot be read redraws the guide before it returns, s
   assert.ok(branch, "startSketch() no longer stops on code that cannot be read");
   assert.ok(cleared >= 0 && cleared < branch.index, "startSketch() should clear the answer before it can stop");
   const lines = branch[1].split("\n").map((line) => line.trim());
-  assert.deepEqual(lines.slice(-3), [NO_START.trim(), "guide();", "return;"], "on code that cannot be read, guide() should run right before return");
+  assert.deepEqual(lines.slice(-3), [NO_START.trim(), "guide();   // the answer of an earlier run is gone, and its tick goes with it", "return;"], "on code that cannot be read, guide() should run right before return");
 });

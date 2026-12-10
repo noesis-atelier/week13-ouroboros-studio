@@ -93,11 +93,11 @@ The first section of the root page is the guide for the Week 13 final: one short
 
 ## The learning page: learn.html
 
-[`learn.html`](learn.html) is the page to learn the sketch and its five changes from, before and for the final. Each step has three moves: type the change in a practice editor, guess what it will do and run it, then read why. A diagram of the sketch stands at every step, and under the running sketch you can look inside its table. It is revision k4 of the page with three changes for this site: the rehearsal sheet it asks you to print is Thursday's guide on the root page, a quiet link at the top leads back to the root page, and Run on code that cannot be read no longer leaves the tick on "Guess, then run". `npm run build` serves it as it is.
+[`learn.html`](learn.html) is the page to learn the sketch and its five changes from, before and for the final. Each step has three moves: type the change in a practice editor, guess what it will do and run it, then read why. A diagram of the sketch stands at every step, and under the running sketch you can look inside its table. It is revision k7 of the page with two changes for this site: the rehearsal sheet it asks you to print is Thursday's guide on the root page, and a quiet link at the top leads back to the root page. `npm run build` serves it as it is.
 
 Unlike the root page it loads code from outside the site: p5.js 2.4.0, which runs the sketch, and CodeMirror 6, the editor component of the p5 web editor, both from jsDelivr, each file pinned to a version and an SRI hash.
 
-[`learn.test.cjs`](learn.test.cjs) checks that undoing those three changes gives revision k4 byte for byte, that the six sketch states in it are `guide/state-0.js` to `guide/state-5.js` byte for byte, that it loads only the pinned files, each with its SRI hash, that `MANIFEST.json` lists it with its byte length and sha256, that the root page and `learn.html` link to each other, and that it says nothing that only made sense in a chat.
+[`learn.test.cjs`](learn.test.cjs) checks that undoing those two changes gives revision k7 byte for byte, that the six sketch states in it are `guide/state-0.js` to `guide/state-5.js` byte for byte, that it loads only the pinned files, each with its SRI hash, that `MANIFEST.json` lists it with its byte length and sha256, that the root page and `learn.html` link to each other, and that it says nothing that only made sense in a chat.
 
 ## Local Verification & Build
 
