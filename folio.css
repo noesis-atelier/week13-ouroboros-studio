@@ -706,6 +706,26 @@ html.light .toast {
   margin-bottom: 8px;
 }
 
+/* The way to learn.html, the learning page for the final: one link and one line under it */
+.guide-learn {
+  margin: 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--accent, #5fb8a6);
+}
+
+html.light .guide-learn {
+  border-left-color: var(--accent, #1f6e5f);
+}
+
+.guide-learn .guide-link {
+  font-size: 19px;
+}
+
+.guide-learn .guide-caption {
+  display: block;
+  margin-top: 4px;
+}
+
 .guide-link {
   color: inherit;
   text-decoration: underline;

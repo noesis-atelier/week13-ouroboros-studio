@@ -4,6 +4,7 @@ An approachable, anti-slop live manifest for **NYU ITP ICM Week 13 Final** runni
 
 - **Live Unified Manifest (Root):** [https://noesis-atelier.github.io/week13-ouroboros-studio/](https://noesis-atelier.github.io/week13-ouroboros-studio/)
   - **Thursday's guide · Checks itself, then gets fooled:** a short p5.js sketch to paste into the p5 web editor and five changes to type by hand in class, with a still after each one. Details: [Thursday's guide](#thursdays-guide-checks-itself-then-gets-fooled).
+  - **Interactive Learning Harness · [learn.html](https://noesis-atelier.github.io/week13-ouroboros-studio/learn.html):** the same sketch and five changes, one step at a time, for learning and the final: type each change in a practice editor, guess what it will do, run the sketch live and look inside its table, with a diagram at every step. Linked at the top of Thursday's guide. Details: [The learning page](#the-learning-page-learnhtml).
   - **Part I · The Speaking Machine (`Ouroboros-Nano`):** Real 2-layer, 2-head PyTorch Transformer (`14,448` weights) contrasting `G8` Model Collapse (`5%` vocab, `2%` rare tail) vs. Titans-Rescued (`62%` vocab, `54%` rare tail — `27×` rare survival) with live room typing and opt-in Week-11 harmonic drone.
   - **Part II · The Silent World (`JEPA-Nano`):** a small JEPA-style model (`644` weights) trained twice from one configuration. The two checkpoints differ only in the guard, a VICReg-style term that keeps the model's two-number summaries spread out. On held-out data the `guard=0` checkpoint gives nearly the same summary for every input (spread `0.0018`, `R² 1.6%`), and the `guard=1` checkpoint does not (spread `0.9170`, `R² 99.9%`). Over 10 seeds the model collapsed without the guard in 10 of 10 and never with it; with it, the orb's position read back cleanly in 8 of 10. Details: [JEPA-Nano: one configuration, guard on and off](#jepa-nano-one-configuration-guard-on-and-off).
   - **Part III · Synthesis:** Plain-English comparison table of Parts I and II, and the commands that retrain both models.
@@ -90,13 +91,21 @@ The first section of the root page is the guide for the Week 13 final: one short
 
 [`guide.test.cjs`](guide.test.cjs) replays the five changes (each `before` occurs exactly once in the state before it, and replacing it with `after` gives the next state file exactly). It also checks that every code block on the built page equals its file, that the highlighted text is the only text a change adds, that at least two changes are `DATA` and two are `LOGIC`, that each line a change's `where` names is a line the change writes or, for an insertion, the line it goes after, that the record's character count for each change is the keys it needs, that the sentence under a change whose highlight ends with a `}` the editor adds says not to type that `}`, and that the counts in the record (69 words, 30 different words, 27 different characters) are the ones the poem gives. It also checks that `guide/topic.json` holds no key that nothing reads, that the page speaks of a replay of the word logic only where a record text cites one, and then also says it is not a run of the sketch in a browser, and that the source behind the idea is linked once, at the end of "What the sketch does".
 
+## The learning page: learn.html
+
+[`learn.html`](learn.html) is the page to learn the sketch and its five changes from, before and for the final. Each step has three moves: type the change in a practice editor, guess what it will do and run it, then read why. A diagram of the sketch stands at every step, and under the running sketch you can look inside its table. It is revision k4 of the page with three changes for this site: the rehearsal sheet it asks you to print is Thursday's guide on the root page, a quiet link at the top leads back to the root page, and Run on code that cannot be read no longer leaves the tick on "Guess, then run". `npm run build` serves it as it is.
+
+Unlike the root page it loads code from outside the site: p5.js 2.4.0, which runs the sketch, and CodeMirror 6, the editor component of the p5 web editor, both from jsDelivr, each file pinned to a version and an SRI hash.
+
+[`learn.test.cjs`](learn.test.cjs) checks that undoing those three changes gives revision k4 byte for byte, that the six sketch states in it are `guide/state-0.js` to `guide/state-5.js` byte for byte, that it loads only the pinned files, each with its SRI hash, that `MANIFEST.json` lists it with its byte length and sha256, that the root page and `learn.html` link to each other, and that it says nothing that only made sense in a chat.
+
 ## Local Verification & Build
 
 Requires **Node.js >= 22** (zero `npm install` needed).
 
 ```bash
 npm test       # Built-in Node unit & PyTorch parity tests (*.test.cjs)
-npm run build  # Emit dist/, portable.html, weights/*.js, and MANIFEST.json
+npm run build  # Emit dist/: index.html, learn.html, portable.html, weights/*.js and MANIFEST.json
 just check     # Full gate: npm test + npm run build + zizmor + gitleaks
 just train-jepa  # Retrain JEPA-Nano and print the held-out probe (needs uv; not part of the gate)
 ```

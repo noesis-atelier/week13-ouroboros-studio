@@ -12,7 +12,7 @@ const PAGES_URL = "https://noesis-atelier.github.io/week13-ouroboros-studio/";
 const REPO_FILE_URL = /^https:\/\/github\.com\/noesis-atelier\/week13-ouroboros-studio\/(?:blob|tree)\/main\//;
 const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
 
-test("1. No dead links: local links on the built page and in the README resolve", (t) => {
+test("1. No dead links: local links on the built pages and in the README resolve", (t) => {
   const distDir = fs.mkdtempSync(path.join(os.tmpdir(), "week13-dist-"));
   t.after(() => fs.rmSync(distDir, { recursive: true, force: true }));
   buildAll(__dirname, distDir);
@@ -28,11 +28,14 @@ test("1. No dead links: local links on the built page and in the README resolve"
   };
   const dead = [];
 
-  const html = fs.readFileSync(path.join(distDir, "index.html"), "utf8");
-  const ids = new Set(Array.from(html.matchAll(/(?<![\w-])id\s*=\s*["']([^"']+)["']/g), (m) => m[1]));
-  for (const m of html.matchAll(/(?<![\w-])(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
-    const target = m[1] ?? m[2] ?? m[3];
-    if (!resolves(target, distDir, ids)) dead.push(`index.html -> ${target}`);
+  for (const page of ["index.html", "learn.html"]) {
+    // What a script holds is code, not markup: its tag stays, for its src.
+    const html = fs.readFileSync(path.join(distDir, page), "utf8").replace(/(<script\b[^>]*>)[\s\S]*?(<\/script>)/gi, "$1$2");
+    const ids = new Set(Array.from(html.matchAll(/(?<![\w-])id\s*=\s*["']([^"']+)["']/g), (m) => m[1]));
+    for (const m of html.matchAll(/(?<![\w-])(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+      const target = m[1] ?? m[2] ?? m[3];
+      if (!resolves(target, distDir, ids)) dead.push(`${page} -> ${target}`);
+    }
   }
 
   const readme = read("README.md").replace(/^```[\s\S]*?^```/gm, ""); // code blocks hold no links or headings
