@@ -5,6 +5,7 @@ overlay = "illustration-learning"
 
 [upstreams]
 p5 = { repo = "https://github.com/processing/p5.js", spdx = "LGPL-2.1" }
+codemirror = { repo = "https://github.com/codemirror/dev", spdx = "MIT" }
 transformers_js = { repo = "https://github.com/huggingface/transformers.js", spdx = "Apache-2.0", optional = true }
 transformer_lens = { repo = "https://github.com/TransformerLensOrg/TransformerLens", spdx = "MIT" }
 sae_lens = { repo = "https://github.com/decoderesearch/SAELens", spdx = "MIT" }

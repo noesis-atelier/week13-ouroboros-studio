@@ -10,6 +10,7 @@ const ROOT_DIR = path.resolve(__dirname, "..");
 
 const FOLIO_FILES = [
   "index.html",
+  "learn.html", // the learning page for the final: the sketch, its five changes, a practice editor; served as it is
   "folio.css",
   "folio-app.js",
   "ouroboros-nano.js",
@@ -148,7 +149,7 @@ function buildAll(rootDir = ROOT_DIR, distDir = path.join(rootDir, "dist")) {
   fs.mkdirSync(distWeightsDir, { recursive: true });
   fs.mkdirSync(path.join(distDir, GUIDE_DIR), { recursive: true });
 
-  // Copy all static modules. index.html is written below, with Thursday's guide filled in from guide/.
+  // Copy all static modules, learn.html among them. index.html is written below, with Thursday's guide filled in from guide/.
   for (const fileName of FOLIO_FILES) {
     if (fileName === "index.html") continue;
     fs.copyFileSync(path.join(rootDir, fileName), path.join(distDir, fileName));

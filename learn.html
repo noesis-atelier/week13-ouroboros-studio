@@ -1,0 +1,1470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 13: the sketch and its five changes</title>
+<script type="importmap">{
+ "imports": {
+  "@codemirror/state": "https://cdn.jsdelivr.net/npm/@codemirror/state@6.6.0/dist/index.js",
+  "@codemirror/view": "https://cdn.jsdelivr.net/npm/@codemirror/view@6.43.0/dist/index.js",
+  "@codemirror/language": "https://cdn.jsdelivr.net/npm/@codemirror/language@6.12.3/dist/index.js",
+  "@codemirror/autocomplete": "https://cdn.jsdelivr.net/npm/@codemirror/autocomplete@6.20.3/dist/index.js",
+  "@codemirror/commands": "https://cdn.jsdelivr.net/npm/@codemirror/commands@6.10.3/dist/index.js",
+  "@codemirror/lang-javascript": "https://cdn.jsdelivr.net/npm/@codemirror/lang-javascript@6.2.5/dist/index.js",
+  "@lezer/common": "https://cdn.jsdelivr.net/npm/@lezer/common@1.5.2/dist/index.js",
+  "@lezer/highlight": "https://cdn.jsdelivr.net/npm/@lezer/highlight@1.2.3/dist/index.js",
+  "@lezer/lr": "https://cdn.jsdelivr.net/npm/@lezer/lr@1.4.10/dist/index.js",
+  "@lezer/javascript": "https://cdn.jsdelivr.net/npm/@lezer/javascript@1.5.4/dist/index.js",
+  "style-mod": "https://cdn.jsdelivr.net/npm/style-mod@4.1.3/src/style-mod.js",
+  "w3c-keyname": "https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js",
+  "crelt": "https://cdn.jsdelivr.net/npm/crelt@1.0.6/index.js",
+  "@marijn/find-cluster-break": "https://cdn.jsdelivr.net/npm/@marijn/find-cluster-break@1.0.2/src/index.js"
+ },
+ "integrity": {
+  "https://cdn.jsdelivr.net/npm/@codemirror/state@6.6.0/dist/index.js": "sha384-3lnVtjsZ3QACJGTwcRDaTXzmV9xaG2Ca+6b3Pukcj/9eIynFs+4wytoMkoexrCSS",
+  "https://cdn.jsdelivr.net/npm/@codemirror/view@6.43.0/dist/index.js": "sha384-7Tt0MsLSdls5VY2LBOruq16FpgYbw8iHtIkI3IOhvCQCx4cKY+ak6mU2Ws1643iD",
+  "https://cdn.jsdelivr.net/npm/@codemirror/language@6.12.3/dist/index.js": "sha384-BR5f8gPHQH7UudXVSPGMAXyc19wQYI52B7ISdMjkxBd0dgu/topC4AqjRwGiWvh7",
+  "https://cdn.jsdelivr.net/npm/@codemirror/autocomplete@6.20.3/dist/index.js": "sha384-lILZKDHNrs2NlTUn04mb4qn0w+q2EYfBmVPsbyTIO3CF9oCFeETwgqV56IDyZtex",
+  "https://cdn.jsdelivr.net/npm/@codemirror/commands@6.10.3/dist/index.js": "sha384-1F3zbxW1a1IBgNRK+ZaOnIt0pCBhe8nM1jlMa8lGhu7WX3heONFi2O4LEeg+lZRs",
+  "https://cdn.jsdelivr.net/npm/@codemirror/lang-javascript@6.2.5/dist/index.js": "sha384-GV4BWLMMy0E4YFNGXQIgbmxhY0jVhJMfUB3GDU/wp3RlXFXtA28Oa/dN7dGgXjiL",
+  "https://cdn.jsdelivr.net/npm/@lezer/common@1.5.2/dist/index.js": "sha384-F4qW0SkKxs8Hxf0rHj0HMaYavzhc8JVug5FSk2c+zg7G69gp2mbDvfmf9w9jPymG",
+  "https://cdn.jsdelivr.net/npm/@lezer/highlight@1.2.3/dist/index.js": "sha384-yj+clhks2K5LeyMYQMve8LEClWvHaBEqEn4XOMG5wYOYOm48laD5faU5ES9kGMlv",
+  "https://cdn.jsdelivr.net/npm/@lezer/lr@1.4.10/dist/index.js": "sha384-njOPgvCIDuO5uELvf1xfH2SOKV2TPg0yfNeP9ha55J3eeINLl93PgE4EtMw0Idr7",
+  "https://cdn.jsdelivr.net/npm/@lezer/javascript@1.5.4/dist/index.js": "sha384-y66aVsOUb6QOan3wBa83Zr1aSN4OSyTAS+exlP9bbq48F6KnOdPvRCSLGY3duKAG",
+  "https://cdn.jsdelivr.net/npm/style-mod@4.1.3/src/style-mod.js": "sha384-L1RudVu00j6D+ZCskwhavEzKJptPxIUuuagynzRkAALaxD2FQP0Qt/bUmSSGvA7i",
+  "https://cdn.jsdelivr.net/npm/w3c-keyname@2.2.8/index.js": "sha384-1cLRGZ765v2w2cWNAbTW6QL/LIGcZsXoCv5mK85ze5/6X/PpExFxU1WvvzqSzr09",
+  "https://cdn.jsdelivr.net/npm/crelt@1.0.6/index.js": "sha384-Zv+vWZxpHh0WqinsK/YBypu+VHkIkHuzucxn7FTYhwtEImUKC/p7nxkC9Xt4mUgL",
+  "https://cdn.jsdelivr.net/npm/@marijn/find-cluster-break@1.0.2/src/index.js": "sha384-QpbwHLWy0b8GvLiLL69aytwKS6vf2w2U3hO77kQkGb6adFU4fCK6QvElY5HgXbam"
+ }
+}</script>
+<style>
+/*
+  One plate. Ground 14,15,18 and three inks: warm white (the sketch as pasted, and all text), amber (what the
+  change you are on adds, and what you do next), teal (what earlier changes added, and links).
+  Baskerville speaks; Courier New is the code. Sizes 40 / 30 / 21 / 19 / 17 / 15.5, code 14 and 13.
+  Among the controls amber is on one thing only: the one to do next.
+  One step is shown at a time, and a step has three moves: type, guess then run, why. An amber bar stands beside
+  the move to make next. Once Run has started the changed sketch, the Type move folds to one row and the diagram
+  moves down to the canvas, so that the picture and the running sketch are in view together. The table stands
+  under them: in a window less than about 900 px high it has to be scrolled to.
+  Everything stands in one column, 680 px wide at most: the width of the canvas.
+*/
+body { margin: 0; }
+.m {
+  --ground: #0e0f12;
+  --ink: 234, 230, 223;
+  --amber: 216, 163, 90;
+  --teal: 95, 184, 166;
+  --rule: rgba(var(--ink), .14);
+  --edge: rgba(var(--ink), .3);
+  --serif: Baskerville, "Baskerville Old Face", "Libre Baskerville", Georgia, serif;
+  --mono: "Courier New", Courier, ui-monospace, monospace;
+  box-sizing: border-box;
+  background: var(--ground);
+  color: rgb(var(--ink));
+  border-radius: var(--radius, 10px);
+  padding: 36px 40px 22px;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color-scheme: dark;
+}
+.m *, .m *::before, .m *::after { box-sizing: border-box; }
+.m > * { max-width: 680px; }
+.m [hidden] { display: none !important; }
+.m ::selection { background: rgb(var(--amber)); color: var(--ground); }
+.m button { font: inherit; color: inherit; background: none; border: 0; margin: 0; padding: 0; cursor: pointer; }
+.m :focus-visible { outline: 2px solid rgb(var(--amber)); outline-offset: 3px; border-radius: 3px; }
+.m a { color: rgb(var(--teal)); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.m code.lit { font: .86em/1 var(--mono); }
+
+.m h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.06; font-weight: 400; letter-spacing: -0.012em; text-wrap: balance; }
+.m .lede { margin: 0 0 18px; font-size: 19px; line-height: 1.45; color: rgba(var(--ink), .74); text-wrap: pretty; }
+.m .nojs { margin: 0 0 24px; max-width: 36em; font-style: italic; color: rgba(var(--ink), .7); }
+.m.js .nojs, .m.js .static, .m.js .guess-home, .m.deep .lede { display: none; }
+.m.deep h1 { margin-bottom: 10px; font-size: 21px; line-height: 1.25; letter-spacing: 0; color: rgba(var(--ink), .74); }
+/* the way back to the Week 13 page: one quiet link above the title */
+.m .home { margin: 0 0 14px; font-size: 15.5px; font-style: italic; }
+
+/* the steps: where you are in amber, a tick where you typed the change yourself */
+.m .steps { margin: 0 0 22px; padding: 14px 0 0; border-top: 1px solid var(--rule); }
+.m .steps ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; }
+.m .steps button { position: relative; min-width: 44px; height: 44px; padding: 0 13px; border: 1px solid var(--edge); border-radius: 6px; font-size: 19px; line-height: 1; color: rgba(var(--ink), .8); font-variant-numeric: tabular-nums; transition: color .14s ease-out, border-color .14s ease-out; }
+.m .steps button:hover { color: rgb(var(--ink)); border-color: rgba(var(--ink), .62); }
+.m .steps button[aria-current] { color: rgb(var(--amber)); border-color: rgb(var(--amber)); }
+.m .steps .txt button { font-size: 17px; font-style: italic; }
+.m .steps li.gap { margin-left: auto; }
+.m .steps li.txt { display: flex; gap: 8px; }
+.m .steps button.done::after { content: "\2713"; position: absolute; top: 3px; right: 4px; font-size: 11px; line-height: 1; color: rgb(var(--teal)); }
+.m:not(.js) .steps, .m:not(.js) .foot { display: none; }
+
+/* one step */
+.m:not(.js) .step { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.m .step-h h2 { margin: 0 0 14px; font-size: 30px; line-height: 1.12; font-weight: 400; letter-spacing: -0.008em; text-wrap: balance; }
+.m .step-n { display: inline-block; margin-right: .42em; color: rgb(var(--amber)); font-variant-numeric: tabular-nums; }
+.m .so-far { margin: -6px 0 14px; max-width: 37em; font-size: 16px; font-style: italic; color: rgba(var(--ink), .66); text-wrap: pretty; }
+
+/* the diagram */
+.m .fig { margin: 0 0 16px; }
+.m .fig-scroll { overflow-x: auto; }
+/* drawn 680 wide; in a narrower window it shrinks with the window down to 520, and below that it scrolls sideways */
+.m .fig svg { display: block; width: 100%; min-width: 520px; max-width: 680px; height: auto; }
+.m .fig text { font-family: var(--serif); fill: rgb(var(--ink)); }
+.m .fig .nm { font-size: 16px; text-anchor: middle; }
+.m .fig .cn { font: 13px var(--mono); text-anchor: middle; fill: rgba(var(--ink), .8); }
+.m .fig .lb { font-size: 14px; font-style: italic; fill: rgba(var(--ink), .82); }
+.m .fig .lb.c { text-anchor: middle; }
+.m .fig .lk { font: 12.5px var(--mono); fill: rgba(var(--ink), .86); }
+.m .fig .box { fill: var(--ground); stroke: rgba(var(--ink), .42); stroke-width: 1; }
+.m .fig .ln { fill: none; stroke: rgba(var(--ink), .55); stroke-width: 1.2; }
+.m .fig .dash { stroke-dasharray: 5 4; }
+.m .fig .hd { fill: rgba(var(--ink), .6); stroke: none; }
+.m .fig .tag rect { fill: var(--ground); stroke: rgb(var(--amber)); stroke-width: 1; }
+.m .fig .tag text { font: italic 13px var(--serif); fill: rgb(var(--amber)); text-anchor: middle; }
+.m .fig .off { display: none; }
+.m .fig .box, .m .fig .ln, .m .fig .hd, .m .fig text { transition: stroke .16s ease-out, fill .16s ease-out; }
+.m .fig .now .box, .m .fig .now .ln { stroke: rgb(var(--amber)); stroke-width: 2; }
+.m .fig .now .hd { fill: rgb(var(--amber)); }
+.m .fig .now text, .m .fig text.now { fill: rgb(var(--amber)); }
+.m .fig .was .box, .m .fig .was .ln { stroke: rgb(var(--teal)); }
+.m .fig .was .hd { fill: rgb(var(--teal)); }
+.m .fig .was text, .m .fig text.was { fill: rgb(var(--teal)); }
+.m .fig figcaption { margin: 8px 0 0; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .6); }
+.m .fig figcaption:empty { display: none; }
+.m .fig-run .fig { margin: 0 0 10px; scroll-margin-top: 10px; }
+/* the way a click takes through the picture: drawn once along each line, then gone */
+.m .fig .pulse { fill: none; stroke: rgb(var(--ink)); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 100; opacity: 0; }
+.m .fig .pulse-hd { fill: rgb(var(--ink)); stroke: none; opacity: 0; }
+@keyframes m-draw { from { stroke-dashoffset: 100; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes m-on { from, to { opacity: 1; } }
+@keyframes m-fade { from { opacity: 1; } to { opacity: 0; } }
+@keyframes m-pulse-still { 0%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.m:not(.js) .fig [data-z]:not([data-z="5"]), .m:not(.js) .fig .tag { display: none; }
+
+/* the three moves of a step; the guide: an amber bar beside the move to make next, a tick on the moves made */
+.m .move { position: relative; margin: 0; padding: 12px 0 14px; border-top: 1px solid var(--rule); }
+.m .move.now::before { content: ""; position: absolute; left: -16px; top: 14px; bottom: 16px; width: 2px; background: rgb(var(--amber)); }
+.m .move.done .mv::after { content: "\2009\2713"; font-size: 16px; color: rgb(var(--teal)); }
+/* the run view: the Type move as one row */
+.m .move.folded > :not(h3) { display: none; }
+.m .move.folded { padding-bottom: 12px; }
+.m .move.folded > h3 { margin: 0; align-items: center; }
+.m .move.folded .kind, .m .move:not(.folded) .ed-open { display: none; }
+.m .ed-open { margin-left: auto; min-height: 32px; }
+.m .move > h3, .m .why > summary { margin: 0 0 8px; font-size: 21px; line-height: 1.25; font-weight: 400; }
+.m .move > h3 { display: flex; align-items: baseline; }
+.m .kind { margin-left: auto; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .6); }
+.m .move p { margin: 0 0 10px; max-width: 33em; color: rgba(var(--ink), .9); text-wrap: pretty; }
+.m .lines { margin: 0 0 12px; }
+.m .lines > summary { cursor: pointer; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .66); }
+.m .lines > summary::marker, .m .why > summary::marker { color: rgba(var(--ink), .56); }
+.m .why.now > summary::marker { color: rgb(var(--amber)); }
+.m .lines > summary span { margin-left: .6em; color: rgba(var(--ink), .56); }
+.m .lines:not([open]) > summary span { display: none; }
+.m .lines pre { margin: 6px 0 0; padding: 0; font: 14px/1.55 var(--mono); color: rgb(var(--amber)); white-space: pre-wrap; overflow-wrap: anywhere; }
+.m .lines pre .no { display: inline-block; width: 2.6em; color: rgba(var(--ink), .56); -webkit-user-select: none; user-select: none; }
+.m .lines pre .ctx { color: rgba(var(--ink), .7); }
+.m .lines pre s { margin-right: 1ch; color: rgba(var(--ink), .56); text-decoration-thickness: 1px; }
+.m .lines pre .auto { color: rgba(var(--ink), .56); }
+.m .lines pre .auto-n { margin-left: 1.4em; font: italic 15.5px/1 var(--serif); color: rgba(var(--ink), .56); }
+/* the sketch as plain text (no scripts, or no editor): a box of the editor's size that scrolls, so that the step stays short */
+.m .sketch { width: 100%; height: 420px; margin: 0 0 12px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(var(--ink), .025); resize: none; font: 14px/1.5 var(--mono); color: rgba(var(--ink), .86); white-space: pre-wrap; overflow-wrap: anywhere; }
+.m.no-ed .sketch { display: block; }
+.m .slips { list-style: none; margin: 0 0 12px; padding: 0; max-width: 40em; }
+.m .slips li { margin: 0 0 6px; padding-left: 14px; border-left: 2px solid rgba(var(--amber), .7); font-size: 15.5px; line-height: 1.45; color: rgba(var(--ink), .84); text-wrap: pretty; }
+
+/* the practice editor */
+.m .ed-host { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: rgba(var(--ink), .025); }
+.m .ed-host:focus-within { outline: 2px solid rgb(var(--amber)); outline-offset: 3px; }
+.m .ed-host .cm-content:focus-visible { outline: none; }
+.m .ed-host .cm-editor { height: 205px; }
+.m .ed-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin: 0; }
+.m .move p.ed-msg { margin: 0; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .66); }
+.m .move p.ed-msg.ok { font-style: normal; color: rgb(var(--teal)); }
+.m .ed-btns { display: flex; flex: none; gap: 20px; }
+.m .tbtn { min-height: 44px; font-size: 15.5px; color: rgba(var(--ink), .84); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .14s ease-out; }
+.m .tbtn:hover { color: rgb(var(--amber)); }
+
+/* guess, then run: the guess stands where the picture will be */
+.m .run-bar { display: flex; align-items: center; gap: 16px; margin: 10px 0 0; }
+.m .run-go { flex: none; min-width: 92px; height: 44px; padding: 0 18px; border: 1px solid var(--edge); border-radius: 6px; font-size: 19px; color: rgba(var(--ink), .92); transition: background-color .14s ease-out, color .14s ease-out, border-color .14s ease-out; }
+.m .run-go:hover { border-color: rgba(var(--ink), .62); }
+/* next: the change is in, an answer is picked and the sketch is not running yet; or a run that was spoiled has to be made again */
+.m .step.guessed .move.now .stage.asking + .run-bar .run-go, .m .step.spoiled .run-go { border-color: rgb(var(--amber)); color: rgb(var(--amber)); }
+.m .step.guessed .move.now .stage.asking + .run-bar .run-go:hover, .m .step.spoiled .run-go:hover { background: rgb(var(--amber)); color: var(--ground); }
+.m .move p.run-state { margin: 0; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .7); }
+.m .step.spoiled .run-state { color: rgb(var(--amber)); }
+.m .step.spoiled .after { display: none; }
+.m .stage { position: relative; aspect-ratio: 680 / 360; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: var(--ground); }
+.m .stage.asking { aspect-ratio: auto; border: 0; border-radius: 0; overflow: visible; }
+.m .stage canvas { display: block; width: 100% !important; height: 100% !important; }
+.m .stage:focus-visible + .run-bar::after { content: attr(data-key); margin-left: auto; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .7); }
+.m .guess .q { margin: 0 0 14px; max-width: 31em; font-size: 19px; line-height: 1.4; color: rgb(var(--ink)); }
+.m .opts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.m .opts[data-long] { flex-direction: column; align-items: flex-start; }
+.m .opts button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--edge); border-radius: 6px; font-size: 17px; line-height: 1.3; text-align: left; color: rgba(var(--ink), .92); transition: color .14s ease-out, border-color .14s ease-out; }
+.m .opts button:hover { border-color: rgba(var(--ink), .62); }
+.m .opts button[aria-pressed="true"] { border-color: rgba(var(--ink), .86); color: rgb(var(--ink)); background: rgba(var(--ink), .07); }
+.m:not(.js) .opts, .m:not(.js) .after .do { display: none; }
+.m .after { margin: 8px 0 0; }
+.m .move p.do { margin: 0 0 6px; max-width: none; color: rgb(var(--amber)); }
+/* the instruction is amber while it is the thing to do; once the answer stands, it is ink */
+.m .step.told .move p.do { color: rgba(var(--ink), .7); }
+.m.js .step:not(.running) .after { display: none; }
+/* the three lines under the picture are always there, so that a screen reader hears them when they fill */
+.m .move .out p { margin: 6px 0 0; max-width: none; font-size: 17px; }
+.m .move .out p:empty { margin: 0; }
+.m .out .verdict b { font-weight: 600; }
+/* from Run on the answer's line is kept free, so nothing under it moves when the answer comes */
+.m .step.running .move .out p.verdict { min-height: 1.5em; min-height: 1lh; margin: 6px 0 0; }
+.m .move .out p.err { font-style: italic; color: rgb(var(--amber)); }
+/* a look inside the table: its entries, in the order they were made */
+.m .tbl { margin: 10px 0 0; }
+.m .move .out p.tbl-h { display: flex; align-items: baseline; gap: .5em; margin: 0 0 6px; }
+.m .tbl-h code { color: rgba(var(--ink), .62); }
+.m .tbl-n { margin-left: auto; font-variant-numeric: tabular-nums; }
+.m .tbl-n i { color: rgba(var(--ink), .66); }
+.m .move .out p.tbl-k { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px 4px; margin: 0; font: 13px/1.5 var(--mono); }
+.m .tk { padding: 1px 5px; border-radius: 3px; background: rgba(var(--ink), .065); color: rgba(var(--ink), .92); transition: opacity .35s ease-out; }
+.m .tk.sp, .m .tk .sp { font: italic 14.5px/1.3 var(--serif); color: rgba(var(--ink), .7); }
+.m .tk i { font-style: normal; color: rgba(var(--ink), .66); }
+.m .tk.out { opacity: 0; }
+.m .tk.in { animation: m-in 1.8s ease-out; }
+@keyframes m-in { 0%, 40% { color: rgb(216, 163, 90); background: rgba(216, 163, 90, .17); } }
+/* in a large table an entry is a button: pressed, the line under the entries shows what came right after it */
+.m button.tk { min-width: 24px; padding: 3px 5px; text-align: center; transition: opacity .35s ease-out, background-color .14s ease-out, color .14s ease-out; }
+.m button.tk:hover { background: rgba(var(--ink), .17); }
+.m button.tk[aria-pressed="true"], .m .tbl-r b { background: rgba(var(--ink), .86); color: var(--ground); }
+.m button.tk[aria-pressed="true"] .sp, .m .tbl-r b .sp { color: var(--ground); }
+.m .move .out p.tbl-r { min-height: 1.75em; min-height: 1lh; margin: 0 0 7px; font: 13px/1.75 var(--mono); color: rgba(var(--ink), .92); }
+.m .tbl-r > i { font: italic 15.5px/1.3 var(--serif); color: rgba(var(--ink), .66); }
+.m .tbl-r b { margin-right: .5em; padding: 3px 5px; border-radius: 3px; font-weight: 400; }
+.m .tbl-r b + i { margin-right: .5em; font: 13px/1.75 var(--mono); }
+.m .tbl-r > span { margin-right: .9em; white-space: nowrap; }
+.m .tbl-r .sp { font: italic 14.5px/1.3 var(--serif); color: rgba(var(--ink), .7); }
+/* the pictures inside "What happens, and why" and "In class" */
+.m .ill { margin: 10px 0 12px; }
+.m .ill-scroll { overflow-x: auto; }
+/* shown where the page is narrower than the picture's 520 px (two times 20 px of padding stand beside it) */
+.m .ill p.ill-wide { display: none; margin: 6px 0 0; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .6); }
+@media (max-width: 559px) { .m .ill p.ill-wide { display: block; } }
+.m .ill svg { display: block; width: 100%; min-width: 520px; max-width: 680px; height: auto; }
+
+/* what happens, and why */
+.m .why > summary { margin: 0; cursor: pointer; }
+.m summary { -webkit-user-select: none; user-select: none; }
+.m .why > summary i { margin-left: .5em; font-size: 15.5px; color: rgba(var(--ink), .56); }
+.m .why[open] > summary i { display: none; }
+.m .why dl { margin: 10px 0 0; }
+.m .why dl > div { display: grid; grid-template-columns: 8em 1fr; align-items: baseline; margin: 0 0 8px; }
+.m .why dt { font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .56); }
+.m .why dd { margin: 0; max-width: 34em; color: rgba(var(--ink), .92); text-wrap: pretty; }
+.m:not(.js) .ed, .m:not(.js) .run, .m:not(.js) .out { display: none; }
+
+/* in class, and what the page is built on */
+.m .prose { padding: 0 0 18px; }
+.m .prose p { margin: 0 0 10px; max-width: 33em; color: rgba(var(--ink), .9); text-wrap: pretty; }
+.m .prose p.sub { margin-bottom: 18px; font-size: 19px; line-height: 1.45; color: rgba(var(--ink), .74); }
+.m .prose h3 { margin: 26px 0 8px; font-size: 21px; line-height: 1.25; font-weight: 400; }
+.m .prose ol { margin: 0 0 14px; padding: 0 0 0 1.3em; max-width: 33em; }
+.m .prose li { margin: 0 0 6px; padding-left: .3em; color: rgba(var(--ink), .9); text-wrap: pretty; }
+.m .prose li::marker { color: rgba(var(--ink), .6); font-variant-numeric: tabular-nums; }
+.m .prose blockquote { margin: 0 0 12px; padding: 2px 0 2px 18px; border-left: 2px solid rgba(var(--amber), .7); max-width: 34em; }
+.m .prose blockquote p { margin: 0; font-style: italic; color: rgba(var(--ink), .94); }
+.m .prose table { width: 100%; margin: 4px 0 14px; border-collapse: collapse; }
+.m .prose th { padding: 0 18px 8px 0; text-align: left; vertical-align: bottom; font-size: 15.5px; font-weight: 400; font-style: italic; color: rgba(var(--ink), .56); }
+.m .prose td { padding: 9px 18px 9px 0; border-top: 1px solid var(--rule); vertical-align: baseline; font-size: 15.5px; line-height: 1.42; color: rgba(var(--ink), .9); }
+.m .prose th:last-child, .m .prose td:last-child { padding-right: 0; }
+.m .prose td.w { width: 27%; color: rgb(var(--ink)); }
+.m .prose td.h { width: 33%; }
+.m .prose td.s { color: rgba(var(--ink), .7); }
+.m .prose td.s a { overflow-wrap: anywhere; }
+.m .prose dl { margin: 0 0 12px; }
+.m .prose dl > div { display: grid; grid-template-columns: 9em 1fr; align-items: baseline; margin: 0 0 8px; }
+.m .prose dt { font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .56); }
+.m .prose dd { margin: 0; max-width: 33em; color: rgba(var(--ink), .9); text-wrap: pretty; }
+.m .prose .colophon { margin: 22px 0 0; font-size: 15.5px; font-style: italic; color: rgba(var(--ink), .56); }
+
+.m .foot { position: relative; display: flex; justify-content: space-between; gap: 20px; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--rule); }
+/* when the step is done the next thing is Next: the bar stands at that button, wherever the button is */
+.m .foot.now button.next { position: relative; }
+.m .foot.now button.next::before { content: ""; position: absolute; left: -12px; top: 12px; bottom: 12px; width: 2px; background: rgb(var(--amber)); }
+.m .foot button { min-height: 44px; font-size: 17px; text-align: left; color: rgba(var(--ink), .86); transition: color .14s ease-out; }
+.m .foot.now button.next { color: rgb(var(--amber)); }
+.m .foot button.back { color: rgba(var(--ink), .62); }
+.m .foot button:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+@media (max-width: 620px) {
+  .m { padding: 28px 20px 20px; }
+  .m h1 { font-size: 32px; }
+  .m .step-h h2 { font-size: 25px; }
+  .m .guess .q { font-size: 17px; }
+  .m .foot { flex-direction: column; align-items: flex-start; gap: 0; }
+  .m .why > summary i { display: block; margin: 2px 0 0 1.25em; }
+  .m .steps li.gap { margin-left: 0; }
+  .m .move.now::before { left: -10px; }
+  .m .why dl > div, .m .prose dl > div { grid-template-columns: 1fr; }
+  .m .ed-bar, .m .move > h3 { flex-wrap: wrap; }
+  .m .prose table, .m .prose tbody, .m .prose tr, .m .prose td, .m .prose td.w, .m .prose td.h { display: block; width: auto; }
+  .m .prose thead { display: none; }
+  .m .prose td { border-top: 0; padding: 0 0 4px; }
+  .m .prose tr { padding: 10px 0; border-top: 1px solid var(--rule); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m * { transition: none !important; }
+  .m .tk.in { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="m">
+  <nav class="home" aria-label="Week 13"><a href="./">Week 13 demo guide</a></nav>
+  <h1>Checks itself, then gets fooled</h1>
+  <p class="lede">One sketch, five changes. Type each one, guess what it will do, run it, and see why.</p>
+  <p class="nojs">The editor and the running sketch need the scripts of this page. While they load, and without them, you see every step below as text.</p>
+
+  <nav class="steps" aria-label="Steps"><ol><li><button type="button">0</button></li><li><button type="button">1</button></li><li><button type="button">2</button></li><li><button type="button">3</button></li><li><button type="button">4</button></li><li><button type="button">5</button></li><li class="txt gap"><button type="button">In class</button><button type="button">Built on</button></li></ol></nav>
+
+  <figure class="fig">
+    <div class="fig-scroll">
+    <svg viewBox="0 0 680 262" width="680" height="262" role="img" aria-labelledby="fig-t">
+      <title id="fig-t">How the sketch works, step by step</title>
+      <desc id="fig-d">Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column. The count, a box under the table, shows how many entries the table has. When the machine's word has no entry, it picks from its own column. On a click, the if-line reads the count. New in this step: under 10, learn() gets the poem as one text, not as a list of words. Otherwise it gets the machine column.</desc>
+
+      <!-- lines first, then boxes. Each part: data-c = the change that adds it (0: in the sketch as pasted),
+           data-a = the first step it is shown at when that differs, data-z = the last step it is shown at.
+           The poem box carries both of its names in the code: the text `poem` and its list `words`. -->
+      <g data-c="0">
+        <path class="ln" d="M116,80 H138"/><path class="hd" d="M144,80 l-8,-3 v6 z"/>
+        <text class="lb c" x="130" y="44" data-c="0" data-z="1">at the start</text>
+        <text class="lb c" x="130" y="44" data-c="0" data-a="3">at the start</text>
+        <g data-p="learn-table"><path class="ln" d="M256,80 H278"/><path class="hd" d="M284,80 l-8,-3 v6 z"/></g>
+        <path class="ln" d="M396,80 H418"/><path class="hd" d="M424,80 l-8,-3 v6 z"/>
+        <path class="ln" d="M536,80 H558"/><path class="hd" d="M564,80 l-8,-3 v6 z"/>
+      </g>
+      <g data-c="0" data-a="2" data-z="2">
+        <path class="ln dash" d="M60,52 V34 Q60,26 68,26 H472 Q480,26 480,34 V45"/><path class="hd" d="M480,52 l-3,-8 h6 z"/>
+        <text class="lb c" x="270" y="17">when its word has no entry</text>
+      </g>
+      <g data-c="3">
+        <path class="ln dash" d="M620,52 V34 Q620,26 612,26 H488 Q480,26 480,34 V45"/><path class="hd" d="M480,52 l-3,-8 h6 z"/>
+        <text class="lb c" x="548" y="17">when its word has no entry</text>
+      </g>
+      <g data-c="2" data-z="3" data-p="click">
+        <path class="ln" d="M620,108 V220 Q620,228 612,228 H208 Q200,228 200,220 V115"/><path class="hd" d="M200,108 l-3,8 h6 z"/>
+      </g>
+      <g data-c="2" data-a="4" data-p="click">
+        <path class="ln" d="M620,108 V220 Q620,228 612,228 H208 Q200,228 200,220 V203"/><path class="hd" d="M200,196 l-3,8 h6 z"/>
+      </g>
+      <text class="lb c" x="410" y="250" data-c="2">on a click</text>
+      <g data-c="1">
+        <path class="ln" d="M340,108 V141"/><path class="hd" d="M340,148 l-3,-8 h6 z"/>
+        <rect class="box" x="284" y="148" width="112" height="48" rx="6"/>
+        <text class="nm" x="340" y="169">The count</text>
+        <text class="cn" x="340" y="186">.length</text>
+      </g>
+      <g data-c="4">
+        <g data-p="count-if"><path class="ln" d="M284,172 H263"/><path class="hd" d="M256,172 l8,-3 v6 z"/></g>
+        <g data-p="if-learn"><path class="ln" d="M200,148 V115"/><path class="hd" d="M200,108 l-3,8 h6 z"/></g>
+        <g data-p="poem-if"><path class="ln" d="M60,108 V164 Q60,172 68,172 H137"/><path class="hd" d="M144,172 l-8,-3 v6 z"/></g>
+        <rect class="box" x="144" y="148" width="112" height="48" rx="6"/>
+        <text class="nm" x="200" y="169">The if-line</text>
+        <text class="cn" x="200" y="186" data-gate="0">&lt; 10</text>
+        <text class="lb" x="72" y="127" data-gate="68">if under 10:</text>
+      </g>
+      <text class="lk" x="72" y="144" data-c="4" data-z="4">t = words</text>
+      <text class="lk" x="72" y="144" data-c="5">t = poem</text>
+
+      <g data-c="0">
+        <rect class="box" x="4" y="52" width="112" height="56" rx="6"/>
+        <text class="nm" x="60" y="77">The poem</text><text class="cn" x="60" y="95">poem, words</text>
+        <rect class="box" x="144" y="52" width="112" height="56" rx="6"/>
+        <text class="nm" x="200" y="77">Learning</text><text class="cn" x="200" y="95">learn(t)</text>
+        <rect class="box" x="284" y="52" width="112" height="56" rx="6"/>
+        <text class="nm" x="340" y="77">The table</text><text class="cn" x="340" y="95">chain</text>
+        <rect class="box" x="424" y="52" width="112" height="56" rx="6"/>
+        <text class="nm" x="480" y="77">The machine</text><text class="cn" x="480" y="95">cur</text>
+        <rect class="box" x="564" y="52" width="112" height="56" rx="6"/>
+        <text class="nm" x="620" y="77">Its column</text><text class="cn" x="620" y="95">lineB</text>
+      </g>
+
+      <g class="tag" data-a="1" data-z="1"><rect x="362" y="126" width="34" height="16" rx="2"/><text x="379" y="138">new</text></g>
+      <g class="tag" data-a="2" data-z="2"><rect x="452" y="238" width="34" height="16" rx="2"/><text x="469" y="250">new</text></g>
+      <g class="tag" data-a="3" data-z="3"><rect x="640" y="5" width="34" height="16" rx="2"/><text x="657" y="17">new</text></g>
+      <g class="tag" data-a="4" data-z="4"><rect x="222" y="126" width="34" height="16" rx="2"/><text x="239" y="138">new</text></g>
+      <g class="tag" data-a="5" data-z="5"><rect x="150" y="115" width="34" height="16" rx="2"/><text x="167" y="127">new</text></g>
+    </svg>
+    </div>
+    <figcaption>The sketch after all five changes.</figcaption>
+  </figure>
+
+  <section class="step" data-name="0. The sketch as you paste it">
+    <header class="step-h"><h2><span class="step-n">0</span>The sketch as you paste it</h2></header>
+    <div class="fig-slot"></div>
+    <div class="move"><h3><span class="mv">Read</span><button type="button" class="tbtn ed-open">Back to the code</button></h3><p class="where">This is the whole sketch: 85 lines. Find the names from the diagram in it: <code class="lit">poem</code>, <code class="lit">words</code>, <code class="lit">learn</code>, <code class="lit">chain</code>, <code class="lit">cur</code> and <code class="lit">lineB</code>.</p><textarea class="static sketch" readonly spellcheck="false" rows="87" aria-label="The code of the sketch">let poem =
+  "Betty Botter bought some butter but, said she, the butter's bitter. " +
+  "If I put it in my batter, it will make my batter bitter. " +
+  "But a bit of better butter will make my bitter batter better. " +
+  "So she bought some better butter, better than the bitter butter, " +
+  "put it in her bitter batter, made her bitter batter better. " +
+  "So 't was better Betty Botter bought some better butter.";
+
+let words = [], chain = {}, spot = {};
+let lineA = [], lineB = [];
+let a = 0, cur = "betty", prev = "betty";
+
+function setup() {
+  createCanvas(680, 360);
+  textFont("Courier New");
+  words = splitTokens(poem, " ,.'").map((w) =&gt; w.toLowerCase());
+  learn(words);
+}
+
+// learning: empty the table, then note for every word in t which word came next
+function learn(t) {
+  chain = {};
+  for (let i = 0; i &lt; t.length - 1; i++) {
+    if (!chain[t[i]]) chain[t[i]] = [];
+    chain[t[i]].push(t[i + 1]);
+  }
+  cur = t[0];
+}
+
+// each word gets its own place on the ring, the first time it is seen
+function place(w) {
+  if (!(w in spot)) spot[w] = Object.keys(spot).length;
+  let angle = spot[w] * 2.4;
+  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));
+}
+
+function draw() {
+  background(14, 15, 18);
+
+  if (frameCount % 14 === 0) {
+    lineA.push(words[a++ % words.length]);
+    if (lineA.length &gt; 6) lineA.shift();
+  }
+  if (frameCount % 15 === 0) {
+    prev = cur;
+    cur = random(chain[cur] || words);
+    lineB.push(cur);
+    if (lineB.length &gt; 6) lineB.shift();
+  }
+  let match = lineA.length &amp;&amp; lineB.length &amp;&amp; lineA[lineA.length - 1] === lineB[lineB.length - 1];
+
+  // the table: a dot for each word, a line to each word that followed it
+  stroke(95, 184, 166, 70);
+  fill(95, 184, 166);
+  for (let w in chain) {
+    let p = place(w);
+    for (let n of chain[w]) {
+      let q = place(n);
+      line(p.x, p.y, q.x, q.y);
+    }
+    circle(p.x, p.y, 5);
+  }
+
+  // the poem is read in order (white ring); the machine walks its lines (dot)
+  let r = place(lineA[lineA.length - 1] || "betty");
+  noFill();
+  stroke(234, 230, 223);
+  circle(r.x, r.y, 22);
+  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;
+  noStroke();
+  fill(match ? color(216, 163, 90) : color(95, 184, 166));
+  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);
+
+  textSize(14);
+  fill(234, 230, 223);
+  text("the poem", 370, 104);
+  fill(95, 184, 166);
+  text("the machine", 530, 104);
+  text("its table: a dot per word, a line to each next word", 20, 348);
+  textSize(22);
+  fill(match ? color(216, 163, 90) : color(234, 230, 223));
+  for (let i = 0; i &lt; lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);
+  fill(match ? color(216, 163, 90) : color(95, 184, 166));
+  for (let i = 0; i &lt; lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);
+}
+</textarea><div class="ed-slot"></div></div>
+    <div class="move"><h3><span class="mv">Guess, then run</span></h3><div class="fig-run"></div><div class="guess-home"><div class="guess"><p class="q">The machine has just said <code class="lit">better</code>. <span class="ask">What can it say next?</span></p><div class="opts" data-right="1" data-long><button type="button">Any word of the poem</button><button type="button">Only a word that came right after <code class="lit">better</code> in the poem</button><button type="button">The next word of the poem</button></div><p class="static">Answer: Only a word that came right after <code class="lit">better</code> in the poem.</p></div></div><div class="run-slot"></div><div class="after"><p class="do">Watch for a few seconds.</p></div><div class="out-slot"></div></div>
+    <details class="move why"><summary><span class="mv">What happens, and why</span> <i>Say it in your own words first, then open this.</i></summary><div class="ill"><div class="ill-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" width="680" height="200" role="img" aria-labelledby="ring-title ring-desc" font-family="Baskerville,'Baskerville Old Face','Libre Baskerville',Georgia,serif"><title id="ring-title">From the table to the big ring</title><desc id="ring-desc">Left, the poem: …but a bit of better butter will make my bitter batter better…, with better underlined. Middle, the table's entry for better: 7 next words, butter, so, butter, than, so, betty, butter; 3 of 7 are butter. Right, the big ring at its real positions: the better dot with one line to each next word, the butter line drawn three times. The small white ring is the poem's word; the moving dot is the machine.</desc><text x="4" y="18" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">the poem</text><text x="172" y="18" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">the table</text><text x="388" y="18" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">the big ring</text><text x="4" y="52" font-size="15" fill="rgba(234,230,223,.82)" font-style="italic">…but a bit of</text><text x="4" y="75" font-size="15" fill="rgba(234,230,223,.82)" font-style="italic"><tspan text-decoration="underline" fill="rgb(234,230,223)">better</tspan> butter will</text><text x="4" y="98" font-size="15" fill="rgba(234,230,223,.82)" font-style="italic">make my bitter</text><text x="4" y="121" font-size="15" fill="rgba(234,230,223,.82)" font-style="italic">batter better…</text><rect x="172" y="34" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.42)" stroke-width="1"/><text x="200.5" y="50.3" font-size="12.5" fill="rgb(234,230,223)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">better</text><text x="239" y="51" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">→ 7 next words</text><rect x="172" y="72" width="55" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="199.5" y="88.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">butter</text><rect x="231" y="72" width="25" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="243.5" y="88.3" font-size="12.5" fill="rgba(234,230,223,.82)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">so</text><rect x="260" y="72" width="55" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="287.5" y="88.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">butter</text><rect x="319" y="72" width="40" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="339" y="88.3" font-size="12.5" fill="rgba(234,230,223,.82)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">than</text><rect x="172" y="102" width="25" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="184.5" y="118.3" font-size="12.5" fill="rgba(234,230,223,.82)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">so</text><rect x="201" y="102" width="48" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="225" y="118.3" font-size="12.5" fill="rgba(234,230,223,.82)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">betty</text><rect x="253" y="102" width="55" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="280.5" y="118.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">butter</text><text x="172" y="152" font-size="14" fill="rgb(95,184,166)" font-style="italic">3 of 7 are butter</text><path d="M542.0 107.0L408.2 159.0M542.0 107.0L408.2 159.0M408.2 159.0L471.7 30.3M408.2 159.0L471.7 30.3M471.7 30.3L511.8 168.1M471.7 30.3L511.8 168.1M471.7 30.3L511.8 168.1M511.8 168.1L389.2 93.6M511.8 168.1L530.0 65.7M511.8 168.1L530.0 65.7M389.2 93.6L445.0 181.4M389.2 93.6L429.5 38.7M389.2 93.6L537.3 133.4M389.2 93.6L530.0 65.7M389.2 93.6L393.8 136.4M445.0 181.4L497.7 37.3M445.0 181.4L488.0 180.5M497.7 37.3L398.4 68.4M398.4 68.4L540.2 90.5M398.4 68.4L471.7 30.3M540.2 90.5L389.2 93.6M540.2 90.5L420.7 170.0M429.5 38.7L420.7 170.0M420.7 170.0L455.1 30.6M420.7 170.0L445.0 181.4M420.7 170.0L523.8 156.7M420.7 170.0L389.2 93.6M420.7 170.0L523.8 156.7M420.7 170.0L523.8 156.7M455.1 30.6L388.1 110.1M388.1 110.1L393.8 136.4M393.8 136.4L519.6 52.7M393.8 136.4L519.6 52.7M519.6 52.7L461.4 183.9M519.6 52.7L537.3 133.4M519.6 52.7L461.4 183.9M461.4 183.9L415.7 47.8M461.4 183.9L541.3 117.3M415.7 47.8L523.8 156.7M415.7 47.8L523.8 156.7M415.7 47.8L420.7 170.0M523.8 156.7L519.6 52.7M523.8 156.7L420.7 170.0M523.8 156.7L530.0 65.7M523.8 156.7L401.8 150.9M523.8 156.7L530.0 65.7M537.3 133.4L482.0 31.9M537.3 133.4L482.0 31.9M482.0 31.9L415.7 47.8M482.0 31.9L415.7 47.8M488.0 180.5L503.2 173.8M503.2 173.8L391.7 83.5M391.7 83.5L530.0 65.7M534.9 74.8L398.4 68.4M534.9 74.8L439.0 34.5M435.2 178.0L540.2 90.5M541.3 117.3L420.7 170.0M541.3 117.3L420.7 170.0M401.8 150.9L541.3 117.3M439.0 34.5L533.1 142.9M533.1 142.9L530.0 65.7" fill="none" stroke="rgb(95,184,166)" stroke-opacity=".1" stroke-width="1"/><line x1="530.0" y1="65.7" x2="389.2" y2="93.6" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><line x1="530.0" y1="65.7" x2="534.9" y2="74.8" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><line x1="530.0" y1="65.7" x2="389.2" y2="93.6" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><line x1="530.0" y1="65.7" x2="435.2" y2="178.0" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><line x1="530.0" y1="65.7" x2="534.9" y2="74.8" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><line x1="530.0" y1="65.7" x2="542.0" y2="107.0" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><line x1="530.0" y1="65.7" x2="389.2" y2="93.6" stroke="rgb(95,184,166)" stroke-opacity=".4" stroke-width="1.2"/><circle cx="542" cy="107" r="3" fill="rgb(95,184,166)"/><circle cx="408.2" cy="159" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="471.7" cy="30.3" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="511.8" cy="168.1" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="389.2" cy="93.6" r="3" fill="rgb(95,184,166)"/><circle cx="445" cy="181.4" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="497.7" cy="37.3" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="398.4" cy="68.4" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="540.2" cy="90.5" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="429.5" cy="38.7" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="420.7" cy="170" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="455.1" cy="30.6" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="388.1" cy="110.1" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="393.8" cy="136.4" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="519.6" cy="52.7" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="461.4" cy="183.9" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="415.7" cy="47.8" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="523.8" cy="156.7" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="537.3" cy="133.4" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="482" cy="31.9" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="488" cy="180.5" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="503.2" cy="173.8" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="391.7" cy="83.5" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="530" cy="65.7" r="3" fill="rgb(95,184,166)"/><circle cx="534.9" cy="74.8" r="3" fill="rgb(95,184,166)"/><circle cx="435.2" cy="178" r="3" fill="rgb(95,184,166)"/><circle cx="541.3" cy="117.3" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="401.8" cy="150.9" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="439" cy="34.5" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="533.1" cy="142.9" r="1.8" fill="rgb(95,184,166)" fill-opacity=".45"/><circle cx="503.2" cy="173.8" r="6" fill="none" stroke="rgb(234,230,223)" stroke-width="1.2"/><circle cx="480.7" cy="75.4" r="4.5" fill="rgb(95,184,166)"/><text x="536" y="59.7" font-size="12.5" fill="rgb(95,184,166)" font-family="'Courier New',Courier,ui-monospace,monospace" paint-order="stroke" stroke="#0e0f12" stroke-width="3" stroke-linejoin="round">better</text><text x="542.9" y="83.8" font-size="12.5" fill="rgb(95,184,166)" font-family="'Courier New',Courier,ui-monospace,monospace" paint-order="stroke" stroke="#0e0f12" stroke-width="3" stroke-linejoin="round">so</text><text x="550" y="111" font-size="12.5" fill="rgb(95,184,166)" font-family="'Courier New',Courier,ui-monospace,monospace" paint-order="stroke" stroke="#0e0f12" stroke-width="3" stroke-linejoin="round">betty</text><text x="396.2" y="107.6" font-size="12.5" fill="rgb(95,184,166)" font-family="'Courier New',Courier,ui-monospace,monospace" paint-order="stroke" stroke="#0e0f12" stroke-width="3" stroke-linejoin="round">butter</text><text x="428.2" y="182" font-size="12.5" fill="rgb(95,184,166)" text-anchor="end" font-family="'Courier New',Courier,ui-monospace,monospace" paint-order="stroke" stroke="#0e0f12" stroke-width="3" stroke-linejoin="round">than</text><circle cx="563" cy="126" r="6" fill="none" stroke="rgb(234,230,223)" stroke-width="1.2"/><text x="576" y="131" font-size="14" fill="rgba(234,230,223,.82)">white ring =</text><text x="576" y="149" font-size="14" fill="rgba(234,230,223,.82)">the poem’s word</text><circle cx="563" cy="166" r="4.5" fill="rgb(95,184,166)"/><text x="576" y="171" font-size="14" fill="rgba(234,230,223,.82)">moving dot =</text><text x="576" y="189" font-size="14" fill="rgba(234,230,223,.82)">the machine</text></svg></div><p class="ill-wide">This picture is wider than the window: scroll it sideways.</p></div><dl><div><dt>You should see</dt><dd>Two columns: the poem in order, and the machine column: the last six words the machine said (<code class="lit">lineB</code> in the code). Amber means the newest word is the same in both columns. The words <code class="lit">s</code> and <code class="lit">t</code> come from <code class="lit">butter's</code> and <code class="lit">'t</code>.</dd></div><div><dt>Why</dt><dd><code class="lit">learn()</code> reads the poem once and notes, for every word, the words that came right after it. That is the table. The big ring draws it: a dot for each word, a line to each word that followed it. Every 15 frames, line&nbsp;46 looks up the machine’s current word and picks one of those at random. It never looks further back than one word.</dd></div></dl></details>
+  </section>
+
+  <section class="step" data-name="1. It counts its own table">
+    <header class="step-h"><h2><span class="step-n">1</span>It counts its own table</h2><p class="so-far">So far: the machine picks each next word from the table.</p></header>
+    <div class="fig-slot"></div>
+    <div class="move"><h3><span class="mv">Type</span><span class="kind">54 keys, a change to the logic</span><button type="button" class="tbtn ed-open">Back to the code</button></h3><p class="where">Line&nbsp;84 is too long for one row. Click just after <code class="lit">i);</code> on its last row, press Enter and type the line.</p><details class="lines" open><summary>The lines to type <span>Hide these to type from memory.</span></summary><pre><span class="no">85</span>text("words: " + Object.keys(chain).length, 370, 56);</pre></details><div class="ed-slot"></div></div>
+    <div class="move"><h3><span class="mv">Guess, then run</span></h3><div class="fig-run"></div><div class="guess-home"><div class="guess"><p class="q">The new line shows <code class="lit">Object.keys(chain).length</code>: how many words have an entry in the table. The poem has 69 words. <span class="ask">Which number will it show?</span></p><div class="opts" data-right="1"><button type="button">69</button><button type="button">30</button><button type="button">6</button></div><p class="static">Answer: 30.</p></div></div><div class="run-slot"></div><div class="after"><p class="do">Nothing to click yet.</p></div><div class="out-slot"></div></div>
+    <details class="move why"><summary><span class="mv">What happens, and why</span> <i>Say it in your own words first, then open this.</i></summary><dl><div><dt>You should see</dt><dd><code class="lit">words: 30</code> above the two columns. This number is the count. It does not change yet.</dd></div><div><dt>Why</dt><dd>The table has one entry for each different word, and the poem’s 69 words are 30 different ones. <code class="lit">Object.keys(chain)</code> lists the words that have an entry, and <code class="lit">.length</code> counts them. The sketch now shows one fact about its own table.</dd></div></dl></details>
+  </section>
+
+  <section class="step" data-name="2. It relearns from what it just said">
+    <header class="step-h"><h2><span class="step-n">2</span>It relearns from what it just said</h2><p class="so-far">So far: the count shows 30, and nothing changes it.</p></header>
+    <div class="fig-slot"></div>
+    <div class="move"><h3><span class="mv">Type</span><span class="kind">52 keys, a change to the logic</span><button type="button" class="tbtn ed-open">Back to the code</button></h3><p class="where">Click just after the <code class="lit">}</code> on line&nbsp;86, the end of <code class="lit">draw()</code>. Press Enter twice and type the three lines. After <code class="lit">learn(t);</code> you stop.</p><details class="lines" open><summary>The lines to type <span>Hide these to type from memory.</span></summary><pre><span class="no">88</span>function mousePressed() {<span class="auto-n">with a capital P</span>
+<span class="no">89</span>  let t = lineB;
+<span class="no">90</span>  learn(t);
+<span class="no">91</span><span class="auto">}</span><span class="auto-n">the editor adds this</span></pre></details><div class="ed-slot"></div></div>
+    <div class="move"><h3><span class="mv">Guess, then run</span></h3><div class="fig-run"></div><div class="guess-home"><div class="guess"><p class="q">A click now makes <code class="lit">learn()</code> read the machine column, and nothing else. <span class="ask">What is the largest number the count can show right after the click?</span></p><div class="opts" data-right="2"><button type="button">30, as before</button><button type="button">6</button><button type="button">5</button></div><p class="static">Answer: 5.</p></div></div><div class="run-slot"></div><div class="after"><p class="do">As soon as the machine column holds six words, click the canvas once.</p></div><div class="out-slot"></div></div>
+    <details class="move why"><summary><span class="mv">What happens, and why</span> <i>Say it in your own words first, then open this.</i></summary><dl><div><dt>You should see</dt><dd>The count falls to 5 or fewer, and only that many dots stay on the big ring. The small white ring can now stand on an empty spot: the poem’s word is not in the table. Often the machine column shows other poem words again after a few seconds.</dd></div><div><dt>Why</dt><dd>p5 calls <code class="lit">mousePressed()</code> on every click. <code class="lit">learn()</code> empties the table and fills it again from the six words. Only the first five have a next word there, so there are five entries at most. Poem words can come back because line&nbsp;46 picks from the whole poem when the machine’s word has no entry. That is the dashed line.</dd></div></dl></details>
+  </section>
+
+  <section class="step" data-name="3. It hears only its own words">
+    <header class="step-h"><h2><span class="step-n">3</span>It hears only its own words</h2><p class="so-far">So far: a click leaves the table with 5 entries or fewer. After that, poem words can still come back.</p></header>
+    <div class="fig-slot"></div>
+    <div class="move"><h3><span class="mv">Type</span><span class="kind">5 keys, a change to the data</span><button type="button" class="tbtn ed-open">Back to the code</button></h3><p class="where">Line&nbsp;46: double-click <code class="lit">words</code> and type <code class="lit">lineB</code> over it.</p><details class="lines" open><summary>The lines to type <span>Hide these to type from memory.</span></summary><pre><span class="no">46</span><span class="ctx">cur = random(chain[cur] || </span><s>words</s>lineB<span class="ctx">);</span></pre></details><div class="ed-slot"></div></div>
+    <div class="move"><h3><span class="mv">Guess, then run</span></h3><div class="fig-run"></div><div class="guess-home"><div class="guess"><p class="q">When the machine’s word has no entry, it now picks from <code class="lit">lineB</code>, the machine column. <span class="ask">After a click, which words can it still say?</span></p><div class="opts" data-right="1" data-long><button type="button">Any word of the poem</button><button type="button">Only words that were in the machine column at the click</button><button type="button">No words at all</button></div><p class="static">Answer: Only words that were in the machine column at the click.</p></div></div><div class="run-slot"></div><div class="after"><p class="do">Wait for six words and click once. Watch the machine column. When it shows one word six times, or keeps going round the same few words, click again.</p></div><div class="out-slot"></div></div>
+    <details class="move why"><summary><span class="mv">What happens, and why</span> <i>Say it in your own words first, then open this.</i></summary><div class="ill"><div class="ill-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" width="680" height="220" role="img" aria-labelledby="echo-title echo-desc" font-family="Baskerville,'Baskerville Old Face','Libre Baskerville',Georgia,serif"><title id="echo-title">Change 3: it hears only its own words</title><desc id="echo-desc">Three panels. For example, at a click the machine column is better butter will make my bitter, so the table gets 5 entries and bitter has none. When its word has no entry, the machine picks from lineB, so copies of bitter build up: make my bitter bitter my bitter. Most often the column ends as bitter six times, and the second click gives words: 1. One word six times within 15 seconds in 163 of 200 runs; in 21 the column held two different words, and in 16 five.</desc><rect x="2" y="2" width="210" height="180" rx="6" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><rect x="235" y="2" width="210" height="180" rx="6" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><rect x="468" y="2" width="210" height="180" rx="6" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><path d="M215,92 H226" fill="none" stroke="rgba(234,230,223,.42)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M232,92 l-7,-3.2 v6.4 z" fill="rgba(234,230,223,.42)"/><path d="M448,92 H459" fill="none" stroke="rgba(234,230,223,.42)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M465,92 l-7,-3.2 v6.4 z" fill="rgba(234,230,223,.42)"/><text x="14" y="24" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">for example, at a click</text><text x="14" y="44" font-size="12.5" fill="rgba(234,230,223,.62)" font-family="'Courier New',Courier,ui-monospace,monospace">lineB</text><rect x="14" y="50" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="42.5" y="66.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">better</text><rect x="76" y="50" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="104.5" y="66.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">butter</text><rect x="138" y="50" width="42" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="159" y="66.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">will</text><rect x="14" y="78" width="42" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="35" y="94.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">make</text><rect x="61" y="78" width="27" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="74.5" y="94.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">my</text><rect x="93" y="78" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="121.5" y="94.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><text x="14" y="122" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">the table: 5 entries</text><rect x="14" y="128" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="42.5" y="144.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">better</text><rect x="76" y="128" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="104.5" y="144.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">butter</text><rect x="138" y="128" width="42" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="159" y="144.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">will</text><rect x="14" y="156" width="42" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="35" y="172.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">make</text><rect x="61" y="156" width="27" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="74.5" y="172.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">my</text><rect x="93" y="156" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.42)" stroke-width="1" stroke-dasharray="3 3"/><text x="121.5" y="172.3" font-size="12.5" fill="rgba(234,230,223,.62)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><text x="156" y="172" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">no entry</text><text x="247" y="24" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">when its word has no entry,</text><text x="247" y="42" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">it picks from <tspan font-family="'Courier New',Courier,ui-monospace,monospace" font-style="normal" font-size="12.5">lineB</tspan></text><rect x="247" y="54" width="92" height="26" rx="6" fill="rgba(234,230,223,.055)" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="293" y="72" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">the machine</text><path d="M340,67 H364" fill="none" stroke="rgba(234,230,223,.42)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M371,67 l-7,-3.2 v6.4 z" fill="rgba(234,230,223,.42)"/><rect x="372" y="54" width="62" height="26" rx="6" fill="rgba(234,230,223,.055)" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="403" y="71.5" font-size="12.5" fill="rgba(234,230,223,.92)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">lineB</text><path d="M403,81 V92 H293 V88" fill="none" stroke="rgb(95,184,166)" stroke-width="1.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/><path d="M293,81 l-3.2,7 h6.4 z" fill="rgb(95,184,166)"/><rect x="247" y="104" width="42" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="268" y="120.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">make</text><rect x="294" y="104" width="27" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="307.5" y="120.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">my</text><rect x="326" y="104" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="354.5" y="120.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="247" y="132" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="275.5" y="148.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="309" y="132" width="27" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="322.5" y="148.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">my</text><rect x="341" y="132" width="57" height="24" rx="4" fill="rgba(234,230,223,.035)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="369.5" y="148.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><text x="247" y="174" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">copies of bitter build up</text><text x="480" y="24" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">most often</text><rect x="480" y="34" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="508.5" y="50.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="542" y="34" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="570.5" y="50.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="604" y="34" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="632.5" y="50.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="480" y="62" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="508.5" y="78.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="542" y="62" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="570.5" y="78.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><rect x="604" y="62" width="57" height="24" rx="4" fill="rgba(95,184,166,.16)" stroke="rgb(95,184,166)" stroke-width="1"/><text x="632.5" y="78.3" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">bitter</text><path d="M485,100 V119" fill="none" stroke="rgba(234,230,223,.42)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M485,126 l-3.2,-7 h6.4 z" fill="rgba(234,230,223,.42)"/><text x="498" y="117" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">second click</text><text x="480" y="152" font-size="22" fill="rgb(95,184,166)" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">words: 1</text><text x="480" y="172" font-size="12.5" fill="rgba(234,230,223,.62)" font-family="'Courier New',Courier,ui-monospace,monospace">bitter → bitter ×5</text><rect x="2" y="190" width="676" height="28" rx="6" fill="rgba(234,230,223,.055)" stroke="none" stroke-width="1"/><text x="14" y="209" font-size="14" fill="rgba(234,230,223,.92)">One word six times within 15 s: 163 of 200 runs</text><text x="666" y="209" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="end" font-style="italic">two different words in 21 runs, five in 16</text></svg></div><p class="ill-wide">This picture is wider than the window: scroll it sideways.</p></div><dl><div><dt>Why</dt><dd>After the click, the table and <code class="lit">lineB</code> both hold only the machine’s own words, so it cannot reach any other word. Most often the sixth word has no entry. Each time the machine comes to it, it picks from the column, and picking that word again puts one more copy of it there. So it grows more likely each time, until the column holds nothing else. When the sixth word is also one of the first five, every word has an entry, and the machine goes round the same few words.</dd></div></dl></details>
+  </section>
+
+  <section class="step" data-name="4. My if-line sends it back to the poem">
+    <header class="step-h"><h2><span class="step-n">4</span>My if-line sends it back to the poem</h2><p class="so-far">So far: after a click the machine hears only its own words, and most often ends on one word.</p></header>
+    <div class="fig-slot"></div>
+    <div class="move"><h3><span class="mv">Type</span><span class="kind">47 keys, a change to the logic</span><button type="button" class="tbtn ed-open">Back to the code</button></h3><p class="where">Click at the end of line&nbsp;89 (<code class="lit">let t = lineB;</code>), press Enter and type the line.</p><details class="lines" open><summary>The lines to type <span>Hide these to type from memory.</span></summary><pre><span class="no">90</span>if (Object.keys(chain).length &lt; 10) t = words;</pre></details><div class="ed-slot"></div></div>
+    <div class="move"><h3><span class="mv">Guess, then run</span></h3><div class="fig-run"></div><div class="guess-home"><div class="guess"><p class="q">The if-line looks at the count before <code class="lit">learn()</code> runs. You click twice, a few seconds apart. <span class="ask">What does the count show after each click?</span></p><div class="opts" data-right="0"><button type="button">Low, then 30</button><button type="button">Low, then lower</button><button type="button">30, then 30</button></div><p class="static">Answer: Low, then 30.</p></div></div><div class="run-slot"></div><div class="after"><p class="do">Wait for six words and click. Wait a few seconds, then click again.</p></div><div class="out-slot"></div></div>
+    <details class="move why"><summary><span class="mv">What happens, and why</span> <i>Say it in your own words first, then open this.</i></summary><dl><div><dt>You should see</dt><dd>Low, then 30: the big ring fills up again and the machine starts again at the poem’s first word. Each click switches between the two.</dd></div><div><dt>Why</dt><dd>The if-line is the check: it asks the table how many entries it has. At 30 it does nothing, so <code class="lit">learn()</code> reads the machine column. At the next click the count is under 10, so <code class="lit">learn()</code> reads the poem’s words again. The 10 is yours to choose: any number from 6 to 27 gives the same result here and in change&nbsp;5. Try your own in the code.</dd></div></dl></details>
+  </section>
+
+  <section class="step" data-name="5. The check passes, and it is wrong">
+    <header class="step-h"><h2><span class="step-n">5</span>The check passes, and it is wrong</h2><p class="so-far">So far: when the count is under 10, the if-line gives <code class="lit">learn()</code> the poem’s words again.</p></header>
+    <div class="fig-slot"></div>
+    <div class="move"><h3><span class="mv">Type</span><span class="kind">4 keys, a change to the data</span><button type="button" class="tbtn ed-open">Back to the code</button></h3><p class="where">Line&nbsp;90, the if-line: double-click <code class="lit">words</code> and type <code class="lit">poem</code> over it.</p><details class="lines" open><summary>The lines to type <span>Hide these to type from memory.</span></summary><pre><span class="no">90</span><span class="ctx">if (Object.keys(chain).length &lt; 10) t = </span><s>words</s>poem<span class="ctx">;</span></pre></details><div class="ed-slot"></div></div>
+    <div class="move"><h3><span class="mv">Guess, then run</span></h3><div class="fig-run"></div><div class="guess-home"><div class="guess"><p class="q">The if-line now gives <code class="lit">learn()</code> the text <code class="lit">poem</code>, not the list <code class="lit">words</code>. <code class="lit">learn()</code> reads a text one character at a time. <span class="ask">What will the count show after two clicks?</span></p><div class="opts" data-right="1"><button type="button">30</button><button type="button">27</button><button type="button">0</button></div><p class="static">Answer: 27.</p></div></div><div class="run-slot"></div><div class="after"><p class="do">Wait for six words, click, wait a few seconds, then click again.</p></div><div class="out-slot"></div></div>
+    <details class="move why"><summary><span class="mv">What happens, and why</span> <i>Say it in your own words first, then open this.</i></summary><div class="ill"><div class="ill-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 168" width="680" height="168" role="img" aria-labelledby="fool-title fool-desc" font-family="Baskerville,'Baskerville Old Face','Libre Baskerville',Georgia,serif"><title id="fool-title">Change 5: the check passes, and it is wrong</title><desc id="fool-desc">Left, the if-line as a gauge from 0 to 30: the count stands at 27, the band from 6 to 27 is shaded because any number there gives the same result, and the verdict reads: 27 is not under 10, passes. Right, the table's 27 entries as characters: 20 small letters, the capitals B, I and S, and the space, comma, full stop and apostrophe.</desc><text x="16" y="20" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">the if-line</text><text x="16" y="40" font-size="12.5" fill="rgba(234,230,223,.82)" font-family="'Courier New',Courier,ui-monospace,monospace">Object.keys(chain).length &lt; 10</text><rect x="60" y="70" width="154" height="22" rx="3" fill="rgba(234,230,223,.055)" stroke="none" stroke-width="1"/><rect x="16" y="78" width="220" height="6" rx="3" fill="rgba(234,230,223,.14)" stroke="none" stroke-width="1"/><path d="M16.0,72 V90" fill="none" stroke="rgba(234,230,223,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="16" y="112" font-size="12.5" fill="rgba(234,230,223,.62)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">0</text><path d="M89.3,72 V90" fill="none" stroke="rgba(234,230,223,.62)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="89.3" y="112" font-size="12.5" fill="rgba(234,230,223,.62)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">10</text><path d="M236.0,72 V90" fill="none" stroke="rgba(234,230,223,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="236" y="112" font-size="12.5" fill="rgba(234,230,223,.62)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">30</text><path d="M214.0,66 V96" fill="none" stroke="rgb(95,184,166)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="81" r="4" fill="rgb(95,184,166)"/><text x="214" y="60" font-size="14" fill="rgb(95,184,166)" text-anchor="middle" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">27</text><text x="137" y="132" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">6 to 27: same result</text><text x="16" y="160" font-size="14" fill="rgba(234,230,223,.92)">27 is not under 10: passes</text><text x="270" y="20" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">the table: 27 entries</text><text x="270" y="46" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">20 small letters</text><rect x="270" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="279" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">a</text><rect x="291" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="300" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">b</text><rect x="312" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="321" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">d</text><rect x="333" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="342" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">e</text><rect x="354" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="363" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">f</text><rect x="375" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="384" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">g</text><rect x="396" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="405" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">h</text><rect x="417" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="426" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">i</text><rect x="438" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="447" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">k</text><rect x="459" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="468" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">l</text><rect x="270" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="279" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">m</text><rect x="291" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="300" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">n</text><rect x="312" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="321" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">o</text><rect x="333" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="342" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">p</text><rect x="354" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="363" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">r</text><rect x="375" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="384" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">s</text><rect x="396" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="405" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">t</text><rect x="417" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="426" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">u</text><rect x="438" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="447" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">w</text><rect x="459" y="82" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="468" y="97.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">y</text><text x="498" y="46" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">3 capitals</text><rect x="498" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="507" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">B</text><rect x="519" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="528" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">I</text><rect x="540" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="549" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">S</text><text x="578" y="46" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">and 4 more</text><rect x="578" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="587" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">␣</text><rect x="599" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="608" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">,</text><rect x="620" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="629" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">.</text><rect x="641" y="54" width="18" height="22" rx="3" fill="rgba(234,230,223,.035)" stroke="rgba(234,230,223,.14)" stroke-width="1"/><text x="650" y="69.5" font-size="12.5" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">'</text><text x="587" y="96" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">space</text><path d="M270,118 V124 H662 V118" fill="none" stroke="rgba(234,230,223,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><text x="466" y="142" font-size="14" fill="rgb(95,184,166)" text-anchor="middle" font-style="italic">the count: 27</text></svg></div><p class="ill-wide">This picture is wider than the window: scroll it sideways.</p></div><dl><div><dt>You should see</dt><dd><code class="lit">words: 27</code>. By the if-line’s own check, all is well. But the machine column now shows single characters, and a space shows as an empty row.</dd></div><div><dt>Why</dt><dd><code class="lit">learn()</code> made an entry for each different character of the poem. The if-line only looks at the count. It never asks what the entries are. So a good number is not the same as a machine that understands itself.</dd></div></dl></details>
+  </section>
+
+  <section class="step prose" data-name="In class">
+    <header class="step-h"><h2>In class</h2></header>
+    <p class="sub">Thursday, in the p5 web editor.</p>
+    <ol><li>Before class, copy the sketch from step&nbsp;0: click in the code, select all, copy. In a new sketch in the p5 web editor, select the starter code and paste over it.</li><li>Make the browser window full screen, at least 1,400 px wide. In a narrower window you cannot see the right edge of the canvas.</li><li>A click anywhere in the preview acts as a click on the canvas. Keep the mouse out of the preview until you mean to click.</li><li>The run button is called Play. Press it after every change.</li><li>At change&nbsp;2, the <code class="lit">}</code> that the editor adds can be just below the edge of the code. It is there: do not type it.</li></ol>
+    <p>Print the rehearsal sheet, <a href="./#guide">the guide on the Week 13 page</a>: the same five changes, with a picture after each. Write your notes by hand, as the brief asks.</p>
+    <p>For the class spreadsheet each change needs the link of your saved sketch, the code you typed, what changed on screen, and why it interests you. The why must be yours. The brief asks for changes to data and to logic:</p>
+    <div class="ill"><div class="ill-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 196" width="680" height="196" role="img" aria-labelledby="edits-title edits-desc" font-family="Baskerville,'Baskerville Old Face','Libre Baskerville',Georgia,serif"><title id="edits-title">Five changes at a glance</title><desc id="edits-desc">Six columns. Step 0, pasted, 85 lines: the machine picks from the table. Change 1, logic, line 85, 54 keys: shows words: 30. Change 2, logic, lines 88 to 91, 52 keys: a click leaves 5 or fewer. Change 3, data, line 46, 5 keys: most often words: 1. Change 4, logic, line 90, 47 keys: low, then 30. Change 5, data, line 90, 4 keys: 27 passes, characters only.</desc><rect x="60" y="28" width="620" height="56" rx="6" fill="rgba(234,230,223,.035)" stroke="none" stroke-width="1"/><rect x="60" y="90" width="620" height="56" rx="6" fill="rgba(234,230,223,.035)" stroke="none" stroke-width="1"/><text x="4" y="61" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">logic</text><text x="4" y="123" font-size="14" fill="rgba(234,230,223,.62)" font-style="italic">data</text><path d="M115.3,87 H166.7 V56 H218.0 H320.7 H372.0 V118 H423.3 H474.7 V56 H526.0 H577.3 V118 H628.7" fill="none" stroke="rgba(234,230,223,.3)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><g data-step="0"><text x="115.3" y="18" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">Step 0</text><rect class="edits-card" x="69.3" y="65" width="92" height="44" rx="6" fill="#0e0f12" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="115.3" y="84" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle" font-style="italic">pasted</text><text x="115.3" y="101" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">85 lines</text><text x="115.3" y="168" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">picks from</text><text x="115.3" y="187" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">the table</text></g><g data-step="1"><text x="218" y="18" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">Change 1</text><rect class="edits-card" x="172" y="34" width="92" height="44" rx="6" fill="#0e0f12" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="218" y="53" font-size="13" fill="rgba(234,230,223,.92)" text-anchor="middle" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">L85</text><text x="218" y="70" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">54 keys</text><text x="218" y="168" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">shows</text><text x="218" y="187" font-size="13" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">words: 30</text></g><g data-step="2"><text x="320.7" y="18" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">Change 2</text><rect class="edits-card" x="274.7" y="34" width="92" height="44" rx="6" fill="#0e0f12" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="320.7" y="53" font-size="13" fill="rgba(234,230,223,.92)" text-anchor="middle" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">L88–91</text><text x="320.7" y="70" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">52 keys</text><text x="320.7" y="168" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">click: 5</text><text x="320.7" y="187" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">or fewer</text></g><g data-step="3"><text x="423.3" y="18" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">Change 3</text><rect class="edits-card" x="377.3" y="96" width="92" height="44" rx="6" fill="#0e0f12" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="423.3" y="115" font-size="13" fill="rgba(234,230,223,.92)" text-anchor="middle" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">L46</text><text x="423.3" y="132" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">5 keys</text><text x="423.3" y="168" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">most often</text><text x="423.3" y="187" font-size="13" fill="rgb(95,184,166)" text-anchor="middle" font-family="'Courier New',Courier,ui-monospace,monospace">words: 1</text></g><g data-step="4"><text x="526" y="18" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">Change 4</text><rect class="edits-card" x="480" y="34" width="92" height="44" rx="6" fill="#0e0f12" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="526" y="53" font-size="13" fill="rgba(234,230,223,.92)" text-anchor="middle" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">L90</text><text x="526" y="70" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">47 keys</text><text x="526" y="168" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">low, then 30</text></g><g data-step="5"><text x="628.7" y="18" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">Change 5</text><rect class="edits-card" x="582.7" y="96" width="92" height="44" rx="6" fill="#0e0f12" stroke="rgba(234,230,223,.3)" stroke-width="1"/><text x="628.7" y="115" font-size="13" fill="rgba(234,230,223,.92)" text-anchor="middle" font-weight="700" font-family="'Courier New',Courier,ui-monospace,monospace">L90</text><text x="628.7" y="132" font-size="14" fill="rgba(234,230,223,.62)" text-anchor="middle" font-style="italic">4 keys</text><text x="628.7" y="168" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">27 passes,</text><text x="628.7" y="187" font-size="14" fill="rgba(234,230,223,.92)" text-anchor="middle">characters only</text></g></svg></div><p class="ill-wide">This picture is wider than the window: scroll it sideways.</p></div>
+    <h3>End your talk in your own words. For example:</h3>
+    <blockquote><p>My sketch counts one thing about its own table, and an if-line I typed acts on that count. The count passes my check while the machine only says single characters.</p></blockquote>
+  </section>
+
+  <section class="step prose" data-name="Built on">
+    <header class="step-h"><h2>Built on</h2></header>
+    <p class="sub">What this page takes from research on learning, and which parts it is made of.</p>
+    <table><thead><tr><th>What helps</th><th>Where it is on this page</th><th>Source</th></tr></thead><tbody><tr><td class="w">Guess, run, look inside, change</td><td class="h">Every step asks before it shows, then explains.</td><td class="s">PRIMM. Sentance, Waite and Kallia, 2019: in 13 schools, 493 pupils in PRIMM classes scored higher afterwards than pupils in comparison classes. The classes were not assigned at random. <a href="https://doi.org/10.1080/08993408.2019.1608781">doi.org/<wbr>10.1080/<wbr>08993408.2019.1608781</a></td></tr><tr><td class="w">A solved example, not a puzzle</td><td class="h">The lines of each change are given, with where they go.</td><td class="s">Sweller and Cooper, 1985. <a href="https://doi.org/10.1207/s1532690xci0201_3">doi.org/<wbr>10.1207/<wbr>s1532690xci0201_3</a></td></tr><tr><td class="w">Recall, not re-reading</td><td class="h">Hide the lines to type, and type them from memory.</td><td class="s">Roediger and Karpicke, 2006: after a week, those who had been tested recalled 56%, those who had read again 42%. <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">doi.org/<wbr>10.1111/<wbr>j.1467-9280.2006.01693.x</a></td></tr><tr><td class="w">Say why, in your own words</td><td class="h">Before you open “What happens, and why”.</td><td class="s">Chi, de Leeuw, Chiu and LaVancher, 1994. <a href="https://doi.org/10.1207/s15516709cog1803_3">doi.org/<wbr>10.1207/<wbr>s15516709cog1803_3</a></td></tr><tr><td class="w">One step at a time, the place marked, nothing extra</td><td class="h">One step on screen, moved by you. The line of each change is marked. No decoration.</td><td class="s">Mayer and Moreno, 2003: segmenting, signaling, coherence. <a href="https://doi.org/10.1207/S15326985EP3801_6">doi.org/<wbr>10.1207/<wbr>S15326985EP3801_6</a></td></tr></tbody></table>
+    <h3>The parts</h3>
+    <dl><div><dt>The practice editor</dt><dd>CodeMirror 6, the editor component of the p5 web editor itself (release 2.22.15). It types as that editor does for a visitor who is not signed in: brackets and quotes close by themselves, long lines wrap, Enter indents. MIT licence.</dd></div><div><dt>The sketch</dt><dd>p5.js 2.4.0 runs the code that is in the editor. LGPL 2.1.</dd></div><div><dt>The diagram</dt><dd>Written as SVG: at most nine parts, right-angled lines, one job for each colour.</dd></div><div><dt>The table under the canvas</dt><dd>Read from the running sketch after Run and after each click. Pressing an entry only shows it; the page never changes the table.</dd></div><div><dt>The numbers</dt><dd>200 runs of each change in a real browser, with real clicks (p5.js 2.3.4; 120 repeat runs on 2.4.0 were identical).</dd></div></dl>
+    <p>Looked at and not used: Sandpack, TutorialKit, marimo, JupyterLite, PyScript and Quarto Live. By their own documentation they need a server, WebAssembly or a background worker, and a chat page allows none of those. Three things teaching sites do well are on this page too. Brilliant asks before it tells, freeCodeCamp marks where to type, and Scrimba lets you change the teacher’s code in place.</p>
+    <p class="colophon">Written and tested by an AI assistant, 9 December 2026.</p>
+  </section>
+
+  <div class="ed" hidden>
+    <div class="ed-host"></div>
+    <div class="ed-bar">
+      <p class="ed-msg" role="status"></p>
+      <span class="ed-btns"><button type="button" class="tbtn ed-reset">Start over</button><button type="button" class="tbtn ed-show">Type it for me</button></span>
+    </div>
+  </div>
+  <div class="run" hidden>
+    <div class="stage"></div>
+    <div class="run-bar"><button type="button" class="run-go">Run</button><p class="run-state" role="status"></p></div>
+  </div>
+  <div class="out" hidden>
+    <p class="verdict" role="status"></p>
+    <p class="err" role="status"></p>
+    <div class="tbl" hidden>
+      <p class="tbl-h"><span>The table</span> <code class="lit">chain</code><span class="tbl-n" role="status"></span></p>
+      <p class="tbl-r" role="status"></p>
+      <p class="tbl-k"></p>
+    </div>
+  </div>
+
+  <div class="foot"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js" integrity="sha384-rcP1CPdkMPs3RfZNrF0DgxdaFM1t5rcIw5CmGbe+Y/2EVHpXRuKoaRqnjQfkg8/a" crossorigin="anonymous"></script>
+<script type="application/json" id="lesson-data">{"states":["let poem =\n  \"Betty Botter bought some butter but, said she, the butter's bitter. \" +\n  \"If I put it in my batter, it will make my batter bitter. \" +\n  \"But a bit of better butter will make my bitter batter better. \" +\n  \"So she bought some better butter, better than the bitter butter, \" +\n  \"put it in her bitter batter, made her bitter batter better. \" +\n  \"So 't was better Betty Botter bought some better butter.\";\n\nlet words = [], chain = {}, spot = {};\nlet lineA = [], lineB = [];\nlet a = 0, cur = \"betty\", prev = \"betty\";\n\nfunction setup() {\n  createCanvas(680, 360);\n  textFont(\"Courier New\");\n  words = splitTokens(poem, \" ,.'\").map((w) => w.toLowerCase());\n  learn(words);\n}\n\n// learning: empty the table, then note for every word in t which word came next\nfunction learn(t) {\n  chain = {};\n  for (let i = 0; i \u003c t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n\n// each word gets its own place on the ring, the first time it is seen\nfunction place(w) {\n  if (!(w in spot)) spot[w] = Object.keys(spot).length;\n  let angle = spot[w] * 2.4;\n  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));\n}\n\nfunction draw() {\n  background(14, 15, 18);\n\n  if (frameCount % 14 === 0) {\n    lineA.push(words[a++ % words.length]);\n    if (lineA.length > 6) lineA.shift();\n  }\n  if (frameCount % 15 === 0) {\n    prev = cur;\n    cur = random(chain[cur] || words);\n    lineB.push(cur);\n    if (lineB.length > 6) lineB.shift();\n  }\n  let match = lineA.length && lineB.length && lineA[lineA.length - 1] === lineB[lineB.length - 1];\n\n  // the table: a dot for each word, a line to each word that followed it\n  stroke(95, 184, 166, 70);\n  fill(95, 184, 166);\n  for (let w in chain) {\n    let p = place(w);\n    for (let n of chain[w]) {\n      let q = place(n);\n      line(p.x, p.y, q.x, q.y);\n    }\n    circle(p.x, p.y, 5);\n  }\n\n  // the poem is read in order (white ring); the machine walks its lines (dot)\n  let r = place(lineA[lineA.length - 1] || \"betty\");\n  noFill();\n  stroke(234, 230, 223);\n  circle(r.x, r.y, 22);\n  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;\n  noStroke();\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);\n\n  textSize(14);\n  fill(234, 230, 223);\n  text(\"the poem\", 370, 104);\n  fill(95, 184, 166);\n  text(\"the machine\", 530, 104);\n  text(\"its table: a dot per word, a line to each next word\", 20, 348);\n  textSize(22);\n  fill(match ? color(216, 163, 90) : color(234, 230, 223));\n  for (let i = 0; i \u003c lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  for (let i = 0; i \u003c lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n}\n","let poem =\n  \"Betty Botter bought some butter but, said she, the butter's bitter. \" +\n  \"If I put it in my batter, it will make my batter bitter. \" +\n  \"But a bit of better butter will make my bitter batter better. \" +\n  \"So she bought some better butter, better than the bitter butter, \" +\n  \"put it in her bitter batter, made her bitter batter better. \" +\n  \"So 't was better Betty Botter bought some better butter.\";\n\nlet words = [], chain = {}, spot = {};\nlet lineA = [], lineB = [];\nlet a = 0, cur = \"betty\", prev = \"betty\";\n\nfunction setup() {\n  createCanvas(680, 360);\n  textFont(\"Courier New\");\n  words = splitTokens(poem, \" ,.'\").map((w) => w.toLowerCase());\n  learn(words);\n}\n\n// learning: empty the table, then note for every word in t which word came next\nfunction learn(t) {\n  chain = {};\n  for (let i = 0; i \u003c t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n\n// each word gets its own place on the ring, the first time it is seen\nfunction place(w) {\n  if (!(w in spot)) spot[w] = Object.keys(spot).length;\n  let angle = spot[w] * 2.4;\n  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));\n}\n\nfunction draw() {\n  background(14, 15, 18);\n\n  if (frameCount % 14 === 0) {\n    lineA.push(words[a++ % words.length]);\n    if (lineA.length > 6) lineA.shift();\n  }\n  if (frameCount % 15 === 0) {\n    prev = cur;\n    cur = random(chain[cur] || words);\n    lineB.push(cur);\n    if (lineB.length > 6) lineB.shift();\n  }\n  let match = lineA.length && lineB.length && lineA[lineA.length - 1] === lineB[lineB.length - 1];\n\n  // the table: a dot for each word, a line to each word that followed it\n  stroke(95, 184, 166, 70);\n  fill(95, 184, 166);\n  for (let w in chain) {\n    let p = place(w);\n    for (let n of chain[w]) {\n      let q = place(n);\n      line(p.x, p.y, q.x, q.y);\n    }\n    circle(p.x, p.y, 5);\n  }\n\n  // the poem is read in order (white ring); the machine walks its lines (dot)\n  let r = place(lineA[lineA.length - 1] || \"betty\");\n  noFill();\n  stroke(234, 230, 223);\n  circle(r.x, r.y, 22);\n  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;\n  noStroke();\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);\n\n  textSize(14);\n  fill(234, 230, 223);\n  text(\"the poem\", 370, 104);\n  fill(95, 184, 166);\n  text(\"the machine\", 530, 104);\n  text(\"its table: a dot per word, a line to each next word\", 20, 348);\n  textSize(22);\n  fill(match ? color(216, 163, 90) : color(234, 230, 223));\n  for (let i = 0; i \u003c lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  for (let i = 0; i \u003c lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n","let poem =\n  \"Betty Botter bought some butter but, said she, the butter's bitter. \" +\n  \"If I put it in my batter, it will make my batter bitter. \" +\n  \"But a bit of better butter will make my bitter batter better. \" +\n  \"So she bought some better butter, better than the bitter butter, \" +\n  \"put it in her bitter batter, made her bitter batter better. \" +\n  \"So 't was better Betty Botter bought some better butter.\";\n\nlet words = [], chain = {}, spot = {};\nlet lineA = [], lineB = [];\nlet a = 0, cur = \"betty\", prev = \"betty\";\n\nfunction setup() {\n  createCanvas(680, 360);\n  textFont(\"Courier New\");\n  words = splitTokens(poem, \" ,.'\").map((w) => w.toLowerCase());\n  learn(words);\n}\n\n// learning: empty the table, then note for every word in t which word came next\nfunction learn(t) {\n  chain = {};\n  for (let i = 0; i \u003c t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n\n// each word gets its own place on the ring, the first time it is seen\nfunction place(w) {\n  if (!(w in spot)) spot[w] = Object.keys(spot).length;\n  let angle = spot[w] * 2.4;\n  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));\n}\n\nfunction draw() {\n  background(14, 15, 18);\n\n  if (frameCount % 14 === 0) {\n    lineA.push(words[a++ % words.length]);\n    if (lineA.length > 6) lineA.shift();\n  }\n  if (frameCount % 15 === 0) {\n    prev = cur;\n    cur = random(chain[cur] || words);\n    lineB.push(cur);\n    if (lineB.length > 6) lineB.shift();\n  }\n  let match = lineA.length && lineB.length && lineA[lineA.length - 1] === lineB[lineB.length - 1];\n\n  // the table: a dot for each word, a line to each word that followed it\n  stroke(95, 184, 166, 70);\n  fill(95, 184, 166);\n  for (let w in chain) {\n    let p = place(w);\n    for (let n of chain[w]) {\n      let q = place(n);\n      line(p.x, p.y, q.x, q.y);\n    }\n    circle(p.x, p.y, 5);\n  }\n\n  // the poem is read in order (white ring); the machine walks its lines (dot)\n  let r = place(lineA[lineA.length - 1] || \"betty\");\n  noFill();\n  stroke(234, 230, 223);\n  circle(r.x, r.y, 22);\n  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;\n  noStroke();\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);\n\n  textSize(14);\n  fill(234, 230, 223);\n  text(\"the poem\", 370, 104);\n  fill(95, 184, 166);\n  text(\"the machine\", 530, 104);\n  text(\"its table: a dot per word, a line to each next word\", 20, 348);\n  textSize(22);\n  fill(match ? color(216, 163, 90) : color(234, 230, 223));\n  for (let i = 0; i \u003c lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  for (let i = 0; i \u003c lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n","let poem =\n  \"Betty Botter bought some butter but, said she, the butter's bitter. \" +\n  \"If I put it in my batter, it will make my batter bitter. \" +\n  \"But a bit of better butter will make my bitter batter better. \" +\n  \"So she bought some better butter, better than the bitter butter, \" +\n  \"put it in her bitter batter, made her bitter batter better. \" +\n  \"So 't was better Betty Botter bought some better butter.\";\n\nlet words = [], chain = {}, spot = {};\nlet lineA = [], lineB = [];\nlet a = 0, cur = \"betty\", prev = \"betty\";\n\nfunction setup() {\n  createCanvas(680, 360);\n  textFont(\"Courier New\");\n  words = splitTokens(poem, \" ,.'\").map((w) => w.toLowerCase());\n  learn(words);\n}\n\n// learning: empty the table, then note for every word in t which word came next\nfunction learn(t) {\n  chain = {};\n  for (let i = 0; i \u003c t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n\n// each word gets its own place on the ring, the first time it is seen\nfunction place(w) {\n  if (!(w in spot)) spot[w] = Object.keys(spot).length;\n  let angle = spot[w] * 2.4;\n  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));\n}\n\nfunction draw() {\n  background(14, 15, 18);\n\n  if (frameCount % 14 === 0) {\n    lineA.push(words[a++ % words.length]);\n    if (lineA.length > 6) lineA.shift();\n  }\n  if (frameCount % 15 === 0) {\n    prev = cur;\n    cur = random(chain[cur] || lineB);\n    lineB.push(cur);\n    if (lineB.length > 6) lineB.shift();\n  }\n  let match = lineA.length && lineB.length && lineA[lineA.length - 1] === lineB[lineB.length - 1];\n\n  // the table: a dot for each word, a line to each word that followed it\n  stroke(95, 184, 166, 70);\n  fill(95, 184, 166);\n  for (let w in chain) {\n    let p = place(w);\n    for (let n of chain[w]) {\n      let q = place(n);\n      line(p.x, p.y, q.x, q.y);\n    }\n    circle(p.x, p.y, 5);\n  }\n\n  // the poem is read in order (white ring); the machine walks its lines (dot)\n  let r = place(lineA[lineA.length - 1] || \"betty\");\n  noFill();\n  stroke(234, 230, 223);\n  circle(r.x, r.y, 22);\n  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;\n  noStroke();\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);\n\n  textSize(14);\n  fill(234, 230, 223);\n  text(\"the poem\", 370, 104);\n  fill(95, 184, 166);\n  text(\"the machine\", 530, 104);\n  text(\"its table: a dot per word, a line to each next word\", 20, 348);\n  textSize(22);\n  fill(match ? color(216, 163, 90) : color(234, 230, 223));\n  for (let i = 0; i \u003c lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  for (let i = 0; i \u003c lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  learn(t);\n}\n","let poem =\n  \"Betty Botter bought some butter but, said she, the butter's bitter. \" +\n  \"If I put it in my batter, it will make my batter bitter. \" +\n  \"But a bit of better butter will make my bitter batter better. \" +\n  \"So she bought some better butter, better than the bitter butter, \" +\n  \"put it in her bitter batter, made her bitter batter better. \" +\n  \"So 't was better Betty Botter bought some better butter.\";\n\nlet words = [], chain = {}, spot = {};\nlet lineA = [], lineB = [];\nlet a = 0, cur = \"betty\", prev = \"betty\";\n\nfunction setup() {\n  createCanvas(680, 360);\n  textFont(\"Courier New\");\n  words = splitTokens(poem, \" ,.'\").map((w) => w.toLowerCase());\n  learn(words);\n}\n\n// learning: empty the table, then note for every word in t which word came next\nfunction learn(t) {\n  chain = {};\n  for (let i = 0; i \u003c t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n\n// each word gets its own place on the ring, the first time it is seen\nfunction place(w) {\n  if (!(w in spot)) spot[w] = Object.keys(spot).length;\n  let angle = spot[w] * 2.4;\n  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));\n}\n\nfunction draw() {\n  background(14, 15, 18);\n\n  if (frameCount % 14 === 0) {\n    lineA.push(words[a++ % words.length]);\n    if (lineA.length > 6) lineA.shift();\n  }\n  if (frameCount % 15 === 0) {\n    prev = cur;\n    cur = random(chain[cur] || lineB);\n    lineB.push(cur);\n    if (lineB.length > 6) lineB.shift();\n  }\n  let match = lineA.length && lineB.length && lineA[lineA.length - 1] === lineB[lineB.length - 1];\n\n  // the table: a dot for each word, a line to each word that followed it\n  stroke(95, 184, 166, 70);\n  fill(95, 184, 166);\n  for (let w in chain) {\n    let p = place(w);\n    for (let n of chain[w]) {\n      let q = place(n);\n      line(p.x, p.y, q.x, q.y);\n    }\n    circle(p.x, p.y, 5);\n  }\n\n  // the poem is read in order (white ring); the machine walks its lines (dot)\n  let r = place(lineA[lineA.length - 1] || \"betty\");\n  noFill();\n  stroke(234, 230, 223);\n  circle(r.x, r.y, 22);\n  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;\n  noStroke();\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);\n\n  textSize(14);\n  fill(234, 230, 223);\n  text(\"the poem\", 370, 104);\n  fill(95, 184, 166);\n  text(\"the machine\", 530, 104);\n  text(\"its table: a dot per word, a line to each next word\", 20, 348);\n  textSize(22);\n  fill(match ? color(216, 163, 90) : color(234, 230, 223));\n  for (let i = 0; i \u003c lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  for (let i = 0; i \u003c lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  if (Object.keys(chain).length \u003c 10) t = words;\n  learn(t);\n}\n","let poem =\n  \"Betty Botter bought some butter but, said she, the butter's bitter. \" +\n  \"If I put it in my batter, it will make my batter bitter. \" +\n  \"But a bit of better butter will make my bitter batter better. \" +\n  \"So she bought some better butter, better than the bitter butter, \" +\n  \"put it in her bitter batter, made her bitter batter better. \" +\n  \"So 't was better Betty Botter bought some better butter.\";\n\nlet words = [], chain = {}, spot = {};\nlet lineA = [], lineB = [];\nlet a = 0, cur = \"betty\", prev = \"betty\";\n\nfunction setup() {\n  createCanvas(680, 360);\n  textFont(\"Courier New\");\n  words = splitTokens(poem, \" ,.'\").map((w) => w.toLowerCase());\n  learn(words);\n}\n\n// learning: empty the table, then note for every word in t which word came next\nfunction learn(t) {\n  chain = {};\n  for (let i = 0; i \u003c t.length - 1; i++) {\n    if (!chain[t[i]]) chain[t[i]] = [];\n    chain[t[i]].push(t[i + 1]);\n  }\n  cur = t[0];\n}\n\n// each word gets its own place on the ring, the first time it is seen\nfunction place(w) {\n  if (!(w in spot)) spot[w] = Object.keys(spot).length;\n  let angle = spot[w] * 2.4;\n  return createVector(180 + 140 * cos(angle), 168 + 140 * sin(angle));\n}\n\nfunction draw() {\n  background(14, 15, 18);\n\n  if (frameCount % 14 === 0) {\n    lineA.push(words[a++ % words.length]);\n    if (lineA.length > 6) lineA.shift();\n  }\n  if (frameCount % 15 === 0) {\n    prev = cur;\n    cur = random(chain[cur] || lineB);\n    lineB.push(cur);\n    if (lineB.length > 6) lineB.shift();\n  }\n  let match = lineA.length && lineB.length && lineA[lineA.length - 1] === lineB[lineB.length - 1];\n\n  // the table: a dot for each word, a line to each word that followed it\n  stroke(95, 184, 166, 70);\n  fill(95, 184, 166);\n  for (let w in chain) {\n    let p = place(w);\n    for (let n of chain[w]) {\n      let q = place(n);\n      line(p.x, p.y, q.x, q.y);\n    }\n    circle(p.x, p.y, 5);\n  }\n\n  // the poem is read in order (white ring); the machine walks its lines (dot)\n  let r = place(lineA[lineA.length - 1] || \"betty\");\n  noFill();\n  stroke(234, 230, 223);\n  circle(r.x, r.y, 22);\n  let s = place(prev), e = place(cur), glide = (frameCount % 15) / 15;\n  noStroke();\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  circle(lerp(s.x, e.x, glide), lerp(s.y, e.y, glide), match ? 26 : 14);\n\n  textSize(14);\n  fill(234, 230, 223);\n  text(\"the poem\", 370, 104);\n  fill(95, 184, 166);\n  text(\"the machine\", 530, 104);\n  text(\"its table: a dot per word, a line to each next word\", 20, 348);\n  textSize(22);\n  fill(match ? color(216, 163, 90) : color(234, 230, 223));\n  for (let i = 0; i \u003c lineA.length; i++) text(lineA[i], 370, 140 + 30 * i);\n  fill(match ? color(216, 163, 90) : color(95, 184, 166));\n  for (let i = 0; i \u003c lineB.length; i++) text(lineB[i], 530, 140 + 30 * i);\n  text(\"words: \" + Object.keys(chain).length, 370, 56);\n}\n\nfunction mousePressed() {\n  let t = lineB;\n  if (Object.keys(chain).length \u003c 10) t = poem;\n  learn(t);\n}\n"],"row":72,"steps":[{"anchor":1,"line":1,"earlier":[],"clicks":0},{"anchor":84,"line":85,"earlier":[],"clicks":0},{"anchor":86,"line":88,"earlier":[[2791,2847]],"clicks":1},{"anchor":46,"line":46,"earlier":[[2791,2847],[2849,2907]],"clicks":2},{"anchor":89,"line":90,"earlier":[[1430,1435],[2791,2847],[2849,2907]],"clicks":2},{"anchor":90,"line":90,"earlier":[[1430,1435],[2791,2847],[2849,2893],[2893,2942],[2942,2956]],"clicks":2}],"text":{"editor":{"label":"The code of the sketch","start":"The marked line is where you click.","differs":"Line {l} does not match change {n} yet.","missing":"Line {l}: \u003ccode class=\"lit\">{r}\u003c/code> is still missing at the end.","capitals":"Line {l}: check the capital letters.","brace":"There is one \u003ccode class=\"lit\">}\u003c/code> too many, on line {l}. Delete one of the two.","other":"Line {l} has changed, but change {n} does not go there. Undo that, or press Start over.","match":"That is change {n}.","shown":"That is change {n}, typed for you.","own":"That is change {n} with your own number, {t}.","read":"","show":"Type it for me","reset":"Start over","open":"Back to the code","lines":"The lines to type","lines_hint":"Hide these to type from memory.","off":"The practice editor did not load here, so there is nothing to type on this page. Run still shows the sketch at each step.","loading":"The practice editor is loading."},"running":{"run":"Run","again":"Run again","before":"This is the sketch before change {n}. Type the change, then run again.","own":"This is your own version of the sketch.","own_out":"With {t} in the if-line the two clicks do something else, so the step’s answer is not given. Watch what they do. With 10 the answer comes back.","no_p5":"p5.js did not load here, so no sketch can run on this page. You see every step below as text, with its question and its answer.","says":"The browser says: {m}.","frozen":"The sketch has frozen.","retry":"Press Run again.","fix":"Fix the code, then press Run again.","no_start":"The sketch did not start. The browser says: {m}. Fix the code, then press Run.","canvas":"The running sketch.","canvas_click":"The running sketch. Enter or Space clicks it.","key":"Enter clicks the canvas."},"trace":{"early":"You clicked before six words stood in the column. Press Run again and wait for six.","fast":"Those two clicks came at once. Press Run again and leave a few seconds between them."},"table":{"title":"The table","was":"· {b} before the click","space":"space","label":"The entries of the table, in the order they were made","hint":"Press an entry to see what came right after it.","pairs":"Each entry is written with what came right after it.","empty":"The table is empty."},"guess":{"right":"Right.","wrong":"Not quite:","yours":"Your guess: {g}."},"nav":{"steps":"Steps","step":"Step","back":"Back","next":"Next","typed":"typed by hand"},"fig":{"legend":"In this diagram and in the code, amber is what this change adds and teal is what earlier changes added.","legend1":"In this diagram and in the code, amber is what this change adds.","legend0":"Each box is a part of the sketch; its second line is that part’s name in the code.","wide":"The diagram is wider than this window: scroll it sideways.","desc":["Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column.","Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column. New in this step: the count, a box under the table, shows how many entries the table has.","Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column. The count, a box under the table, shows how many entries the table has. When the machine's word has no entry, it picks any word of the poem. New in this step: on a click, learn() fills the table again from the machine column.","Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column. The count, a box under the table, shows how many entries the table has. On a click, learn() fills the table again from the machine column. New in this step: when the machine's word has no entry, it picks from its own column, no longer from the poem.","Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column. The count, a box under the table, shows how many entries the table has. When the machine's word has no entry, it picks from its own column. New in this step: on a click, the if-line reads the count. Under 10, learn() gets the poem's words. Otherwise it gets the machine column.","Five boxes in a row, joined by arrows. At the start the poem's words go into learn(), which fills the table. The machine picks each next word from the table. The last six words it said stand in its column. The count, a box under the table, shows how many entries the table has. When the machine's word has no entry, it picks from its own column. On a click, the if-line reads the count. New in this step: under 10, learn() gets the poem as one text, not as a list of words. Otherwise it gets the machine column."]}}}</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.querySelector('.m');
+  var DATA = JSON.parse(document.getElementById('lesson-data').textContent);
+  var S = DATA.states, T = DATA.text, STEPS = DATA.steps;
+  var sections = [].slice.call(root.querySelectorAll('.step'));
+  var navButtons = [].slice.call(root.querySelectorAll('.steps button'));
+  var fig = root.querySelector('.fig'), figSvg = fig.querySelector('svg'), figCap = fig.querySelector('figcaption');
+  var figScroll = fig.querySelector('.fig-scroll'), figDesc = figSvg.querySelector('desc');
+  var ed = root.querySelector('.ed'), edHost = ed.querySelector('.ed-host'), edMsg = ed.querySelector('.ed-msg');
+  var edShow = ed.querySelector('.ed-show'), edReset = ed.querySelector('.ed-reset'), edBtns = ed.querySelector('.ed-btns'), edBar = ed.querySelector('.ed-bar');
+  var runBox = root.querySelector('.run'), stage = runBox.querySelector('.stage'), runGo = runBox.querySelector('.run-go');
+  var runState = runBox.querySelector('.run-state');
+  runBox.querySelector('.run-bar').setAttribute('data-key', T.running.key);
+  var outBox = root.querySelector('.out'), verdict = outBox.querySelector('.verdict'), errLine = outBox.querySelector('.err');
+  var tbl = outBox.querySelector('.tbl'), tblN = tbl.querySelector('.tbl-n'), tblK = tbl.querySelector('.tbl-k'), tblR = tbl.querySelector('.tbl-r');
+  tblK.setAttribute('role', 'group'); tblK.setAttribute('aria-label', T.table.label);
+  var foot = root.querySelector('.foot');
+  var guesses = sections.map(function (s) { return s.querySelector('.guess'); });
+
+  var at = -1;            // the stop shown: 0 to 5 are the steps, then the two closing pages
+  var cur = null;         // the step the editor holds: its number, the text before the change and with it
+  var view = null, cm = null, editorOff = false, slow = false;   // slow: the editor has been on its way for a while
+  var docs = {}, doneBy = {}, byHand = {}, picked = {};   // doneBy: who last completed a change, 'hand' or 'show'
+  var inst = null, made = 0, runKind = -2, clicks = 0, told = false, lastFrame = -1, lastAt = 0, frozen = false, said = '';
+  var noAnswer = false, early = false, lastClick = 0, runAt = 0, byMouse = false;   // lastClick, runAt: times in ms
+  var gate = 10;                    // the number in the if-line of the sketch that runs
+  var keysNow = null, tblTimer = 0; // the table's entries as last shown
+  var rowsNow = null, pickedKey = null, SMALL = 6;   // what came after each entry; the entry that is pressed; a table this small is written out in full
+  var answered = {}, whySeen = {}, looked = {}, lastRoute = [];   // per step: answer given, fold opened after it, Run pressed
+  var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var viewAt = 0;                   // when what stands under the pointer last moved (a step's other view, Next or Back), in ms
+  /* Without p5.js no sketch can run. The page then stays as it is without its scripts: every step as text, with
+     its question and its answer. The note at the top says why. */
+  if (typeof window.p5 !== 'function') { root.querySelector('.nojs').innerHTML = T.running.no_p5; return; }
+  root.classList.add('js');
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function fill(tpl, map) { return tpl.replace(/\{(\w+)\}/g, function (m, k) { return k in map ? esc(map[k]) : m; }); }
+  function ent(n) { return n === 1 ? '1 entry' : n + ' entries'; }
+  function put(el, html) { el.innerHTML = html; }
+
+  /* Two texts are the same sketch when their lines are: without the spaces around them, without blank lines, and
+     without the spaces JavaScript does not need beside brackets and operators (outside "quoted text").
+     A row is a line that is not blank: t its text as typed, k the form that is compared, l its line number,
+     at where t starts in the whole text. */
+  function rows(text) {
+    var out = [], pos = 0;
+    text.split('\n').forEach(function (line, i) {
+      var t = line.trim();
+      if (t) out.push({
+        t: t, l: i + 1, at: pos + line.indexOf(t.charAt(0)),
+        k: t.split('"').map(function (s, j) { return j % 2 ? s : s.replace(/\s*([()\[\]{};,<>=+\-*\/|&!?:%])\s*/g, '$1'); }).join('"')
+      });
+      pos += line.length + 1;
+    });
+    return out;
+  }
+  function key(text) { return rows(text).map(function (r) { return r.k; }).join('\n'); }
+  var KEYS = S.map(key);
+  function which(text) { return KEYS.indexOf(key(text)); }
+  function sameFrom(a, i, b, j) {
+    if (a.length - i !== b.length - j) return false;
+    for (; i < a.length; i++, j++) if (a[i].k !== b[j].k) return false;
+    return true;
+  }
+  /* The if-line of changes 4 and 5 with another number in place of the 10 is still that change. */
+  var GATE = /(Object\.keys\(chain\)\.length\s*<\s*)(\d+)/;
+  function ownNumber(text, n) {
+    var m = n >= 4 && n < S.length ? GATE.exec(text) : null;
+    if (!m || m[2] === '10') return null;
+    return key(text.replace(GATE, function (all, lead) { return lead + '10'; })) === KEYS[n] ? Number(m[2]) : null;
+  }
+  /* Which rows of a are rows of b, in order: first those that match from the top, then from the bottom, then the
+     longest run in common of what lies between. Gives, for each row of a, the number of its row in b, or -1. */
+  function align(a, b) {
+    var m = [], lo = 0, sfx = 0, i, j;
+    for (i = 0; i < a.length; i++) m.push(-1);
+    while (lo < a.length && lo < b.length && a[lo].k === b[lo].k) { m[lo] = lo; lo++; }
+    while (sfx < a.length - lo && sfx < b.length - lo && a[a.length - 1 - sfx].k === b[b.length - 1 - sfx].k) { m[a.length - 1 - sfx] = b.length - 1 - sfx; sfx++; }
+    var n = a.length - sfx - lo, k = b.length - sfx - lo;
+    if (n > 0 && k > 0) {
+      var L = [];
+      for (i = n; i >= 0; i--) {
+        L[i] = [];
+        for (j = k; j >= 0; j--) L[i][j] = i === n || j === k ? 0 : (a[lo + i].k === b[lo + j].k ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]));
+      }
+      for (i = 0, j = 0; i < n && j < k;) {
+        if (a[lo + i].k === b[lo + j].k) { m[lo + i] = lo + j; i++; j++; }
+        else if (L[i + 1][j] >= L[i][j + 1]) i++;
+        else j++;
+      }
+    }
+    return m;
+  }
+  /* The line of the editor's text that holds the line where this change goes, whatever else was typed. */
+  function anchorIn(text) {
+    var a = rows(text), m = align(a, cur.rows), i;
+    for (i = 0; i < a.length; i++) if (m[i] === cur.anchorRow) return a[i].l;
+    /* that line itself was changed: the line after the last one before it that stands as it was */
+    for (i = a.length - 1; i >= 0; i--) if (m[i] >= 0 && m[i] < cur.anchorRow) return (a[i + 1] || a[i]).l;
+    return 1;
+  }
+  /* Where typing starts: the end of that line. */
+  function caretFor(text) {
+    var lines = text.split('\n'), no = Math.min(anchorIn(text), lines.length), pos = 0, i;
+    for (i = 0; i < no - 1; i++) pos += lines[i].length + 1;
+    return pos + lines[no - 1].length;
+  }
+
+  /* ------------------------------------------------------------ the diagram */
+  /* how far down the picture reaches at each step, and where it starts: the band above the boxes is empty until change 2 */
+  var FIG_H = [118, 206, 262, 262, 262, 262], FIG_TOP = [30, 30, 0, 0, 0, 0];
+  /* The number in the if-line. The diagram shows the one that stands in the code: 10, until the learner types
+     their own. data-gate is the room a label has, in px (0: as much as it needs). */
+  var gateTexts = [].map.call(figSvg.querySelectorAll('[data-gate]'), function (t) { return { el: t, text: t.textContent, room: Number(t.getAttribute('data-gate')) }; });
+  function setGate(g) {
+    gateTexts.forEach(function (o) {
+      o.el.textContent = o.text.replace('10', String(g));
+      o.el.removeAttribute('textLength'); o.el.removeAttribute('lengthAdjust');
+      if (o.room && o.el.getComputedTextLength && o.el.getComputedTextLength() > o.room) { o.el.setAttribute('textLength', o.room); o.el.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+    });
+  }
+  function setFig(n) {
+    [].forEach.call(figSvg.querySelectorAll('[data-c], .tag'), function (el) {
+      var c = el.hasAttribute('data-c') ? Number(el.getAttribute('data-c')) : -1;
+      var a = el.hasAttribute('data-a') ? Number(el.getAttribute('data-a')) : Math.max(c, 0);
+      var z = el.hasAttribute('data-z') ? Number(el.getAttribute('data-z')) : 5;
+      el.classList.toggle('off', n < a || n > z);
+      el.classList.toggle('now', c > 0 && c === n);
+      el.classList.toggle('was', c > 0 && c < n);
+    });
+    figSvg.setAttribute('viewBox', '0 ' + FIG_TOP[n] + ' 680 ' + (FIG_H[n] - FIG_TOP[n]));
+    figSvg.setAttribute('height', FIG_H[n] - FIG_TOP[n]);
+    figDesc.textContent = T.fig.desc[n];
+    /* In a narrow window the picture is wider than its box: say so, and bring what this change adds into view. */
+    var wide = figScroll.scrollWidth > figScroll.clientWidth + 1, to = 0;
+    if (wide) {
+      var x0 = Infinity, x1 = -Infinity;
+      [].forEach.call(figSvg.querySelectorAll('.now:not(.off)'), function (el) {
+        var b = el.getBBox();
+        if (b.width) { x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); }
+      });
+      var sc = figSvg.getBoundingClientRect().width / 680;   // the picture is drawn 680 wide and may be shown smaller
+      if (x1 > x0) to = Math.max(0, Math.min(figScroll.scrollWidth - figScroll.clientWidth, (x0 + x1) / 2 * sc - figScroll.clientWidth / 2));
+    }
+    figScroll.scrollLeft = to;
+    /* in the run view the code is folded away, so the line about its colours is left out */
+    var inRun = !!(fig.parentNode && fig.parentNode.classList.contains('fig-run'));
+    figCap.innerHTML = [wide ? T.fig.wide : '', inRun || n > 2 ? '' : n === 2 ? T.fig.legend : n ? T.fig.legend1 : T.fig.legend0].filter(Boolean).join(' ');
+  }
+  /* The chat gives this page's frame a new height whenever the page grows or shrinks, and each time the page is
+     told that its window was resized. Only a new width changes how the picture fits: after a new height the
+     picture stays where the reader has scrolled it. */
+  var figW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (window.innerWidth === figW) return;
+    figW = window.innerWidth;
+    if (at >= 0 && at < S.length) setFig(at);
+  });
+
+  /* ------------------------------------------------------------ the practice editor */
+  /* What to colour: the text earlier changes added (teal) and the text that is not in the sketch before this change
+     (amber). Row by row: a row that is as before keeps its teal; a row changed in place is amber only where it
+     differs; a row that was not there is amber as a whole. `lines` are the lines that this change has touched. */
+  function marks(text) {
+    var a = rows(text), b = cur.rows, m = align(a, b), list = [], lines = [], i = 0;
+    function was(j, row, from, to, shift) {
+      cur.was.forEach(function (w) {
+        if (w.i !== j) return;
+        var s = Math.max(w.a, from), e = Math.min(w.b, to);
+        if (e > s) list.push([row.at + s + shift, row.at + e + shift, 'cm-was']);
+      });
+    }
+    while (i < a.length) {
+      if (m[i] >= 0) { was(m[i], a[i], 0, Infinity, 0); i++; continue; }
+      var i0 = i;
+      while (i < a.length && m[i] < 0) i++;
+      var j0 = i0 ? m[i0 - 1] + 1 : 0, j1 = i < a.length ? m[i] : b.length;
+      for (var r = i0; r < i; r++) {
+        var x = a[r].t, p = 0, q = 0;
+        if (i - i0 === j1 - j0) {   // as many rows as before: changed in place
+          var y = b[j0 + r - i0].t, n = Math.min(x.length, y.length);
+          while (p < n && x.charCodeAt(p) === y.charCodeAt(p)) p++;
+          while (q < n - p && x.charCodeAt(x.length - 1 - q) === y.charCodeAt(y.length - 1 - q)) q++;
+          was(j0 + r - i0, a[r], 0, p, 0);
+          was(j0 + r - i0, a[r], y.length - q, Infinity, x.length - y.length);
+        }
+        if (x.length - q > p) list.push([a[r].at + p, a[r].at + x.length - q, 'cm-now']);
+        lines.push(a[r].l);
+      }
+    }
+    return { list: list, lines: lines };
+  }
+
+  function mount(mods) {
+    var St = mods[0], V = mods[1], L = mods[2], A = mods[3], C = mods[4], J = mods[5], t = mods[6].tags;
+    var ink = function (a) { return 'rgba(234,230,223,' + a + ')'; };
+    var theme = V.EditorView.theme({
+      '&': { color: ink(.86), backgroundColor: 'transparent', fontSize: '14px' },
+      '&.cm-focused': { outline: 'none' },
+      '.cm-scroller': { fontFamily: '"Courier New", Courier, ui-monospace, monospace', lineHeight: '1.5' },
+      '.cm-content': { caretColor: 'rgb(216,163,90)', padding: '8px 0', maxWidth: 'calc(' + DATA.row + 'ch + 9px)' },
+      '.cm-gutters': { backgroundColor: 'transparent', color: ink(.56), border: 'none' },
+      '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 8px', minWidth: '36px' },
+      /* a row of code is 72 characters wide; the second shadow carries its tint on to the edge of the box */
+      '.cm-activeLine': { backgroundColor: ink(.045), boxShadow: '600px 0 0 ' + ink(.045) },
+      '.cm-activeLineGutter': { backgroundColor: 'transparent', color: ink(.86) },
+      '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'rgb(216,163,90)', borderLeftWidth: '2px' },
+      '.cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': { backgroundColor: 'rgba(216,163,90,.2)' },
+      '&.cm-focused .cm-matchingBracket, &.cm-focused .cm-nonmatchingBracket': { backgroundColor: 'transparent', outline: '1px solid ' + ink(.42) },
+      '.cm-line.cm-here': { backgroundColor: 'rgba(216,163,90,.09)', boxShadow: 'inset 2px 0 0 rgb(216,163,90), 600px 0 0 rgba(216,163,90,.09)' },
+      '.cm-now, .cm-now *': { color: 'rgb(216,163,90) !important' },
+      '.cm-was, .cm-was *': { color: 'rgb(95,184,166) !important' }
+    }, { dark: true });
+    var style = L.HighlightStyle.define([
+      { tag: t.comment, color: ink(.56), fontStyle: 'italic' },
+      { tag: t.string, color: ink(.68) },
+      { tag: t.keyword, color: ink(1) }
+    ]);
+    var field = St.StateField.define({
+      create: function (state) { return deco(state); },
+      update: function (value, tr) { return tr.docChanged ? deco(tr.state) : value; },
+      provide: function (f) { return V.EditorView.decorations.from(f); }
+    });
+    function deco(state) {
+      if (!cur || !cur.n) return V.Decoration.none;
+      var doc = state.doc, text = doc.toString(), m = marks(text), list = [];
+      m.list.forEach(function (r) { list.push(V.Decoration.mark({ class: r[2] }).range(r[0], r[1])); });
+      /* The bar: on every line this change has touched, and where to click while there is none. */
+      (m.lines.length ? m.lines : [anchorIn(text)]).forEach(function (no) {
+        list.push(V.Decoration.line({ class: 'cm-here' }).range(doc.line(Math.min(no, doc.lines)).from));
+      });
+      return V.Decoration.set(list, true);
+    }
+    var ext = [
+      V.lineNumbers(), V.highlightActiveLine(), V.highlightActiveLineGutter(), V.highlightSpecialChars(), V.drawSelection({ cursorBlinkRate: still ? 0 : 1200 }),
+      C.history(), V.EditorView.lineWrapping, V.scrollPastEnd(), A.closeBrackets(), L.indentOnInput(), L.bracketMatching(), J.javascript(),
+      L.syntaxHighlighting(style), theme, field,
+      V.keymap.of([].concat(A.closeBracketsKeymap, C.defaultKeymap, C.historyKeymap)),
+      V.EditorView.updateListener.of(function (u) {
+        if (!u.docChanged) return;
+        var via = 'hand';
+        u.transactions.forEach(function (t) { if (t.isUserEvent('undo') || t.isUserEvent('redo')) via = 'again'; else if (t.isUserEvent('lesson.show')) via = 'show'; });
+        onDoc(u.state.doc.toString(), false, via);
+      }),
+      V.EditorView.contentAttributes.of({ 'aria-label': T.editor.label, spellcheck: 'false', autocorrect: 'off', autocapitalize: 'off' })
+    ];
+    cm = { St: St, V: V, ext: ext };
+    edHost.hidden = edBtns.hidden = false;
+    view = new V.EditorView({ parent: edHost, state: St.EditorState.create({ doc: '', extensions: ext }) });
+    if (cur) setEditor(cur.n);
+  }
+
+  function setEditor(n) {
+    cur = { n: n, base: n ? S[n - 1] : S[0], target: S[n], earlier: STEPS[n].earlier, anchor: STEPS[n].anchor };
+    /* the rows of the sketch before the change, which of them holds the place of the change, and what earlier
+       changes added on each (as places inside the row) */
+    cur.rows = rows(cur.base); cur.was = []; cur.anchorRow = 0;
+    cur.rows.forEach(function (r, i) {
+      if (r.l === cur.anchor) cur.anchorRow = i;
+      cur.earlier.forEach(function (e) {
+        var s = Math.max(e[0], r.at), t = Math.min(e[1], r.at + r.t.length);
+        if (t > s) cur.was.push({ i: i, a: s - r.at, b: t - r.at });
+      });
+    });
+    /* which rows of the sketch this change touches: from the first row that differs to the last */
+    var a = cur.rows, b = rows(cur.target), lo = 0, sfx = 0;
+    while (lo < a.length && lo < b.length && a[lo].k === b[lo].k) lo++;
+    while (sfx < a.length - lo && sfx < b.length - lo && a[a.length - 1 - sfx].k === b[b.length - 1 - sfx].k) sfx++;
+    cur.lo = lo; cur.hi = Math.max(lo, b.length - 1 - sfx);
+    edShow.hidden = !n;
+    /* no editor, or not yet: its box and its two links stay away, and the line in their place says which it is
+       (that the editor is loading, only once that has taken a while) */
+    if (!view) { edHost.hidden = edBtns.hidden = true; say(edMsg, editorOff ? T.editor.off : slow ? T.editor.loading : '', ''); edBar.hidden = !edMsg.textContent; return; }
+    var text = docs[n] !== undefined ? docs[n] : cur.base;
+    /* the caret starts on the marked line, so that the keyboard is where the eye is */
+    view.setState(cm.St.EditorState.create({ doc: text, selection: { anchor: n ? caretFor(text) : 0 }, extensions: cm.ext }));
+    onDoc(text, true);
+    seek(n ? cur.anchor : 1);
+  }
+
+  /* Bring a line into the editor's box without moving the page itself: two whole lines stand above it, and no
+     line is cut at the top edge. */
+  function seek(lineNo) {
+    var tries = 0;
+    function step() {
+      if (!view || !edHost.offsetParent) return;
+      var doc = view.state.doc, first = Math.min(lineNo, doc.lines) - 2, box = view.scrollDOM;
+      box.scrollTop = first <= 1 ? 0 : view.lineBlockAt(doc.line(first).from).top + view.documentPadding.top;
+      if (++tries < 3) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function say(el, html, cls) { el.innerHTML = html; el.className = el.className.split(' ')[0] + (cls ? ' ' + cls : ''); }
+
+  /* ------------------------------------------------------------ the guide, and the two views of a step */
+  /* Is the change of this step in the code? (At step 0 there is none: reading is done once an answer is picked or Run is pressed.) */
+  function changeIn() {
+    if (!cur || at !== cur.n) return false;
+    if (!cur.n) return !!looked[0] || picked[0] !== undefined;
+    var t = source();
+    return which(t) === cur.n || ownNumber(t, cur.n) !== null;
+  }
+  /* The amber bar stands beside the move to make next; the moves made carry a tick. */
+  function guide() {
+    if (at < 0 || at >= S.length) return;
+    var moves = sections[at].querySelectorAll('.move');
+    var done = [changeIn(), !!answered[at], !!whySeen[at]], next = done.indexOf(false);
+    /* on a page without the editor nothing can be typed: the first move of a change then carries no tick */
+    var none = editorOff && at > 0;
+    [].forEach.call(moves, function (m, i) {
+      m.classList.toggle('done', done[i] && !(none && !i));
+      m.classList.toggle('now', i === next);
+    });
+    foot.classList.toggle('now', next < 0);
+    sections[at].classList.toggle('guessed', picked[at] !== undefined);
+  }
+  /* The code view: the diagram on top, the Type move open, the question. The run view, once Run has started the
+     sketch with this step's change in it: the Type move is one row, and the diagram stands right above the canvas. */
+  function fold(on) {
+    if (at < 0 || at >= S.length) return;
+    var sec = sections[at], mv = sec.querySelector('.move'), was = mv.classList.contains('folded');
+    if (was === on) return;
+    mv.classList.toggle('folded', on);
+    viewAt = Date.now();
+    sec.querySelector(on ? '.fig-run' : '.fig-slot').appendChild(fig);
+    setFig(at);
+    if (!on && view) view.requestMeasure();
+  }
+
+  /* The line under the editor takes no room while it has nothing to say and no button to show (step 0, untouched).
+     via: how the text came to be as it is: 'hand' (typed), 'show' (typed by the page), 'again' (undo or redo). */
+  function onDoc(text, fresh, via) {
+    judge(text, fresh, via);
+    var own = ownNumber(text, cur.n);
+    setGate(own === null ? 10 : own);
+    edBar.hidden = !edMsg.textContent && edShow.hidden && edReset.hidden;
+    guide();
+  }
+  function judge(text, fresh, via) {
+    var n = cur.n;
+    if (!fresh) docs[n] = text;
+    edReset.hidden = text === cur.base;
+    if (!n) { say(edMsg, T.editor.read, ''); return; }
+    var a = rows(text), b = rows(cur.target), i = 0;
+    while (i < a.length && i < b.length && a[i].k === b[i].k) i++;
+    if (i === a.length && i === b.length) {
+      /* typed by hand or typed by the page: undo and redo bring back whichever it was */
+      if (!fresh && via !== 'again') doneBy[n] = via === 'show' ? 'show' : 'hand';
+      if (doneBy[n] !== 'show' && !byHand[n]) { byHand[n] = true; tick(); }
+      say(edMsg, fill(doneBy[n] === 'show' ? T.editor.shown : T.editor.match, { n: n }), 'ok');
+      /* Run was pressed before the change was typed: now that it is typed, the question stands again */
+      if (!fresh && n === at && runKind !== n && !stage.classList.contains('asking')) resetRun();
+      return;
+    }
+    if (key(text) === key(cur.base)) { say(edMsg, T.editor.start, ''); return; }
+    var own = ownNumber(text, n);
+    if (own !== null) { say(edMsg, fill(T.editor.own, { n: n, t: own }), 'ok'); return; }
+    /* the first row that is not as in the sketch with this change: its line, what it holds and what it should hold */
+    var l = i < a.length ? a[i].l : (a.length ? a[a.length - 1].l + 1 : 1);
+    var have = i < a.length ? a[i].k : '', want = i < b.length ? b[i].k : '', rest = want.slice(have.length);
+    if ((have === '}' && sameFrom(a, i + 1, b, i)) || (want && have === want + '}' && sameFrom(a, i + 1, b, i + 1))) {
+      say(edMsg, fill(T.editor.brace, { l: l }), '');
+      /* the brace it names can be just below the edge of the code: bring it into view, once the editor is done */
+      setTimeout(function () { if (view && l <= view.state.doc.lines) view.dispatch({ effects: cm.V.EditorView.scrollIntoView(view.state.doc.line(l).from, { y: 'nearest' }) }); }, 0);
+    }
+    /* the lines of the change typed after a brace they belong before, or on a line the change does not touch */
+    else if (have === '}' && i + 1 < a.length && a[i + 1].k === want) say(edMsg, fill(T.editor.other, { l: a[i + 1].l, n: n }), '');
+    else if (i < cur.lo || i > cur.hi) say(edMsg, fill(T.editor.other, { l: l, n: n }), '');
+    /* lines are still to come before a closing brace that is already right (the editor added it): name the line
+       where the typing is, not the brace */
+    else if (have === '}' && i > 0 && sameFrom(a, i, b, b.length - (a.length - i))) say(edMsg, fill(T.editor.differs, { l: l - 1 > a[i - 1].l ? l - 1 : l, n: n }), '');
+    else if (want.indexOf(have) === 0 && rest.length <= 3 && (have || want.length <= 3)) say(edMsg, fill(T.editor.missing, { l: l, r: rest }), '');
+    else if (have.toLowerCase() === want.toLowerCase()) say(edMsg, fill(T.editor.capitals, { l: l }), '');
+    else say(edMsg, fill(T.editor.differs, { l: l, n: n }), '');
+  }
+
+  function tick() {
+    navButtons.forEach(function (b, i) {
+      b.classList.toggle('done', !!byHand[i]);
+      if (i < S.length) b.setAttribute('aria-label', T.nav.step + ' ' + i + (byHand[i] ? ', ' + T.nav.typed : ''));
+    });
+  }
+
+  edShow.addEventListener('click', function () {
+    if (!view || !cur.n) return;
+    var n = cur.n, a = cur.base, b = cur.target, p = 0, q = 0, m = Math.min(a.length, b.length);
+    while (p < m && a.charCodeAt(p) === b.charCodeAt(p)) p++;
+    while (q < m - p && a.charCodeAt(a.length - 1 - q) === b.charCodeAt(b.length - 1 - q)) q++;
+    view.setState(cm.St.EditorState.create({ doc: a, selection: { anchor: caretFor(a) }, extensions: cm.ext }));
+    view.dispatch({ changes: { from: p, to: a.length - q, insert: b.slice(p, b.length - q) }, selection: { anchor: b.length - q }, userEvent: 'lesson.show' });
+    seek(STEPS[n].line);
+    viewAt = Date.now();   // the buttons under the editor have just changed
+  });
+  /* Start over: the code as it was, the question back in its place, and the keyboard on the marked line. */
+  edReset.addEventListener('click', function () {
+    var n = cur.n;
+    delete docs[n]; delete doneBy[n];
+    setEditor(n);
+    resetRun();
+    viewAt = Date.now();   // this button has just gone
+    if (view) view.focus();
+  });
+
+  /* When Run changes the view, or Next or Back shows another step, everything moves. The second half of a double
+     click would then land on whatever stands under the pointer now: for half a second after the change, the
+     second press of a double click does nothing. A single press counts at once, wherever it is made.
+     On a fold, on an entry of the table and on the two links under the editor the second press would undo the
+     first, so there it never counts. */
+  root.addEventListener('click', function (e) {
+    if (e.detail > 1 && (Date.now() - viewAt < 500 || (e.target.closest && e.target.closest('summary, .tk, .ed-btns button')))) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  /* Back to the code: the run ends, the question stands again, and the keyboard is in the code. */
+  [].forEach.call(root.querySelectorAll('.ed-open'), function (b) {
+    b.addEventListener('click', function () {
+      resetRun();
+      var mv = sections[at].querySelector('.move');
+      if (mv.scrollIntoView) mv.scrollIntoView({ block: 'nearest' });
+      if (view) { view.focus(); seek(cur.n ? STEPS[cur.n].line : 1); }
+    });
+  });
+  /* The fold counts as read once it is opened after the sketch has shown the answer. */
+  sections.forEach(function (s, i) {
+    var w = s.querySelector('.why');
+    if (w) w.addEventListener('toggle', function () { if (w.open && answered[i]) { whySeen[i] = true; guide(); } });
+  });
+
+  /* ------------------------------------------------------------ the guess, where the picture will be */
+  function ask(n) {
+    var g = guesses[n];
+    stage.textContent = '';
+    stage.classList.add('asking');
+    ['tabindex', 'role', 'aria-label'].forEach(function (k) { stage.removeAttribute(k); });
+    if (g) stage.appendChild(g);
+  }
+  function holdGuesses() { guesses.forEach(function (g, i) { if (g && g.parentNode === stage) sections[i].querySelector('.guess-home').appendChild(g); }); }
+  guesses.forEach(function (g, n) {
+    if (!g) return;
+    var all = [].slice.call(g.querySelectorAll('.opts button'));
+    all.forEach(function (b, i) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        picked[n] = i;
+        all.forEach(function (x, j) { x.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+        answered[n] = false;
+        guide();
+      });
+    });
+  });
+  /* Once the sketch has shown the answer, give it: after a guess, and also when Run was pressed without one.
+     The reason is not given here. It stands under "What happens, and why", for after the learner has said it. */
+  function verdictHtml(n) {
+    var g = guesses[n], opts = g.querySelector('.opts'), all = opts.querySelectorAll('button'), right = Number(opts.getAttribute('data-right'));
+    var answer = all[right].innerHTML, mine = picked[n];
+    if (mine === undefined) return g.querySelector('.ask').innerHTML + ' <b>' + answer + '.</b>';
+    if (mine === right) return T.guess.yours.replace('{g}', answer) + ' <b>' + T.guess.right + '</b>';
+    return T.guess.yours.replace('{g}', all[mine].innerHTML) + ' <b>' + T.guess.wrong + ' ' + answer + '.</b>';
+  }
+  function tell() {
+    var n = at;
+    if (told || !guesses[n] || runKind !== n || noAnswer) return;
+    told = true;
+    answered[n] = true;
+    sections[n].classList.add('told');
+    if (sections[n].querySelector('.why').open) whySeen[n] = true;
+    guide();
+    put(verdict, verdictHtml(n));
+  }
+
+  /* ------------------------------------------------------------ running the sketch */
+  /* A sketch written for the p5 editor (global mode) runs here as it is typed, inside one p5 instance. It is started
+     through an inline script element, because the chat frame allows no eval. The lines added after it hand its
+     functions to p5 and report, on a click, how many entries the table had before and has after. A click counts
+     only on the canvas, and the keyboard can make one too. */
+  var HOOKS =
+    '\n;__p5.__probe = function () { try { return Object.keys(chain).length; } catch (e) { return null; } };' +
+    '\n__p5.__table = function () { try { var k = Object.keys(chain), next = {}; k.forEach(function (w) { next[w] = [].concat(chain[w]); }); return { keys: k, next: next }; } catch (e) { return null; } };' +
+    '\nif (typeof setup === "function") __p5.setup = setup;' +
+    '\nif (typeof draw === "function") __p5.draw = draw;' +
+    '\nif (typeof mousePressed === "function") { var __pressed = mousePressed; __p5.__click = function (e) { var __b = __p5.__probe(); try { return __pressed.apply(__p5, e ? [e] : []); } finally { __onClick(__b, __p5.__probe()); } }; __p5.mousePressed = function (e) { if (!__inStage(e)) return; return __p5.__click(e); }; }' +
+    ['mouseReleased', 'mouseClicked', 'mouseMoved', 'mouseDragged', 'keyPressed', 'keyReleased', 'keyTyped'].map(function (f) {
+      return '\nif (typeof ' + f + ' === "function") __p5.' + f + ' = ' + f + ';';
+    }).join('');
+
+  /* A click counts on the canvas only, and not in the half second after Run: when Run is pressed the canvas takes
+     the place of the question and the button moves down, so the second half of a double click would land on it.
+     A sketch that has stopped with an error gets no more clicks: its canvas could not show what they do. */
+  function inStage(e) { return !said && !frozen && Date.now() - runAt > 500 && (!e || !e.target || stage.contains(e.target)); }
+  function clean(m) { return String(m || '').replace(/^Uncaught\s+(\(in promise\)\s+)?/, '').replace(/Failed to execute 'appendChild' on 'Node':\s*/, ''); }
+  /* One line for what went wrong: the browser's own words, whether the sketch still draws, and what to do.
+     Running again helps when the page's own sketch stopped; the learner's own code has to be fixed first.
+     After a click that came too early, the line beside Run again already says what to do. */
+  function trouble() {
+    var mine = cur && (runKind === cur.n || (cur.n && runKind === cur.n - 1));
+    var parts = [said ? fill(T.running.says, { m: said }) : '', frozen ? T.running.frozen : ''];
+    if ((said || frozen) && !early) parts.push(mine ? T.running.retry : T.running.fix);
+    put(errLine, parts.filter(Boolean).join(' '));
+  }
+
+  function stopSketch() {
+    if (inst) { try { inst.remove(); } catch (e) {} inst = null; }
+    lastFrame = -1; frozen = false; said = ''; early = false;
+    clearTimeout(tblTimer); keysNow = rowsNow = pickedKey = null; tbl.hidden = true; tblK.textContent = ''; tblK.style.minHeight = ''; put(tblN, ''); put(tblR, '');
+    clearPulse();
+  }
+
+  function resetRun() {
+    stopSketch();
+    holdGuesses();
+    ask(at);
+    sections[at].classList.remove('running');
+    sections[at].classList.remove('spoiled');
+    sections[at].classList.remove('told');
+    runGo.textContent = T.running.run;
+    runState.innerHTML = '';
+    put(verdict, ''); put(errLine, '');
+    verdict.style.minHeight = '';
+    fold(false);
+    guide();
+  }
+
+  /* The code Run takes is what stands in the editor. While the editor is still on its way that is the sketch
+     before this step's change, which is what the editor will hold when it comes. On a page where the editor did
+     not load it is the sketch with the change. */
+  function source() { return view ? view.state.doc.toString() : editorOff ? cur.target : cur.base; }
+
+  /* p5.js 2.4.0 wraps twelve functions of p5.Color.prototype anew for every sketch it starts, and each wrapper
+     holds on to the sketch before it. On a page that starts one sketch after another, every old sketch and its
+     canvas would stay in memory. So p5's own functions, as they are before the first sketch, are put back before
+     each new one, and p5 wraps them for that one alone. */
+  var ownColor = (function () {
+    var P = window.p5.Color && window.p5.Color.prototype, kept = {};
+    if (P) Object.getOwnPropertyNames(P).forEach(function (k) {
+      var d = Object.getOwnPropertyDescriptor(P, k);
+      if (d && d.writable && typeof d.value === 'function') kept[k] = d.value;
+    });
+    return function () { Object.keys(kept).forEach(function (k) { if (P[k] !== kept[k]) P[k] = kept[k]; }); };
+  })();
+
+  function startSketch() {
+    var src = source(), n = cur.n, k = which(src), own = k < 0 ? ownNumber(src, n) : null;
+    stopSketch();
+    put(verdict, ''); put(errLine, '');
+    answered[n] = false;
+    /* the learner's own number in the if-line: the same change; the step's answer holds for 6 to 30 */
+    if (own !== null) k = n;
+    gate = own === null ? 10 : own;
+    noAnswer = own !== null && (own < 6 || own > 30);
+    runKind = k; clicks = 0; told = false; lastClick = 0; byMouse = false;
+    runState.innerHTML = k === n ? '' : (n && k === n - 1 ? fill(T.running.before, { n: n }) : T.running.own);
+    if (k === n && noAnswer) runState.innerHTML = fill(T.running.own_out, { t: own });
+    runGo.textContent = T.running.again;
+    sections[at].classList.remove('spoiled');
+    sections[at].classList.remove('told');
+    sections[at].classList.toggle('running', k === n);
+    holdGuesses();
+    stage.textContent = '';
+    stage.classList.remove('asking');
+    var id = '__sketch' + (++made), s = document.createElement('script'), bad = null;
+    function onBad(e) { bad = e; }
+    window.addEventListener('error', onBad);
+    s.textContent = 'window.' + id + ' = function (__p5, __inStage, __onClick) {\nwith (__p5) {\n' + src + HOOKS + '\n}\n};';
+    document.head.appendChild(s);
+    document.head.removeChild(s);
+    window.removeEventListener('error', onBad);
+    var make = window[id];
+    try { delete window[id]; } catch (e) { window[id] = undefined; }
+    if (typeof make !== 'function') {
+      sections[at].classList.remove('running');
+      fold(false);
+      ask(at);
+      runGo.textContent = T.running.run;
+      runState.innerHTML = '';
+      put(errLine, fill(T.running.no_start, { m: clean(bad && bad.message) || 'the code could not be read' }));
+      guide();
+      return;
+    }
+    lastAt = runAt = Date.now();
+    try {
+      ownColor();
+      inst = new window.p5(function (p) { make(p, inStage, onClick); }, stage);
+    } catch (err) {
+      said = clean(err && err.message ? (err.name ? err.name + ': ' : '') + err.message : err); trouble();
+    }
+    /* the step's own sketch runs: the run view, with the picture brought to the top of the window the first time */
+    var first = k === n && !sections[at].querySelector('.move').classList.contains('folded');
+    fold(k === n);
+    if (k === n && !n) looked[0] = true;
+    guide();
+    /* The answer's line is kept free from Run on, as tall as the answer will be, so that nothing under it moves
+       when the answer comes. (Measured on a copy that no screen reader hears.) */
+    verdict.style.minHeight = '';
+    if (k === n && guesses[n] && !noAnswer) {
+      var ghost = verdict.cloneNode(false);
+      ghost.removeAttribute('role'); ghost.setAttribute('aria-hidden', 'true'); ghost.style.visibility = 'hidden';
+      ghost.innerHTML = verdictHtml(n);
+      verdict.parentNode.insertBefore(ghost, verdict);
+      verdict.style.minHeight = ghost.offsetHeight + 'px';
+      verdict.parentNode.removeChild(ghost);
+    }
+    if (first && fig.scrollIntoView) fig.scrollIntoView({ block: 'start' });
+    /* a sketch that listens for clicks can be clicked from the keyboard as well */
+    var clickable = !!(inst && inst.__click);
+    if (clickable) stage.setAttribute('tabindex', '0'); else stage.removeAttribute('tabindex');
+    stage.setAttribute('role', clickable ? 'button' : 'img');
+    stage.setAttribute('aria-label', clickable ? T.running.canvas_click : T.running.canvas);
+  }
+
+  /* ------------------------------------------------------------ a look inside the table */
+  /* Under the canvas: the entries the running sketch's table holds, in the order they were made. It changes only
+     when the table does: entries that are gone fade out, new ones come in amber. At step 0 the number of entries
+     is not written out, because step 1 asks for it. */
+  function word(w) { return w === ' ' ? '<span class="sp">' + T.table.space + '</span>' : esc(w); }
+  /* What came right after an entry: each different word once, in the order it first came, with how often it came. */
+  function nexts(list) {
+    var seen = [], n = Object.create(null);
+    (list || []).forEach(function (w) { w = String(w); if (!(w in n)) { n[w] = 0; seen.push(w); } n[w]++; });
+    return seen.map(function (w) { return word(w) + (n[w] > 1 ? ' ×' + n[w] : ''); });
+  }
+  /* One entry. In a small table (six entries or fewer) what came after the word is written beside it. In a larger
+     one the entry is a button: pressed, the line under the entries shows what came after it. */
+  function chip(k, fresh, small, first) {
+    var s = document.createElement(small ? 'span' : 'button');
+    s.className = 'tk' + (fresh ? ' in' : '');
+    s.innerHTML = word(k) + (small ? ' <i>→ ' + nexts(rowsNow[k]).join(' ') + '</i>' : '');
+    s.setAttribute('data-k', k);
+    if (!small) { s.type = 'button'; s.tabIndex = first ? 0 : -1; s.setAttribute('aria-pressed', 'false'); }
+    return s;
+  }
+  /* The line under the entries. Large table: what came right after the entry that is pressed, or how to see it.
+     Small table: what is written beside each entry. */
+  function showRow() {
+    var small = keysNow.length <= SMALL;
+    if (small || keysNow.indexOf(pickedKey) < 0) pickedKey = null;
+    [].forEach.call(tblK.querySelectorAll('button.tk'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-k') === pickedKey ? 'true' : 'false'); });
+    put(tblR, !keysNow.length ? '<i>' + T.table.empty + '</i>' : small ? '<i>' + T.table.pairs + '</i>' : pickedKey === null ? '<i>' + T.table.hint + '</i>'
+      : '<b>' + word(pickedKey) + '</b> <i>→</i> ' + nexts(rowsNow[pickedKey]).map(function (h) { return '<span>' + h + '</span>'; }).join(' '));
+  }
+  function drawTable(keys, before, next) {
+    var old = keysNow || [], gone = false, small = keys.length <= SMALL;
+    keysNow = keys; rowsNow = next || {};
+    put(tblN, runKind === 0 ? '' : ent(keys.length) + (before === undefined ? '' : ' <i>' + fill(T.table.was, { b: before }) + '</i>'));
+    function fillIn() {
+      tblK.textContent = '';
+      keys.forEach(function (k, i) { tblK.appendChild(chip(k, old.length > 0 && old.indexOf(k) < 0, small, !i)); });
+      /* the room the first table of a run takes is kept until the run ends */
+      if (!old.length) { tblK.style.minHeight = ''; tblK.style.minHeight = tblK.offsetHeight + 'px'; }
+      showRow();
+    }
+    clearTimeout(tblTimer);
+    [].forEach.call(tblK.children, function (c) { if (keys.indexOf(c.getAttribute('data-k')) < 0) { c.classList.add('out'); c.disabled = true; gone = true; } });
+    /* while entries fade out, the line under them is empty: it speaks again when the new entries stand */
+    if (gone && !still) { put(tblR, ''); tblTimer = setTimeout(fillIn, 380); } else fillIn();
+  }
+  /* Pressing an entry shows what came right after it; pressing it again takes that away. The entries are one stop
+     for the Tab key, and the arrow keys go from entry to entry. */
+  tblK.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button.tk') : null;
+    if (!b || b.disabled || !keysNow) return;
+    var k = b.getAttribute('data-k');
+    [].forEach.call(tblK.querySelectorAll('button.tk'), function (x) { x.tabIndex = x === b ? 0 : -1; });
+    pickedKey = pickedKey === k ? null : k;
+    showRow();
+  });
+  tblK.addEventListener('keydown', function (e) {
+    var all = [].slice.call(tblK.querySelectorAll('button.tk:not(.out)')), i = all.indexOf(e.target), j = i;
+    if (i < 0) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = Math.min(all.length - 1, i + 1);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = Math.max(0, i - 1);
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = all.length - 1;
+    else return;
+    e.preventDefault();
+    all[i].tabIndex = -1; all[j].tabIndex = 0; all[j].focus();
+  });
+  function readTable(before) {
+    var t = inst && inst.__table ? inst.__table() : null, keys = t && t.keys;
+    if (!keys || !sections[at].querySelector('.move').classList.contains('folded')) { tbl.hidden = true; keysNow = null; return; }
+    tbl.hidden = false;
+    if (before !== undefined || !keysNow || keys.join('\n') !== keysNow.join('\n')) drawTable(keys, before, t.next);
+  }
+
+  /* The way a click takes through the diagram, for the sketch that runs: from change 2 the machine column goes into
+     learn(); from change 4 the if-line reads the count first and, under its number, takes the poem. Each line of
+     the way is drawn once, one after the other. Only lines the diagram shows at this step are drawn. */
+  function route(k, b) {
+    if (k === 2 || k === 3) return ['click', 'learn-table'];
+    if (k === 4 || k === 5) return ['count-if', b < gate ? 'poem-if' : 'click', 'if-learn', 'learn-table'];
+    return [];
+  }
+  function clearPulse() { [].forEach.call(figSvg.querySelectorAll('.pulse, .pulse-hd'), function (p) { p.parentNode.removeChild(p); }); }
+  /* Each line is drawn when the way reaches it, at about a thousand px a second, and its arrowhead lights when the
+     line arrives. All of them stay until the last is drawn, then fade together. */
+  function pulse(names) {
+    clearPulse();
+    lastRoute = [];
+    var t = 0, segs = [];
+    names.forEach(function (name) {
+      [].forEach.call(figSvg.querySelectorAll('[data-p="' + name + '"]'), function (g) {
+        if (g.closest('.off')) return;
+        var line = g.querySelector('path.ln'), head = g.querySelector('path.hd'), p = line.cloneNode(false), h = head.cloneNode(false);
+        var draw = Math.round(Math.max(140, Math.min(600, line.getTotalLength())));
+        p.setAttribute('class', 'pulse'); p.setAttribute('pathLength', '100');
+        h.setAttribute('class', 'pulse-hd');
+        g.appendChild(p); g.appendChild(h);
+        segs.push({ p: p, h: h, at: t, draw: draw });
+        lastRoute.push(name);
+        t += draw;
+      });
+    });
+    segs.forEach(function (m) {
+      if (still) { m.p.style.animation = m.h.style.animation = 'm-pulse-still 1.3s linear forwards'; return; }
+      m.p.style.animation = 'm-draw ' + m.draw + 'ms linear ' + m.at + 'ms forwards, m-fade 500ms ease-out ' + (t + 500) + 'ms forwards';
+      m.h.style.animation = 'm-on 1ms linear ' + (m.at + m.draw) + 'ms forwards, m-fade 500ms ease-out ' + (t + 500) + 'ms forwards';
+    });
+    setTimeout(function () { segs.forEach(function (m) { [m.p, m.h].forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); }); }); }, still ? 1400 : t + 1100);
+  }
+
+  function onClick(b, a) {
+    if (b === null || a === null || said || frozen) return;
+    var k = runKind, f = inst ? inst.frameCount : 0, now = Date.now();
+    readTable(b);
+    if (k === at) pulse(route(k, b));
+    /* A click before six words stand, or two clicks at once, does not show the step's answer. Why no answer comes
+       stands beside Run again, where later clicks leave it. (Not for the sketch before the change: that line says
+       to type the change first.) */
+    if (at >= 2 && at < STEPS.length && !told) {
+      if (f < 90 && !early && (k === at || k < 0)) { early = true; noAnswer = true; runState.innerHTML = T.trace.early; sections[at].classList.add('spoiled'); }
+      else if (k === at && !noAnswer && clicks && now - lastClick < 500) { noAnswer = true; runState.innerHTML = T.trace.fast; sections[at].classList.add('spoiled'); }
+    }
+    lastClick = now; clicks++;
+    if (at < STEPS.length && clicks >= STEPS[at].clicks) tell();
+  }
+
+  /* Run from the keyboard leaves the keyboard on the canvas, when the sketch listens for clicks. */
+  runGo.addEventListener('click', function (e) {
+    startSketch();
+    if (!e.detail && inst && inst.__click) stage.focus();
+  });
+  /* Enter or Space clicks the canvas where the keyboard went there. After a mouse click on the canvas the keys do
+     what they always do (Space scrolls), and a key held down or pressed with Run does not count. */
+  stage.addEventListener('pointerdown', function () { byMouse = true; });
+  stage.addEventListener('blur', function () { byMouse = false; });
+  stage.addEventListener('keydown', function (e) {
+    if (e.target !== stage || (e.key !== 'Enter' && e.key !== ' ')) return;
+    if (byMouse || e.repeat || said || frozen || Date.now() - runAt < 500) return;
+    if (inst && inst.__click) { e.preventDefault(); inst.__click(); }
+  });
+  /* What goes wrong inside a running sketch reaches the page as an error, or from p5 2 as a rejected promise. */
+  window.addEventListener('error', function (e) { if (inst && !said) { said = clean(e.message); trouble(); } });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    if (inst && !said) { said = clean(r && r.message ? (r.name ? r.name + ': ' : '') + r.message : r); trouble(); }
+  });
+  /* A sketch that is running draws a new frame all the time. When it stops by itself, say so.
+     Where no click is needed, the answer to the guess is on the canvas once six words stand in the columns. */
+  setInterval(function () {
+    if (!inst || document.hidden) { lastFrame = -1; lastAt = Date.now(); return; }
+    var f = inst.frameCount;
+    if (f >= 90 && at < STEPS.length && !STEPS[at].clicks) tell();
+    if (f > 0 && !said && !frozen) readTable();
+    if (f !== lastFrame) {
+      lastFrame = f; lastAt = Date.now();
+      if (frozen) { frozen = false; trouble(); }
+      return;
+    }
+    if (f > 0 && Date.now() - lastAt > 1500 && !frozen) { frozen = true; trouble(); }
+  }, 250);
+
+  /* ------------------------------------------------------------ moving between the steps */
+  function name(i) { return sections[i].getAttribute('data-name'); }
+  function footButton(i, cls, lead) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = cls;
+    b.innerHTML = lead + '<span class="t"></span>';
+    b.querySelector('.t').textContent = name(i);
+    b.addEventListener('click', function () { go(i, false, true); });
+    return b;
+  }
+
+  function go(n, quiet, focus) {
+    n = Math.max(0, Math.min(sections.length - 1, n));
+    if (n === at) return;
+    stopSketch();
+    holdGuesses();
+    fold(false);
+    /* Next and Back bring a new page under the pointer. The row of step buttons stays where it is: there a
+       second press counts at once. */
+    viewAt = quiet ? 0 : Date.now();
+    at = n;
+    root.classList.toggle('deep', n > 0);
+    var sec = sections[n], isStep = n < S.length;
+    sections.forEach(function (s, i) { s.hidden = i !== n; });
+    navButtons.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    fig.hidden = !isStep; ed.hidden = !isStep; runBox.hidden = !isStep; outBox.hidden = !isStep;
+    if (isStep) {
+      sec.querySelector('.fig-slot').appendChild(fig);
+      sec.querySelector('.ed-slot').appendChild(ed);
+      sec.querySelector('.run-slot').appendChild(runBox);
+      sec.querySelector('.out-slot').appendChild(outBox);
+      setFig(n);
+      setEditor(n);
+      resetRun();
+    }
+    foot.textContent = '';
+    if (isStep) guide(); else foot.classList.toggle('now', n < sections.length - 1);
+    foot.appendChild(n > 0 ? footButton(n - 1, 'back', T.nav.back + ': ') : document.createElement('span'));
+    if (n < sections.length - 1) foot.appendChild(footButton(n + 1, 'next', T.nav.next + ': '));
+    /* Next and Back are made anew: without this the keyboard's place would fall back to the top of the page */
+    if (focus) { var h = sec.querySelector('h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    if (!quiet && root.scrollIntoView) root.scrollIntoView();
+  }
+
+  navButtons.forEach(function (b, i) { b.addEventListener('click', function () { go(i, true); }); });
+  root.querySelector('.steps').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var from = navButtons.indexOf(document.activeElement), n = (from < 0 ? at : from) + (e.key === 'ArrowRight' ? 1 : -1);
+    if (n < 0 || n >= sections.length) return;
+    e.preventDefault(); go(n, true); navButtons[n].focus();
+  });
+
+  /* For tests: the same things a person does, and what the page shows. */
+  window.__lesson = {
+    go: function (n) { go(n, true); }, at: function () { return at; },
+    ready: function () { return !!view; }, off: function () { return editorOff; },
+    text: function () { return view ? view.state.doc.toString() : null; },
+    setText: function (t) { if (view) view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: t } }); },
+    state: function (n) { return S[n]; },
+    msg: function () { return edMsg.textContent; }, runMsg: function () { return runState.textContent; },
+    trace: function () { return tbl.hidden ? '' : tblN.textContent; }, err: function () { return errLine.textContent; },
+    /* the table as shown: its entries now, and those that are fading out */
+    table: function () { return tbl.hidden ? null : { keys: [].map.call(tblK.querySelectorAll('.tk:not(.out)'), function (c) { return c.getAttribute('data-k'); }), fading: tblK.querySelectorAll('.tk.out').length, fresh: tblK.querySelectorAll('.tk.in').length, n: tblN.textContent }; },
+    chips: function () { return [].map.call(tblK.querySelectorAll('.tk:not(.out)'), function (c) { return c.textContent; }); },
+    row: function () { return tbl.hidden ? null : tblR.textContent; },
+    spoiled: function () { return at < S.length && sections[at].classList.contains('spoiled'); },
+    folded: function () { return at < S.length && sections[at].querySelector('.move').classList.contains('folded'); },
+    figIn: function () { return fig.parentNode ? fig.parentNode.className : ''; },
+    route: function () { return lastRoute.slice(); },
+    guide: function () { return at < S.length ? [].map.call(sections[at].querySelectorAll('.move'), function (m) { return m.classList.contains('now') ? 'now' : m.classList.contains('done') ? 'done' : '-'; }).join(' ') + (foot.classList.contains('now') ? ' next' : '') : ''; },
+    verdict: function () { return verdict.textContent; },
+    click: function () { if (inst && inst.__click) inst.__click(); },
+    /* what the editor colours now: the amber pieces, the teal pieces and the lines with the bar */
+    marks: function () {
+      if (!view || !cur.n) return null;
+      var t = view.state.doc.toString(), m = marks(t);
+      function pick(c) { return m.list.filter(function (r) { return r[2] === c; }).sort(function (x, y) { return x[0] - y[0]; }).map(function (r) { return t.slice(r[0], r[1]); }); }
+      return { now: pick('cm-now'), was: pick('cm-was'), bars: m.lines.length ? m.lines : [anchorIn(t)] };
+    },
+    byHand: function () { return Object.keys(byHand).map(Number); },
+    frames: function () { return inst ? inst.frameCount : 0; },
+    entries: function () { return inst && inst.__probe ? inst.__probe() : null; },
+    canvas: function () { return stage.querySelector('canvas'); },
+    caret: function () { if (!view) return null; var s = view.state.selection.main, l = view.state.doc.lineAt(s.head); return { line: l.number, col: s.head - l.from, selected: view.state.sliceDoc(s.from, s.to), focused: view.hasFocus }; },
+    /* where on screen a place in the code is: the end of a line, or the middle of the last time a word stands in it */
+    lineEnd: function (lineNo) { seek(lineNo); return new Promise(function (res) { setTimeout(function () { var l = view.state.doc.line(lineNo), c = view.coordsAtPos(l.to); res(c ? { x: c.left, y: (c.top + c.bottom) / 2 } : null); }, 160); }); },
+    word: function (lineNo, w) { seek(lineNo); return new Promise(function (res) { setTimeout(function () { var l = view.state.doc.line(lineNo), i = l.text.lastIndexOf(w); if (i < 0) { res(null); return; } var a = view.coordsAtPos(l.from + i), b = view.coordsAtPos(l.from + i + w.length); res(a && b ? { x: (a.left + b.left) / 2, y: (a.top + a.bottom) / 2 } : null); }, 160); }); },
+    rowsOf: function (lineNo) { var l = view.state.doc.line(lineNo), a = view.coordsAtPos(l.from), b = view.coordsAtPos(l.to); return a && b ? Math.round((b.top - a.top) / (a.bottom - a.top)) + 1 : null; },
+    lastRowOf: function (lineNo) { var l = view.state.doc.line(lineNo), b = view.coordsAtPos(l.to), i = l.to; while (i > l.from) { var c = view.coordsAtPos(i - 1); if (!c || Math.abs(c.top - b.top) > 2) break; i--; } return view.state.sliceDoc(i, l.to); }
+  };
+
+  tick();
+  go(0, true);
+
+  /* The editor is the component the p5 web editor uses. It comes as modules; when they do not arrive, the page
+     says so and still runs every step. */
+  /* The editor usually comes within a quarter of a second. The page says that it is waiting for it only when
+     that takes longer. */
+  setTimeout(function () { slow = true; if (!view && !editorOff && cur && at < S.length) setEditor(cur.n); }, 700);
+  var names = ['@codemirror/state', '@codemirror/view', '@codemirror/language', '@codemirror/autocomplete', '@codemirror/commands', '@codemirror/lang-javascript', '@lezer/highlight'];
+  Promise.all(names.map(function (n) { return import(n); })).then(mount).catch(function () {
+    editorOff = true;
+    root.classList.add('no-ed');
+    edHost.hidden = true; edBtns.hidden = true; edBar.hidden = false;
+    say(edMsg, T.editor.off, '');
+    if (at >= 0 && at < S.length) guide();
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,7 +4,8 @@ Generated under `noesis-atelier/.github` (`illustration-learning` SPDX-OSI overl
 
 | Repo / Tool | SPDX | URL | Language | Role |
 |---|---|---|---|---|
-| `processing/p5.js` | `LGPL-2.1` | https://github.com/processing/p5.js | JavaScript | Creative-coding runtime of Thursday's guide sketch, "Checks itself, then gets fooled", run in the p5 web editor |
+| `processing/p5.js` | `LGPL-2.1` | https://github.com/processing/p5.js | JavaScript | Creative-coding runtime of Thursday's guide sketch, "Checks itself, then gets fooled", run in the p5 web editor, and in `learn.html` (2.4.0 from jsDelivr, SRI-pinned) |
+| `codemirror/dev` | `MIT` | https://github.com/codemirror/dev | JavaScript | Practice editor of `learn.html`: CodeMirror 6 with its `@lezer` parser modules, `style-mod`, `w3c-keyname`, `crelt` and `@marijn/find-cluster-break` (all `MIT`), from jsDelivr, SRI-pinned |
 | `huggingface/transformers.js` | `Apache-2.0` | https://github.com/huggingface/transformers.js | JavaScript | Optional opt-in in-browser ONNX/WASM pretrained embedding bridge (not required by zero-dep core) |
 | `TransformerLensOrg/TransformerLens` | `MIT` | https://github.com/TransformerLensOrg/TransformerLens | Python | Mechanistic interpretability hook & attention-weight inspection reference |
 | `decoderesearch/SAELens` | `MIT` | https://github.com/decoderesearch/SAELens | Python | Sparse autoencoder dictionary training & white-box feature decomposition reference |
